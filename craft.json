@@ -10,7 +10,7 @@
   "status": "ready",
   "note": "Ready: 2 of 3 checks pass; 1 comparison remains unverified.",
   "created_ms": 1793869182278,
-  "updated_ms": 1796308334768,
+  "updated_ms": 1796308957381,
   "checks": [
     {
       "round": 1,
@@ -1563,6 +1563,38 @@
       "unknowns": [
         "Mechanics behavior has not been measured against app/mechanics.json."
       ]
+    },
+    {
+      "round": 42,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796308949999
+    },
+    {
+      "round": 42,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796308953207
+    },
+    {
+      "round": 42,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796308953242,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
     }
   ],
   "agent_session": "74e0e439-c995-4cd7-ba69-e3d33676bbd2",
@@ -1570,7 +1602,7 @@
   "agent_session_deep": true,
   "capture_deep": true,
   "allowed_actions": [],
-  "last_reply": "Scan results are cached outside the project, so the old names are stale. I'm bumping the cache key in code instead of deleting the file.Every Sublime colour scheme is now in, and there is one place to change them. Four Catppuccin variants and five MarkdownEditor ones were being merged into single entries because they shared a name. They now appear separately, named by file like Sublime does, so all 54 schemes are listed. I did not compare the list against Sublime's own menu one by one.\n\nThe menu has one scheme item, \"Select Color Scheme (changes the whole window)…\". I removed \"Select Theme…\". I did not test switching schemes in the running window, but the sidebar, tabs, status bar, editor and Markdown preview all take their colours from the scheme. \"Customize Theme\" is now \"Appearance Options…\" and only holds sizes, accent, tab shape and similar. It also has its own scheme dropdown, which still changes the same scheme, so that is a second place to switch it.\n\nI left the editor look as it is, since you like it. I did not build the planned items (folding, tab multi-selection, column selection, drag-and-drop, full encoding list) this turn. They are bigger changes, and I'd do folding first. Craft Anything's screenshot check still rates the empty window about 68% like your reference.",
+  "last_reply": "The editor should now open straight to its window with no terminal first. Cargo's debug builds were set up to show a console window, and I made that setting apply to all builds. The release build succeeded and the screenshot still draws. The main window did not change, and I did not launch a debug build to confirm the terminal is gone. Debug builds no longer print anything to a console, so you would need a log file to see their messages.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "decompiled": true
