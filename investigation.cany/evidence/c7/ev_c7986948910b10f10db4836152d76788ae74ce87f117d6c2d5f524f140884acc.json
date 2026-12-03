@@ -1,0 +1,64 @@
+{
+  "id": "ev_c7986948910b10f10db4836152d76788ae74ce87f117d6c2d5f524f140884acc",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14035590c"
+  },
+  "result": {
+    "calls": [
+      "sub_140350486"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x14035590c",
+    "function": "sub_14035590c",
+    "gotos": 0,
+    "inline_asm": 0,
+    "pseudo_code": "int64_t sub_14035590c(int64_t rcx)\n{\n    rax = *(uint64_t*)(rcx);\n    return sub_140350486(*(uint64_t*)(rax + 0x6c8)); /* tail call */\n}\n",
+    "signature": "int64_t sub_14035590c(int64_t rcx)",
+    "strings": [],
+    "structured": true
+  },
+  "summary": "Pseudo-C for sub_14035590c (5 lines).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14035590c"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

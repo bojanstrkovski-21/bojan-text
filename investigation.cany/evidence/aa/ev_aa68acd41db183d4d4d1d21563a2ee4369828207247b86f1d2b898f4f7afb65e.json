@@ -1,0 +1,45 @@
+{
+  "id": "ev_aa68acd41db183d4d4d1d21563a2ee4369828207247b86f1d2b898f4f7afb65e",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14035afaa"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14035afaa",
+    "function": "FUN_14035afaa",
+    "pseudo_code": "\r\nvoid FUN_14035afaa(longlong *param_1,byte param_2)\r\n\r\n{\r\n  double dVar1;\r\n  longlong lVar2;\r\n  double dVar3;\r\n  longlong lVar4;\r\n  longlong lVar5;\r\n  longlong lVar6;\r\n  longlong lVar7;\r\n  ulonglong uVar8;\r\n  undefined4 uVar9;\r\n  undefined4 uVar10;\r\n  undefined8 local_d0;\r\n  undefined8 local_c8;\r\n  undefined8 local_c0;\r\n  undefined1 local_b8 [16];\r\n  undefined8 local_a8;\r\n  undefined4 uStack_a0;\r\n  undefined4 uStack_9c;\r\n  undefined4 uStack_98;\r\n  undefined8 uStack_94;\r\n  undefined1 local_88 [72];\r\n  \r\n  FUN_14006eeca(local_88,*(longlong *)(*param_1 + 0x720) + 0x20);\r\n  dVar3 = DAT_1405aa2e8;\r\n  lVar5 = *(longlong *)(*param_1 + 0x720);\r\n  lVar6 = *(longlong *)(lVar5 + 0x20);\r\n  lVar4 = *(longlong *)(lVar5 + 0x28);\r\n  if (lVar6 != lVar4) {\r\n    uStack_98 = 0;\r\n    uStack_94 = 0;\r\n    local_a8 = 0;\r\n    uStack_a0 = 0;\r\n    uStack_9c = 0;\r\n    lVar7 = 0x10;\r\n    for (uVar8 = 0; uVar8 < (ulonglong)((lVar4 - lVar6) / 0x18); uVar8 = uVar8 + 1) {\r\n      lVar4 = *(longlong *)(lVar6 + -0x10 + lVar7);\r\n      lVar2 = *(longlong *)(lVar6 + -8 + lVar7);\r\n      if (lVar4 == lVar2) {\r\n        dVar1 = *(double *)(lVar6 + lVar7);\r\n        uVar9 = SUB84(dVar1,0);\r\n        uVar10 = (undefined4)((ulonglong)dVar1 >> 0x20);\r\n        if ((dVar1 == dVar3) && (!NAN(dVar1) && !NAN(dVar3))) goto LAB_14035b08f;\r\n      }\r\n      else {\r\n        if (param_2 == 0) {\r\n          if (lVar2 <= lVar4) {\r\n            lVar4 = lVar2;\r\n          }\r\n        }\r\n        else if (lVar4 <= lVar2) {\r\n          lVar4 = lVar2;\r\n        }\r\nLAB_14035b08f:\r\n        FUN_140365972(*param_1,local_b8,lVar4);\r\n        uVar9 = (undefined4)local_b8._0_8_;\r\n        uVar10 = SUB84(local_b8._0_8_,4);\r\n      }\r\n      local_d0 = FUN_14035fab1(param_1,lVar4,param_2 - 1 | 1,0,CONCAT44(uVar10,uVar9));\r\n      local_c0 = CONCAT44(uVar10,uVar9);\r\n      local_c8 = local_d0;\r\n      FUN_1404aeb00(&local_a8,&local_d0);\r\n      lVar6 = *(longlong *)(lVar5 + 0x20);\r\n      lVar4 = *(longlong *)(lVar5 + 0x28);\r\n      lVar7 = lVar7 + 0x18;\r\n    }\r\n    FUN_140089788(lVar5 + 0x20,&local_a8);\r\n    FUN_1403556c7(param_1,&local_a8,4);\r\n    lVar5 = *(longlong *)(*param_1 + 0x720);\r\n    *(undefined1 *)(*(longlong *)(lVar5 + 0x18) + 0x4dc) = 0;\r\n    FUN_14004cc10(lVar5 + 0x20,&local_a8);\r\n    FUN_140035790(&local_a8);\r\n    lVar5 = *(longlong *)(*param_1 + 0x720);\r\n  }\r\n  *(undefined1 *)(*(longlong *)(lVar5 + 0x18) + 0x4dc) = 0;\r\n  FUN_1404afa00(lVar5 + 0x20,local_88);\r\n  lVar5 = *(longlong *)(*(longlong *)(*param_1 + 0x720) + 0x20);\r\n  lVar6 = *(longlong *)(*(longlong *)(*param_1 + 0x720) + 0x28);\r\n  if (lVar5 != lVar6) {\r\n    if (param_2 != 0) {\r\n      lVar5 = lVar6 + -0x18;\r\n    }\r\n    FUN_14035514f(param_1,*(undefined8 *)(lVar5 + 8),4);\r\n  }\r\n  FUN_140035790(local_88);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14035afaa(longlong *param_1,byte param_2);"
+  },
+  "summary": "Pseudo-C for FUN_14035afaa from the Deep engine (90 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14035afaa"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

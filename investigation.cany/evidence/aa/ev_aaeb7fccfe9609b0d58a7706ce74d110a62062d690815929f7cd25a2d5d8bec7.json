@@ -1,0 +1,42 @@
+{
+  "id": "ev_aaeb7fccfe9609b0d58a7706ce74d110a62062d690815929f7cd25a2d5d8bec7",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_find",
+  "params": {
+    "address": "0x14072c0e0"
+  },
+  "result": {
+    "address": "0x14072c0e0",
+    "function": null,
+    "reason": "not in executable code"
+  },
+  "summary": "0x14072c0e0 isn't inside a known function.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "not_found",
+      "message": "the address may be in code the engine didn't discover (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14072c0e0"
+    }
+  ],
+  "links": []
+}

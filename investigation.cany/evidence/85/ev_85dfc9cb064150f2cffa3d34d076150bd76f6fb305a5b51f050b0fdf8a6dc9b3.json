@@ -1,0 +1,181 @@
+{
+  "id": "ev_85dfc9cb064150f2cffa3d34d076150bd76f6fb305a5b51f050b0fdf8a6dc9b3",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "sidebar"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1406b43f1",
+        "references": [
+          {
+            "from": "0x1400ad196",
+            "function": "sub_1400ad166"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Tab Sidebar Context.sublime-menu"
+      },
+      {
+        "address": "0x1406b51fa",
+        "references": [
+          {
+            "from": "0x140042ccd",
+            "function": "sub_140041bb4"
+          },
+          {
+            "from": "0x14005345e",
+            "function": "sub_140053352"
+          },
+          {
+            "from": "0x1400e75be",
+            "function": "sub_1400e7568"
+          }
+        ],
+        "section": ".rdata",
+        "text": "sidebar_on_right"
+      },
+      {
+        "address": "0x1406b8862",
+        "references": [
+          {
+            "from": "0x140042370",
+            "function": "sub_140041bb4"
+          }
+        ],
+        "section": ".rdata",
+        "text": "sidebar_container"
+      },
+      {
+        "address": "0x1406ba177",
+        "references": [
+          {
+            "from": "0x1400e758c",
+            "function": "sub_1400e7568"
+          }
+        ],
+        "section": ".rdata",
+        "text": "show_sidebar_button"
+      },
+      {
+        "address": "0x1406bb96b",
+        "references": [
+          {
+            "from": "0x1400e6f7f",
+            "function": "sub_1400e68ec"
+          }
+        ],
+        "section": ".rdata",
+        "text": "sidebar_button_control"
+      },
+      {
+        "address": "0x1406bc17d",
+        "references": [
+          {
+            "from": "0x1400e7012",
+            "function": "sub_1400e68ec"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Toggle Sidebar\nRight click to switch "
+      },
+      {
+        "address": "0x1406bc1c8",
+        "references": [
+          {
+            "from": "0x140076267",
+            "function": "sub_140076172"
+          },
+          {
+            "from": "0x1400aca4e",
+            "function": "sub_1400ac884"
+          }
+        ],
+        "section": ".rdata",
+        "text": "sidebar_label"
+      },
+      {
+        "address": "0x1406bda76",
+        "references": [
+          {
+            "from": "0x140078af4",
+            "function": "sub_140078a92"
+          },
+          {
+            "from": "0x1400ac951",
+            "function": "sub_1400ac884"
+          }
+        ],
+        "section": ".rdata",
+        "text": "sidebar_heading"
+      },
+      {
+        "address": "0x1406c0b5d",
+        "references": [
+          {
+            "from": "0x14004229d",
+            "function": "sub_140041bb4"
+          }
+        ],
+        "section": ".rdata",
+        "text": "sidebar_tree"
+      },
+      {
+        "address": "0x1406c46c6",
+        "references": [
+          {
+            "from": "0x140199bde",
+            "function": "sub_140199a38"
+          },
+          {
+            "from": "0x14030c0c9",
+            "function": "sub_14030bd3f"
+          },
+          {
+            "from": "0x14038e4e9",
+            "function": "sub_14038e246"
+          },
+          {
+            "from": "0x14039773d",
+            "function": "sub_140396e73"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[\n    {\n        \"class\": \"progress_bar_control\",\n        \"layer0.tint\": [32, 32, 32],\n        \"layer0.opacity\": 1.0,\n    },\n    {\n        \"class\": \"progress_gauge_control\",\n        \"layer0.tint\": [43, 102, 201],\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": [0, 6],\n    },\n    {\n        \"class\": \"dialog\",\n        \"layer0.tint\": [64, 64, 64],\n        \"layer0.opacity\": 1.0,\n    },\n    {\n        \"class\": \"title_label_control\",\n        \"font.size\": 24,\n        \"fg\": [255, 255, 255],\n    },\n    {\n        \"class\": \"icon_file_type\",\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": [8, 8],\n    },\n    {\n        \"class\": \"icon_folder\",\n        \"layer0.texture\": \"Theme - Default/fallback/folder_closed.png\",\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": [8, 8],\n    },\n    {\n        \"class\": \"icon_folder_loading\",\n        \"layer0.texture\":\n        {\n            \"keyframes\":\n            [\n                \"Theme - Default/fallback/folder_loading_01.png\",\n                \"Theme - Default/fallback/folder_loading_02.png\",\n                \"Theme - Default/fallback/folder_loading_03.png\",\n                \"Theme - Default/fallback/folder_loading_04.png\",\n                \"Theme - Default/fallback/folder_loading_05.png\",\n                \"Theme - Default/fallback/folder_loading_06.png\",\n                \"Theme - Default/fallback/folder_loading_07.png\",\n                \"Theme - Default/fallback/folder_loading_08.png\",\n                \"Theme - Default/fallback/folder_loading_09.png\",\n                \"Theme - Default/fallback/folder_loading_10.png\",\n                \"Theme - Default/fallback/folder_loading_11.png\",\n                \"Theme - Default/fallback/folder_loading_12.png\",\n                \"Theme - Default/fallback/folder_loading_13.png\",\n                \"Theme - Default/fallback/folder_loading_14.png\",\n                \"Theme - Default/fallback/folder_loading_15.png\",\n                \"Theme - Default/fallback/folder_loading_16.png\",\n                \"Theme - Default/fallback/folder_loading_17.png\",\n                \"Theme - Default/fallback/folder_loading_18.png\",\n                \"Theme - Default/fallback/folder_loading_19.png\",\n                \"Theme - Default/fallback/folder_loading_20.png\",\n            ],\n            \"loop\": true,\n            \"frame_time\": 0.08,\n        },\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": [8, 8],\n    },\n    {\n        \"class\": \"icon_folder_dup\",\n        \"layer0.texture\": \"Theme - Default/fallback/symlink.png\",\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": [8, 8],\n    },\n    {\n        \"class\": \"sidebar_button_control\",\n        \"layer0.texture\": \"Theme - Default/common/sidebar_button.png\",\n        \"layer0.tint\": \"#000\",\n        \"layer0.opacity\": 0.7,\n        \"content_margin\": [10, 11],\n    },\n    {\n        \"class\": \"sheet_container_control\",\n        \"layer0.opacity\": 1.0,\n    },\n    {\n        \"class\": \"scroll_tabs_left_button\",\n        \"content_margin\": [9, 7, 8, 6],\n        \"layer0.opacity\": 1.0,\n        \"layer0.texture\": \"Theme - Default/common/tab_scroll_left.png\",\n    },\n    {\n        \"class\": \"scroll_tabs_right_button\",\n        \"content_margin\": [9, 7, 8, 6],\n        \"layer0.opacity\": 1.0,\n        \"layer0.texture\": \"Theme - Default/common/tab_scroll_right.png\",\n    },\n    {\n        \"class\": \"show_tabs_dropdown_button\",\n        \"content_margin\": [9, 7, 8, 6],\n        \"layer0.opacity\": 1.0,\n        \"layer0.texture\": \"Theme - Default/common/tab_dropdown.png\",\n    },\n    {\n        \"class\": \"vcs_status_badge\",\n        \"parents\": [{\"class\": \"file_system_entry\", \"attributes\": [\"untracked\"]}],\n        \"layer0.texture\": \"Theme - Default/common/status_untracked.png\",\n        \"layer0.tint\": \"grey\",\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": 6\n    },\n    {\n        \"class\": \"vcs_status_badge\",\n        \"parents\": [{\"class\": \"file_system_entry\", \"attributes\": [\"modified\"]}],\n        \"layer0.texture\": \"Theme - Default/common/status_modified.png\",\n        \"layer0.tint\": \"var(--bluish)\",\n        \"layer0.opacity\": 1.0,\n        \"content_margin\": 6\n    },\n    {\n      "
+      }
+    ],
+    "total": 10
+  },
+  "summary": "10 strings match \"sidebar\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 10,
+    "total": 10
+  },
+  "locations": [],
+  "links": []
+}

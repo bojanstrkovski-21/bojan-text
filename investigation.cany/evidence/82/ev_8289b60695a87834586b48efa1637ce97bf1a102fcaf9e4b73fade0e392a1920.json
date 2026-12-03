@@ -1,0 +1,112 @@
+{
+  "id": "ev_8289b60695a87834586b48efa1637ce97bf1a102fcaf9e4b73fade0e392a1920",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14006fd7c"
+  },
+  "result": {
+    "calls": [
+      "sub_14002e7ec",
+      "sub_14003132c",
+      "sub_14003191a",
+      "sub_140035790",
+      "sub_14003af90",
+      "sub_140041436",
+      "sub_14005a644",
+      "sub_140065692",
+      "sub_140068aa6",
+      "sub_140068c54",
+      "sub_14006cdd4",
+      "sub_14006ed96",
+      "sub_14006eeca",
+      "sub_14006f0fc",
+      "sub_14006f400",
+      "sub_14006f56a",
+      "sub_14006f5d2",
+      "sub_14007072a",
+      "sub_14007074c",
+      "sub_14007075c",
+      "sub_140071906",
+      "sub_140071b0c",
+      "sub_14011418c",
+      "sub_14017b17c",
+      "sub_14017b196",
+      "sub_1403499a6",
+      "sub_14034c318",
+      "sub_14034d9b0",
+      "sub_14035568c",
+      "sub_14035c60a",
+      "sub_14035d88d",
+      "sub_140362a10",
+      "sub_140369ec0",
+      "sub_1404aeac0",
+      "sub_1404aeb00",
+      "sub_1404afa00",
+      "sub_1404afa60",
+      "sub_1404afd70"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x14006fd7c",
+    "function": "sub_14006fd7c",
+    "gotos": 23,
+    "inline_asm": 44,
+    "pseudo_code": "int64_t sub_14006fd7c(int64_t rcx)\n{\n    __asm(\"movaps [rsp+0x2f0], xmm8\");\n    __asm(\"movaps [rsp+0x2e0], xmm7\");\n    __asm(\"movaps [rsp+0x2d0], xmm6\");\n    rax = *(uint64_t*)(rcx + 0x558);\n    stack_c8 = rax;\n    if (rax != 0) {\n        *(uint32_t*)(rax + 16)++;\n        rax = stack_c8;\n        if (rax != 0) {\n            r13 = rcx;\n            rax = *(uint64_t*)(rax + 0x128);\n            stack_40 = rax;\n            if (rax != 0) {\n                *(uint32_t*)(rax + 8)++;\n            }\n            stack_3e = 0;\n            rax = sub_140362a10(&stack_40);\n            if (al != 0) {\n                sub_14035c60a(&stack_40);\n                stack_3e = 1;\n            }\n            rdi = &stack_50;\n            sub_14006f0fc(rdi, &stack_40);\n            r12 = *(uint64_t*)(rdi);\n            rsi = *(uint64_t*)(rdi + 8);\n            if (r12 != rsi) {\n                rbx = &stack_50;\n                __asm(\"movsd xmm6, [rbx+0x10]\");\n                stack_e0 &= 0;\n                __asm(\"xorps xmm0, xmm0\");\n                __asm(\"movaps [rsp+0xd0], xmm0\");\n                rdi = stack_40;\n                sub_14034c318(*(uint64_t*)(rdi + 0x6c8), rbx);\n                __asm(\"movups xmm0, [rbx]\");\n                __asm(\"movups xmm1, [rbx+0x10]\");\n                r14 = &stack_150;\n                *(uint64_t*)(rbx + 16) &= 0;\n                __asm(\"movaps [r14+0x10], xmm1\");\n                __asm(\"movaps [r14], xmm0\");\n                *(uint64_t*)(rbx + 0x18) = 15;\n                *(uint8_t*)(rbx) = 0;\n                sub_14002e7ec(rbx);\n                rax = sub_14003af90(r14, \"find_under_expand\");\n                stack_108 = rsi;\n                if (al != 0) {\nlabel_14006fec8:\n                    r8 = &stack_178;\n                    *(uint64_t*)(r8) = r12;\n                    *(uint64_t*)(r8 + 8) = rsi;\n                    __asm(\"movsd [r8+0x10], xmm6\");\n                    sub_1403499a6(*(uint64_t*)(rdi + 0x6c8), &stack_130);\n                    if (stack_3e == 1) {\nlabel_14006ff3f:\n                        sub_140065692(r13 + 0x18, &stack_130, &stack_d0, 0);\n                    } else {\n                    }\n                } else {\n                    rax = sub_14003af90(&stack_150, \"find_under_expand_skip\");\n                    if (al == 0) {\n                        sub_14006cdd4(r13 + 0x130, &stack_3e, &stack_d0, 0);\n                        r8 = &stack_178;\n                        *(uint64_t*)(r8) = r12;\n                        *(uint64_t*)(r8 + 8) = rsi;\n                        __asm(\"movsd [r8+0x10], xmm6\");\n                        sub_1403499a6(*(uint64_t*)(rdi + 0x6c8), &stack_130);\n                        goto label_14006ff3f;\n                    } else {\n                        goto label_14006fec8;\n                    }\n                }\n                r14 = r13 + 0xb8;\n                esi = 0;\n                r15 = &stack_50;\n                *(uint8_t*)(r15) = sil;\n                rbx = &stack_d0;\n                sub_14006cdd4(r13 + 0xe0, r15, rbx, 0);\n                *(uint8_t*)(r15) = sil;\n                r15 = &stack_50;\n                sub_14006cdd4(r14, r15, rbx, 0);\n                *(uint8_t*)(r15) = sil;\n                r14 = &stack_50;\n                sub_14006cdd4(r13 + 0x158, r14, rbx, 0);\n                *(uint8_t*)(r14) = 1;\n                sub_14006cdd4(r13 + 0x248, &stack_50, rbx, 0);\n                sub_14017b196(rbx);\n                r14 = *(uint64_t*)(rdi + 0x720);\n                al = stack_3e;\n                al ^= 1;\n                al |= bpl;\n                if (al != 1) {\n                    rsi = r14;\n                    r14 = &stack_50;\n                    *(uint32_t*)(r14) = 10;\n                    rax = sub_140068aa6(r14 + 0xa0, r14);\n                    rbx = rax;\n                    __asm(\"xorps xmm0, xmm0\");\n                    __asm(\"movups [r14+0xc], xmm0\");\n                    __asm(\"movaps [r14], xmm0\");\n                    *(uint64_t*)(r14 + 0x20) |= -1;\n                    __asm(\"movups [r14+0x28], xmm0\");\n                    *(uint32_t*)(r14 + 0x38) &= 0;\n                    r14 = &stack_50;\n                    sub_14006ed96(rax, r14);\n                    sub_140068c54(r14);\n                    rax = *(uint64_t*)(rsi + 0x28);\n                    rcx = *(uint64_t*)(rax - 8);\n                    rdx = &stack_1e0;\n                    *(uint64_t*)(rdx + 16) = rcx;\n                    __asm(\"movups xmm0, [rax-0x18]\");\n                    __asm(\"movaps [rdx], xmm0\");\n                    r14 = &stack_50;\n                    sub_1404aeac0(r14);\n                    sub_14005a644(rbx, r14);\n                    sub_140035790(r14);\n                    *(uint32_t*)(rbx + 0x20) &= 0;\n                    *(uint32_t*)(rbx + 0x38) &= 0;\n                    sub_140369ec0(rdi);\nlabel_1400705a4:\n                    sub_14006f400(r13);\n                } else {\n                    stack_3f = bpl;\n                    rdx = r14 + 0x20;\n                    stack_a0 = rdx;\n                    sub_14006eeca(&stack_a8);\n                    rsi = &stack_4c;\n                    *(uint32_t*)(rsi) &= 0;\n                    rax = sub_14006f56a(r13);\n                    ebx = eax;\n                    ebp &= 4;\n                    ebp >>= 2;\n                    ebx &= 2;\n                    ebx >>= 1;\n                    r15 = &stack_1d0;\n                    sub_14011418c(r15, &stack_130);\n                    stack_28 = rsi;\n                    stack_20 = bpl;\n                    ebp = 0;\n                    sub_14035d88d(&stack_110, r15, 0, ebx);\n                    ecx = 0xa0;\n                    rcx += *(uint64_t*)(rdi + 0x720);\n                    rdx = &stack_50;\n                    *(uint32_t*)(rdx) = 10;\n                    rax = sub_140071906();\n                    r15 = rax;\n                    rcx = *(uint64_t*)(rdi + 0x720);\n                    rax = *(uint64_t*)(rcx + 0xa0);\n                    stack_98 = r12;\n                    if (r15 == rax) {\nlabel_140070345:\n                        stack_90 = r13;\n                        rax = *(uint64_t*)(r14 + 0x28);\n                        rax -= *(uint64_t*)(r14 + 0x20);\n                        ecx = 0x18;\n                        __asm(\"cqo\");\n                        __asm(\"idiv rcx\");\n                        r15 = rax;\n                        eax = r15d;\n                        r12d = stack_4c;\n                        r14 = rax * 0x18;\n                        r14 += -16;\n                        __asm(\"xorps xmm7, xmm7\");\n                        r13 = &stack_50;\n                        rdi = &stack_110;\n                        rbx = &stack_190;\n                        while (true) {\n                            if (r15d <= 0) {\n                                goto label_140070466;\n                            } else {\n                                rsi = stack_40;\n                                rax = stack_a0;\n                                rax = *(uint64_t*)(rax);\n                                rdx = *(uint64_t*)(rax + r14 - 8);\n                                rax = *(uint64_t*)(rax + r14);\n                                rax = rdx;\n                                __asm(\"movups [rsp+0x28], xmm7\");\n                                stack_20 = rax;\n                                sub_14034d9b0(*(uint64_t*)(rsi + 0x6c8), r13, rdi, r12d);\n                                if (stack_50 != 1) {\n                                    goto label_140070462;\n                                } else {\n                                    rax = stack_58;\n                                    rcx = stack_60;\n                                    if (rax != rcx) {\nlabel_140070430:\n                                        if (rax == rcx) {\nlabel_14007044e:\n                                            sub_14007074c(r13);\n                                            r15d--;\n                                            r14 += -0x18;\n                                            continue;\n                                        } else {\n                                            rax = sub_1404afd70(&stack_a8, &stack_58);\n                                            if (al == 0) {\n                                                goto label_140070478;\n                                            } else {\n                                                goto label_14007044e;\n                                            }\n                                            break;\n                                        }\n                                        break;\n                                    } else {\n                                        __asm(\"movups [rsp+0x20], xmm7\");\n                                        stack_30 &= 0;\n                                        sub_14034d9b0(*(uint64_t*)(rsi + 0x6c8), rbx, rdi, r12d);\n                                        sub_14007072a(r13, rbx);\n                                        sub_14007074c(rbx);\n                                        if (stack_50 != 1) {\n                                            goto label_140070462;\n                                        } else {\n                                            rax = stack_58;\n                                            rcx = stack_60;\n                                            goto label_140070430;\n                                        }\n                                        break;\n                                    }\n                                    break;\n                                }\n                                break;\n                            }\n                            break;\n                        }\n                    } else {\n                        rdx = *(uint64_t*)(r15 + 0x30);\n                        if (*(uint64_t*)(r15 + 0x28) == rdx) {\n                            ebp = 0;\nlabel_140070331:\n                            if (r15 != rax) {\n                                rcx += 0xa0;\n                                sub_140071b0c(rcx, r15);\n                            }\n                            goto label_140070345;\n                        } else {\n                            stack_100 = r14;\n                            r8 = *(uint64_t*)(rdx - 0x18);\n                            rax = *(uint64_t*)(rdx - 16);\n                            __asm(\"movsd xmm7, [rdx-8]\");\n                            stack_f0 = rax;\n                            stack_f8 = r8;\n                            rax = r8;\n                            ebx = stack_4c;\n                            __asm(\"xorps xmm8, xmm8\");\n                            __asm(\"movups [rsp+0x28], xmm8\");\n                            stack_20 = rax;\n                            r12 = &stack_50;\n                            sub_14034d9b0(*(uint64_t*)(rdi + 0x6c8), r12, &stack_110, ebx);\n                            ebp = 0;\n                            r14d = 0;\n                            if (*(uint8_t*)(r12) == 1) {\n                                rsi = r13;\n                                rax = r15 + 0x28;\n                                stack_e8 = rax;\n                                r14 = &stack_58;\n                                rbp = &stack_190;\n                                r12 = &stack_110;\n                                r13 = &stack_50;\n                                while (true) {\n                                    rax = stack_58;\n                                    if (rax == stack_60) {\n                                        goto label_140070284;\n                                    } else {\n                                        rax = sub_1404afd70(stack_a0, r14);\n                                        r8 = stack_58;\n                                        rdx = stack_60;\n                                        if (al == 0) {\n                                            goto label_14007027f;\n                                        } else {\n                                            rdx = r8;\n                                            __asm(\"movups [rsp+0x28], xmm8\");\n                                            stack_20 = rdx;\n                                            sub_14034d9b0(*(uint64_t*)(rdi + 0x6c8), rbp, r12, ebx);\n                                            sub_14007072a(r13, rbp);\n                                            sub_14007074c(rbp);\n                                            if (stack_50 != 0) {\n                                                continue;\n                                            } else {\n                                                goto label_1400701ca;\n                                            }\n                                            break;\n                                        }\n                                        break;\n                                    }\n                                    break;\n                                }\n                            }\nlabel_1400702ff:\n                            sub_14007074c(&stack_50);\n                            if (r14l == 0) {\nlabel_1400705ae:\n                                sub_140041436(&stack_110);\n                                sub_140035790(&stack_a8);\n                            } else {\n                                if (bpl != 0) {\nlabel_140070525:\n                                    bpl &= 1;\n                                    sub_14006f5d2(r13, ebp);\n                                    rax = stack_a8;\n                                    if (rax != stack_b0) {\n                                        rsi = stack_40;\n                                        rcx = *(uint64_t*)(rsi + 0x720);\n                                        rax = *(uint64_t*)(rcx + 0x18);\n                                        edi = 0;\n                                        *(uint8_t*)(rax + 0x4dc) = dil;\n                                        rcx += 0x20;\n                                        sub_14007075c();\n                                        rcx = *(uint64_t*)(rsi + 0x720);\n                                        rax = *(uint64_t*)(rcx + 0x18);\n                                        *(uint8_t*)(rax + 0x4dc) = dil;\n                                        rcx += 0x20;\n                                        sub_1404afa00(rcx, &stack_a8);\n                                    }\n                                    sub_140041436(&stack_110);\n                                    sub_140035790(&stack_a8);\n                                    goto label_1400705a4;\n                                } else {\n                                    rcx = *(uint64_t*)(rdi + 0x720);\n                                    rax = *(uint64_t*)(rcx + 0xa0);\n                                    r14 = stack_100;\n                                    goto label_140070331;\n                                }\n                            }\n                        }\n                    }\n                }\nlabel_1400705c8:\n                sub_140041436(&stack_130);\n                sub_14002e7ec(&stack_150);\n                sub_14017b17c(&stack_d0);\n            }\n            sub_14003191a(&stack_40);\n        }\n    }\n    sub_14003132c(&stack_c8);\n    __asm(\"movaps xmm6, [rsp+0x2d0]\");\n    __asm(\"movaps xmm7, [rsp+0x2e0]\");\n    __asm(\"movaps xmm8, [rsp+0x2f0]\");\n    return rax;\nlabel_1400701ca:\n    ebp = 0;\n    r14d = 0;\nlabel_1400702fc:\n    r13 = rsi;\n    goto label_1400702ff;\nlabel_14007027f:\n    if (r8 != rdx) {\nlabel_1400702eb:\n        rbx = r14;\n        r14l = 1;\n        if (r8 != rdx) {\n            rax = sub_1404afd70(&stack_a8, rbx);\n            r13 = rsi;\n            if (al == 0) {\n                if (stack_3f != 0) {\n                    rdx = &stack_2b8;\n                    rax = stack_f8;\n                    *(uint64_t*)(rdx) = rax;\n                    rax = stack_f0;\n                    *(uint64_t*)(rdx + 8) = rax;\n                    __asm(\"movsd [rdx+0x10], xmm7\");\n                    sub_1404afa60(&stack_a8, rdx, 1, 0);\n                }\n                rax = *(uint64_t*)(rbx + 16);\n                rdx = &stack_280;\n                *(uint64_t*)(rdx + 16) = rax;\n                __asm(\"movups xmm0, [rbx]\");\n                __asm(\"movaps [rdx], xmm0\");\n                sub_1404aeb00(&stack_a8);\n                rax = *(uint64_t*)(rbx + 16);\n                rdx = &stack_260;\n                *(uint64_t*)(rdx + 16) = rax;\n                __asm(\"movups xmm0, [rbx]\");\n                __asm(\"movaps [rdx], xmm0\");\n                sub_14035568c(&stack_40, rdx, 7);\n                __asm(\"movups xmm0, [rbx]\");\n                rdx = &stack_240;\n                __asm(\"movaps [rdx], xmm0\");\n                rax = *(uint64_t*)(rbx + 16);\n                *(uint64_t*)(rdx + 16) = rax;\n                rbx = &stack_190;\n                sub_1404aeac0(rbx);\n                sub_14005a644(stack_e8, rbx);\n                sub_140035790(rbx);\n                sub_140369ec0(rdi);\n                r14l = 1;\n            } else {\n                ebp = 0;\n            }\n        } else {\n            ebp = 0;\n            goto label_1400702fc;\n        }\n    } else {\nlabel_140070284:\n        __asm(\"xorps xmm0, xmm0\");\n        __asm(\"movups [rsp+0x20], xmm0\");\n        stack_30 &= 0;\n        r12 = &stack_190;\n        sub_14034d9b0(*(uint64_t*)(rdi + 0x6c8), r12, &stack_110, ebx);\n        rbx = &stack_50;\n        sub_14007072a(rbx, r12);\n        sub_14007074c(r12);\n        ebp = 0;\n        r14d = 0;\n        r13 = rsi;\n        if (*(uint8_t*)(rbx) == 1) {\n            r8 = stack_58;\n            rdx = stack_60;\n            r14 = &stack_58;\n            goto label_1400702eb;\n        }\n    }\n    goto label_1400702ff;\nlabel_140070462:\n    esi = 0;\nlabel_1400704cc:\n    sub_14007074c(&stack_50);\n    r13 = stack_90;\n    rax = stack_98;\n    if (sil == 0) {\n        goto label_1400705ae;\n    } else {\nlabel_1400704ef:\n        if (stack_3f != 0) {\n            rdx = &stack_2a0;\n            *(uint64_t*)(rdx) = rax;\n            rax = stack_108;\n            *(uint64_t*)(rdx + 8) = rax;\n            __asm(\"movsd [rdx+0x10], xmm6\");\n            sub_1404afa60(&stack_a8, rdx, 1, 0);\n        }\n        goto label_140070525;\n    }\n    goto label_1400705c8;\nlabel_140070466:\n    r13 = stack_90;\n    rax = stack_98;\n    goto label_1400704ef;\nlabel_140070478:\n    rsi = &stack_58;\n    rax = *(uint64_t*)(rsi + 16);\n    rdx = &stack_220;\n    *(uint64_t*)(rdx + 16) = rax;\n    __asm(\"movups xmm0, [rsi]\");\n    __asm(\"movaps [rdx], xmm0\");\n    sub_1404aeb00(&stack_a8);\n    rax = *(uint64_t*)(rsi + 16);\n    rdx = &stack_200;\n    *(uint64_t*)(rdx + 16) = rax;\n    __asm(\"movups xmm0, [rsi]\");\n    __asm(\"movaps [rdx], xmm0\");\n    sub_14035568c(&stack_40, rdx, 7);\n    sil = 1;\n    goto label_1400704cc;\n}\n",
+    "signature": "int64_t sub_14006fd7c(int64_t rcx)",
+    "strings": [
+      "find_under_expand",
+      "find_under_expand_skip"
+    ],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_14006fd7c (455 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "23 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "inline_asm",
+      "message": "44 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14006fd7c"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

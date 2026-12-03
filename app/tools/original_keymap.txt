@@ -1,0 +1,353 @@
+ctrl+shift+n | new_window |  | 
+ctrl+shift+w | close_window |  | 
+ctrl+o | prompt_open_file |  | 
+ctrl+shift+t | reopen_last_file | {"source": "window"} | 
+alt+o | switch_file | {"extensions": ["cpp", "cxx", "cc", "c", "hpp", "h | 
+alt+shift+o | switch_file | {"extensions": ["cpp", "cxx", "cc", "c", "hpp", "h | 
+ctrl+n | new_file |  | 
+ctrl+s | save | {"async": true} | 
+ctrl+shift+s | prompt_save_as |  | 
+ctrl+f4 | close_file |  | 
+ctrl+w | close |  | 
+ctrl+w | close_transient |  | ctx
+ctrl+k , ctrl+b | toggle_side_bar |  | 
+f11 | toggle_full_screen |  | 
+shift+f11 | toggle_distraction_free |  | 
+backspace | left_delete |  | 
+shift+backspace | left_delete |  | 
+delete | right_delete |  | 
+enter | insert | {"characters": "\n"} | 
+shift+enter | insert | {"characters": "\n"} | 
+keypad_enter | insert | {"characters": "\n"} | 
+shift+keypad_enter | insert | {"characters": "\n"} | 
+ctrl+enter | select | {"extend": true, "clear_to_right": true} | ctx
+ctrl+keypad_enter | select | {"extend": true, "clear_to_right": true} | ctx
+shift+enter | select | {"extend": true} | ctx
+shift+keypad_enter | select | {"extend": true} | ctx
+alt+enter | select | {"replace": true} | ctx
+alt+keypad_enter | select | {"replace": true} | ctx
+ctrl+z | undo |  | 
+ctrl+shift+z | redo |  | 
+ctrl+y | redo_or_repeat |  | 
+ctrl+u | soft_undo |  | 
+ctrl+shift+u | soft_redo |  | 
+shift+delete | cut |  | 
+ctrl+insert | copy |  | 
+shift+insert | paste |  | 
+ctrl+x | cut |  | 
+ctrl+c | copy |  | 
+ctrl+v | paste |  | 
+ctrl+shift+v | paste_and_indent |  | 
+ctrl+k , ctrl+v | paste_from_history |  | 
+left | move | {"by": "characters", "forward": false} | 
+right | move | {"by": "characters", "forward": true} | 
+up | move | {"by": "lines", "forward": false} | 
+down | move | {"by": "lines", "forward": true} | 
+shift+left | move | {"by": "characters", "forward": false, "extend": t | 
+shift+right | move | {"by": "characters", "forward": true, "extend": tr | 
+shift+up | move | {"by": "lines", "forward": false, "extend": true} | 
+shift+down | move | {"by": "lines", "forward": true, "extend": true} | 
+ctrl+left | move | {"by": "words", "forward": false} | 
+ctrl+right | move | {"by": "word_ends", "forward": true} | 
+ctrl+shift+left | move | {"by": "words", "forward": false, "extend": true} | 
+ctrl+shift+right | move | {"by": "word_ends", "forward": true, "extend": tru | 
+alt+left | move | {"by": "subwords", "forward": false} | 
+alt+right | move | {"by": "subword_ends", "forward": true} | 
+alt+shift+left | move | {"by": "subwords", "forward": false, "extend": tru | 
+alt+shift+right | move | {"by": "subword_ends", "forward": true, "extend":  | 
+ctrl+alt+up | select_lines | {"forward": false} | 
+ctrl+alt+down | select_lines | {"forward": true} | 
+pageup | move | {"by": "pages", "forward": false} | 
+pagedown | move | {"by": "pages", "forward": true} | 
+shift+pageup | move | {"by": "pages", "forward": false, "extend": true} | 
+shift+pagedown | move | {"by": "pages", "forward": true, "extend": true} | 
+home | move_to | {"to": "bol", "extend": false} | 
+end | move_to | {"to": "eol", "extend": false} | 
+shift+home | move_to | {"to": "bol", "extend": true} | 
+shift+end | move_to | {"to": "eol", "extend": true} | 
+ctrl+home | move_to | {"to": "bof", "extend": false} | 
+ctrl+end | move_to | {"to": "eof", "extend": false} | 
+ctrl+shift+home | move_to | {"to": "bof", "extend": true} | 
+ctrl+shift+end | move_to | {"to": "eof", "extend": true} | 
+ctrl+up | scroll_lines | {"amount": 1.0} | 
+ctrl+down | scroll_lines | {"amount": -1.0} | 
+ctrl+pagedown | next_view |  | 
+ctrl+shift+pagedown | next_view | {"extend": true} | 
+ctrl+pageup | prev_view |  | 
+ctrl+shift+pageup | prev_view | {"extend": true} | 
+ctrl+tab | next_view_in_stack |  | 
+ctrl+shift+tab | prev_view_in_stack |  | 
+ctrl+a | select_all |  | 
+ctrl+shift+l | split_selection_into_lines |  | 
+escape | cancel |  | 
+escape | single_selection |  | ctx
+escape | clear_fields |  | ctx
+escape | clear_fields |  | ctx
+escape | hide_panel | {"cancel": true} | ctx
+escape | hide_overlay |  | ctx
+escape | hide_auto_complete |  | ctx
+escape | hide_popup |  | ctx
+tab | insert | {"characters": "\t"} | 
+tab | auto_complete | {"mini": true, "default": "\t", "commit_single": t | ctx
+tab | auto_complete | {"snippets_only": true, "default": "\t"} | ctx
+tab | expand_snippet |  | ctx
+tab | reindent |  | ctx
+tab | indent |  | ctx
+tab | move | {"by": "lines", "forward": true} | ctx
+tab | next_field |  | ctx
+tab | commit_completion |  | ctx
+shift+tab | insert | {"characters": "\t"} | 
+shift+tab | unindent |  | ctx
+shift+tab | unindent |  | ctx
+shift+tab | unindent |  | ctx
+shift+tab | move | {"by": "lines", "forward": false} | ctx
+shift+tab | prev_field |  | ctx
+ctrl+] | indent |  | 
+ctrl+k , ctrl+] | reindent | {"single_line": true} | 
+ctrl+[ | unindent |  | 
+insert | toggle_overwrite |  | 
+ctrl+l | expand_selection | {"to": "line"} | 
+alt+l | expand_selection | {"to": "line_prev"} | 
+ctrl+d | find_under_expand |  | 
+ctrl+k , ctrl+d | find_under_expand_skip |  | 
+ctrl+shift+space | expand_selection | {"to": "scope"} | 
+ctrl+shift+a | expand_selection | {"to": "smart"} | 
+ctrl+shift+m | expand_selection | {"to": "brackets"} | 
+ctrl+m | move_to | {"to": "brackets"} | 
+ctrl+shift+a | expand_selection | {"to": "tag"} | ctx
+alt+. | close_tag |  | 
+ctrl+q | toggle_record_macro |  | 
+ctrl+shift+q | run_macro |  | 
+ctrl+keypad_enter | run_macro_file | {"file": "res://Packages/Default/Add Line.sublime- | ctx
+ctrl+shift+keypad_enter | run_macro_file | {"file": "res://Packages/Default/Add Line Before.s | 
+keypad_enter | commit_completion |  | ctx
+ctrl+enter | run_macro_file | {"file": "res://Packages/Default/Add Line.sublime- | ctx
+ctrl+shift+enter | run_macro_file | {"file": "res://Packages/Default/Add Line Before.s | 
+enter | commit_completion |  | ctx
+ctrl+p | show_overlay | {"overlay": "goto", "show_files": true} | 
+ctrl+shift+p | show_overlay | {"overlay": "command_palette"} | 
+alt+shift+p | prompt_select_workspace |  | 
+ctrl+r | show_overlay | {"overlay": "goto", "text": "@"} | 
+ctrl+g | show_overlay | {"overlay": "goto", "text": ":"} | 
+ctrl+; | show_overlay | {"overlay": "goto", "text": "#"} | 
+f12 | goto_definition |  | 
+ctrl+f12 | goto_definition | {"side_by_side": true, "clear_to_right": true} | 
+shift+f12 | goto_reference |  | 
+ctrl+shift+f12 | goto_reference | {"side_by_side": true, "clear_to_right": true} | 
+ctrl+shift+r | goto_symbol_in_project |  | 
+alt+keypad_minus | jump_back |  | 
+alt+shift+keypad_minus | jump_forward |  | 
+alt+- | jump_back |  | 
+alt+shift+- | jump_forward |  | 
+f12 | auto_complete_open_link |  | ctx
+ctrl+i | show_panel | {"panel": "incremental_find", "reverse": false} | 
+ctrl+shift+i | show_panel | {"panel": "incremental_find", "reverse": true} | 
+ctrl+f | show_panel | {"panel": "find", "reverse": false} | 
+ctrl+h | show_panel | {"panel": "replace", "reverse": false} | 
+ctrl+shift+h | replace_next |  | 
+f3 | find_next |  | 
+shift+f3 | find_prev |  | 
+ctrl+f3 | find_under |  | 
+ctrl+shift+f3 | find_under_prev |  | 
+alt+f3 | find_all_under |  | 
+ctrl+e | slurp_find_string |  | 
+ctrl+shift+e | slurp_replace_string |  | 
+ctrl+shift+f | show_panel | {"panel": "find_in_files"} | 
+f4 | next_result |  | 
+shift+f4 | prev_result |  | 
+ctrl+. | next_modification |  | 
+ctrl+, | prev_modification |  | 
+ctrl+k , ctrl+z | revert_hunk |  | 
+ctrl+k , ctrl+shift+z | revert_modification |  | 
+ctrl+k , ctrl+/ | toggle_inline_diff |  | 
+ctrl+k , ctrl+; | toggle_inline_diff | {"prefer_hide": true} | 
+f6 | toggle_setting | {"setting": "spell_check"} | 
+ctrl+f6 | next_misspelling |  | 
+ctrl+shift+f6 | prev_misspelling |  | 
+ctrl+shift+up | swap_line_up |  | 
+ctrl+shift+down | swap_line_down |  | 
+ctrl+backspace | delete_word | {"forward": false} | 
+ctrl+shift+backspace | run_macro_file | {"file": "res://Packages/Default/Delete to Hard BO | 
+ctrl+delete | delete_word | {"forward": true} | 
+ctrl+shift+delete | run_macro_file | {"file": "res://Packages/Default/Delete to Hard EO | 
+ctrl+/ | toggle_comment | {"block": false} | 
+ctrl+shift+/ | toggle_comment | {"block": true} | 
+ctrl+j , ctrl+j | primary_j_changed |  | 
+ctrl+shift+j | join_lines |  | 
+ctrl+shift+d | duplicate_line |  | 
+ctrl+` | show_panel | {"panel": "console", "toggle": true} | 
+ctrl+space | auto_complete |  | 
+ctrl+space | move | {"by": "lines", "forward": true} | ctx
+ctrl+alt+shift+p | show_scope_name |  | 
+f7 | build |  | 
+ctrl+b | build |  | 
+ctrl+shift+b | build | {"select": true} | 
+ctrl+break | cancel_build |  | 
+ctrl+t | transpose |  | 
+f9 | sort_lines | {"case_sensitive": false} | 
+ctrl+f9 | sort_lines | {"case_sensitive": true} | 
+" | insert_snippet | {"contents": "\"$0\""} | ctx
+" | insert_snippet | {"contents": "\"${0:$SELECTION}\""} | ctx
+" | move | {"by": "characters", "forward": true} | ctx
+backspace | run_macro_file | {"file": "res://Packages/Default/Delete Left Right | ctx
+' | insert_snippet | {"contents": "'$0'"} | ctx
+' | insert_snippet | {"contents": "'${0:$SELECTION}'"} | ctx
+' | move | {"by": "characters", "forward": true} | ctx
+backspace | run_macro_file | {"file": "res://Packages/Default/Delete Left Right | ctx
+( | insert_snippet | {"contents": "($0)"} | ctx
+( | insert_snippet | {"contents": "(${0:$SELECTION})"} | ctx
+) | move | {"by": "characters", "forward": true} | ctx
+backspace | run_macro_file | {"file": "res://Packages/Default/Delete Left Right | ctx
+[ | insert_snippet | {"contents": "[$0]"} | ctx
+[ | insert_snippet | {"contents": "[${0:$SELECTION}]"} | ctx
+] | move | {"by": "characters", "forward": true} | ctx
+backspace | run_macro_file | {"file": "res://Packages/Default/Delete Left Right | ctx
+{ | insert_snippet | {"contents": "{$0}"} | ctx
+{ | wrap_block | {"begin": "{", "end": "}"} | ctx
+{ | insert_snippet | {"contents": "{${0:$SELECTION}}"} | ctx
+} | move | {"by": "characters", "forward": true} | ctx
+backspace | run_macro_file | {"file": "res://Packages/Default/Delete Left Right | ctx
+enter | run_macro_file | {"file": "res://Packages/Default/Add Line in Brace | ctx
+shift+enter | run_macro_file | {"file": "res://Packages/Default/Add Line in Brace | ctx
+enter | auto_indent_tag |  | ctx
+shift+enter | auto_indent_tag |  | ctx
+enter | insert | {"characters": "\n* "} | ctx
+enter | insert | {"characters": "\n * "} | ctx
+alt+shift+1 | set_layout | {"cols": [0.0, 1.0], "rows": [0.0, 1.0], "cells":  | 
+alt+shift+2 | set_layout | {"cols": [0.0, 0.5, 1.0], "rows": [0.0, 1.0], "cel | 
+alt+shift+3 | set_layout | {"cols": [0.0, 0.33, 0.66, 1.0], "rows": [0.0, 1.0 | 
+alt+shift+4 | set_layout | {"cols": [0.0, 0.25, 0.5, 0.75, 1.0], "rows": [0.0 | 
+alt+shift+8 | set_layout | {"cols": [0.0, 1.0], "rows": [0.0, 0.5, 1.0], "cel | 
+alt+shift+9 | set_layout | {"cols": [0.0, 1.0], "rows": [0.0, 0.33, 0.66, 1.0 | 
+alt+shift+5 | set_layout | {"cols": [0.0, 0.5, 1.0], "rows": [0.0, 0.5, 1.0], | 
+ctrl+1 | focus_group | {"group": 0} | 
+ctrl+2 | focus_group | {"group": 1} | 
+ctrl+3 | focus_group | {"group": 2} | 
+ctrl+4 | focus_group | {"group": 3} | 
+ctrl+5 | focus_group | {"group": 4} | 
+ctrl+6 | focus_group | {"group": 5} | 
+ctrl+7 | focus_group | {"group": 6} | 
+ctrl+8 | focus_group | {"group": 7} | 
+ctrl+9 | focus_group | {"group": 8} | 
+ctrl+shift+1 | move_to_group | {"group": 0} | 
+ctrl+shift+2 | move_to_group | {"group": 1} | 
+ctrl+shift+3 | move_to_group | {"group": 2} | 
+ctrl+shift+4 | move_to_group | {"group": 3} | 
+ctrl+shift+5 | move_to_group | {"group": 4} | 
+ctrl+shift+6 | move_to_group | {"group": 5} | 
+ctrl+shift+7 | move_to_group | {"group": 6} | 
+ctrl+shift+8 | move_to_group | {"group": 7} | 
+ctrl+shift+9 | move_to_group | {"group": 8} | 
+ctrl+0 | focus_side_bar |  | 
+ctrl+k , ctrl+up | new_pane |  | 
+ctrl+k , ctrl+shift+up | new_pane | {"move": false} | 
+ctrl+k , ctrl+down | close_pane |  | 
+ctrl+k , ctrl+left | focus_neighboring_group | {"forward": false} | 
+ctrl+k , ctrl+right | focus_neighboring_group |  | 
+ctrl+k , ctrl+shift+left | move_to_neighboring_group | {"forward": false} | 
+ctrl+k , ctrl+shift+right | move_to_neighboring_group |  | 
+alt+1 | select_by_index | {"index": 0} | 
+alt+2 | select_by_index | {"index": 1} | 
+alt+3 | select_by_index | {"index": 2} | 
+alt+4 | select_by_index | {"index": 3} | 
+alt+5 | select_by_index | {"index": 4} | 
+alt+6 | select_by_index | {"index": 5} | 
+alt+7 | select_by_index | {"index": 6} | 
+alt+8 | select_by_index | {"index": 7} | 
+alt+9 | select_last_tab |  | 
+ctrl+j , ctrl+up | unselect_others |  | 
+ctrl+j , ctrl+left | unselect_to_left |  | 
+ctrl+j , ctrl+right | unselect_to_right |  | 
+ctrl+j , ctrl+shift+left | select_to_left |  | 
+ctrl+j , ctrl+shift+right | select_to_right |  | 
+ctrl+j , ctrl+pageup | focus_to_left |  | 
+ctrl+j , ctrl+pagedown | focus_to_right |  | 
+alt+1 | focus_by_index | {"index": 0} | ctx
+alt+2 | focus_by_index | {"index": 1} | ctx
+alt+3 | focus_by_index | {"index": 2} | ctx
+alt+4 | focus_by_index | {"index": 3} | ctx
+alt+5 | focus_by_index | {"index": 4} | ctx
+alt+6 | focus_by_index | {"index": 5} | ctx
+alt+7 | focus_by_index | {"index": 6} | ctx
+alt+8 | focus_by_index | {"index": 7} | ctx
+alt+9 | focus_by_index | {"index": 8} | ctx
+alt+0 | focus_by_index | {"index": 9} | ctx
+f2 | next_bookmark |  | 
+shift+f2 | prev_bookmark |  | 
+ctrl+f2 | toggle_bookmark | {"toggle_line": true} | 
+ctrl+shift+f2 | clear_bookmarks |  | 
+alt+f2 | select_all_bookmarks |  | 
+ctrl+shift+k | run_macro_file | {"file": "res://Packages/Default/Delete Line.subli | 
+alt+q | wrap_lines |  | 
+ctrl+k , ctrl+u | upper_case |  | 
+ctrl+k , ctrl+l | lower_case |  | 
+ctrl+k , ctrl+space | set_mark |  | 
+ctrl+k , ctrl+a | select_to_mark |  | 
+ctrl+k , ctrl+w | delete_to_mark |  | 
+ctrl+k , ctrl+x | swap_with_mark |  | 
+ctrl+k , ctrl+y | yank |  | 
+ctrl+k , ctrl+k | run_macro_file | {"file": "res://Packages/Default/Delete to Hard EO | 
+ctrl+k , ctrl+backspace | run_macro_file | {"file": "res://Packages/Default/Delete to Hard BO | 
+ctrl+k , ctrl+g | clear_bookmarks | {"name": "mark"} | 
+ctrl+k , ctrl+c | show_at_center |  | 
+ctrl+keypad_plus | increase_font_size |  | 
+ctrl++ | increase_font_size |  | 
+ctrl+= | increase_font_size |  | 
+ctrl+keypad_minus | decrease_font_size |  | 
+ctrl+- | decrease_font_size |  | 
+ctrl+equals | increase_font_size |  | 
+ctrl+shift+equals | decrease_font_size |  | 
+ctrl+shift+keypad_plus | decrease_font_size |  | 
+alt+shift+w | insert_snippet | {"name": "Packages/XML/Snippets/xml-long-tag.subli | 
+ctrl+shift+[ | fold |  | 
+ctrl+shift+] | unfold |  | 
+ctrl+k , ctrl+1 | fold_by_level | {"level": 1} | 
+ctrl+k , ctrl+2 | fold_by_level | {"level": 2} | 
+ctrl+k , ctrl+3 | fold_by_level | {"level": 3} | 
+ctrl+k , ctrl+4 | fold_by_level | {"level": 4} | 
+ctrl+k , ctrl+5 | fold_by_level | {"level": 5} | 
+ctrl+k , ctrl+6 | fold_by_level | {"level": 6} | 
+ctrl+k , ctrl+7 | fold_by_level | {"level": 7} | 
+ctrl+k , ctrl+8 | fold_by_level | {"level": 8} | 
+ctrl+k , ctrl+9 | fold_by_level | {"level": 9} | 
+ctrl+k , ctrl+0 | unfold_all |  | 
+ctrl+k , ctrl+j | unfold_all |  | 
+ctrl+k , ctrl+t | fold_tag_attributes |  | 
+context_menu | context_menu |  | 
+shift+f10 | context_menu |  | 
+alt+c | toggle_case_sensitive |  | ctx
+alt+r | toggle_regex |  | ctx
+alt+w | toggle_whole_word |  | ctx
+alt+a | toggle_preserve_case |  | ctx
+enter | select |  | ctx
+keypad_enter | select |  | ctx
+enter | select |  | ctx
+keypad_enter | select |  | ctx
+keypad_enter | find_next |  | ctx
+shift+keypad_enter | find_prev |  | ctx
+alt+keypad_enter | find_all | {"close_panel": true} | ctx
+enter | find_next |  | ctx
+shift+enter | find_prev |  | ctx
+alt+enter | find_all | {"close_panel": true} | ctx
+keypad_enter | find_next |  | ctx
+shift+keypad_enter | find_prev |  | ctx
+alt+keypad_enter | find_all | {"close_panel": true} | ctx
+ctrl+alt+keypad_enter | replace_all | {"close_panel": true} | ctx
+enter | find_next |  | ctx
+shift+enter | find_prev |  | ctx
+alt+enter | find_all | {"close_panel": true} | ctx
+ctrl+alt+enter | replace_all | {"close_panel": true} | ctx
+keypad_enter | hide_panel |  | ctx
+shift+keypad_enter | chain | {"commands": [{"command": "find_prev"}, {"command" | ctx
+alt+keypad_enter | find_all | {"close_panel": true} | ctx
+enter | hide_panel |  | ctx
+shift+enter | chain | {"commands": [{"command": "find_prev"}, {"command" | ctx
+alt+enter | find_all | {"close_panel": true} | ctx
+keypad_enter | find_all |  | ctx
+alt+keypad_enter | find_all |  | ctx
+ctrl+alt+keypad_enter | replace_all |  | ctx
+alt+enter | find_all |  | ctx
+enter | find_all |  | ctx
+ctrl+alt+enter | replace_all |  | ctx
+shift+escape | show_panel | {"panel": "output.exec"} | ctx
+/ | close_tag | {"insert_slash": true} | ctx

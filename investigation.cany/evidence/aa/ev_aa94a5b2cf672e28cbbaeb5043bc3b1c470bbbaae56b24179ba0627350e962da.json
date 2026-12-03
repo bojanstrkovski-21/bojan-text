@@ -1,0 +1,58 @@
+{
+  "id": "ev_aa94a5b2cf672e28cbbaeb5043bc3b1c470bbbaae56b24179ba0627350e962da",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "split_selection_into_lines"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1406b7304",
+        "references": [
+          {
+            "from": "0x14035fc3d",
+            "function": "sub_14035fc1e"
+          },
+          {
+            "from": "0x140389054",
+            "function": "sub_140388bec"
+          }
+        ],
+        "section": ".rdata",
+        "text": "split_selection_into_lines"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings match \"split_selection_into_lines\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

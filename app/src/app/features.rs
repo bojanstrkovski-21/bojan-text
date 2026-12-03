@@ -13,13 +13,46 @@ pub enum LineEnding {
     Mac,
 }
 
+/// One text encoding, named the way Sublime lists it in File ▸ Reopen with Encoding.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Encoding {
     Utf8,
     Utf8Bom,
     Utf16Le,
     Utf16Be,
+    Win1252,
     Latin1,
+    Latin3,
+    Latin9,
+    MacRoman,
+    Win1250,
+    Latin2,
+    MacCe,
+    Win1251,
+    Iso88595,
+    Koi8R,
+    Koi8U,
+    Cp866,
+    Win1253,
+    Iso88597,
+    Win1254,
+    Iso88599,
+    Win1255,
+    Iso88598,
+    Win1256,
+    Iso88596,
+    Win1257,
+    Iso88594,
+    Iso885914,
+    Win1258,
+    Win874,
+    Gb18030,
+    Gbk,
+    Big5,
+    ShiftJis,
+    EucJp,
+    Iso2022Jp,
+    EucKr,
 }
 
 impl Encoding {
@@ -29,14 +62,102 @@ impl Encoding {
             Encoding::Utf8Bom => "UTF-8 with BOM",
             Encoding::Utf16Le => "UTF-16 LE",
             Encoding::Utf16Be => "UTF-16 BE",
+            Encoding::Win1252 => "Western (Windows 1252)",
             Encoding::Latin1 => "Western (ISO 8859-1)",
+            Encoding::Latin3 => "Western (ISO 8859-3)",
+            Encoding::Latin9 => "Western (ISO 8859-15)",
+            Encoding::MacRoman => "Western (Mac Roman)",
+            Encoding::Win1250 => "Central European (Windows 1250)",
+            Encoding::Latin2 => "Central European (ISO 8859-2)",
+            Encoding::MacCe => "Central European (Mac)",
+            Encoding::Win1251 => "Cyrillic (Windows 1251)",
+            Encoding::Iso88595 => "Cyrillic (ISO 8859-5)",
+            Encoding::Koi8R => "Cyrillic (KOI8-R)",
+            Encoding::Koi8U => "Cyrillic (KOI8-U)",
+            Encoding::Cp866 => "Cyrillic (Windows 866)",
+            Encoding::Win1253 => "Greek (Windows 1253)",
+            Encoding::Iso88597 => "Greek (ISO 8859-7)",
+            Encoding::Win1254 => "Turkish (Windows 1254)",
+            Encoding::Iso88599 => "Turkish (ISO 8859-9)",
+            Encoding::Win1255 => "Hebrew (Windows 1255)",
+            Encoding::Iso88598 => "Hebrew (ISO 8859-8)",
+            Encoding::Win1256 => "Arabic (Windows 1256)",
+            Encoding::Iso88596 => "Arabic (ISO 8859-6)",
+            Encoding::Win1257 => "Baltic (Windows 1257)",
+            Encoding::Iso88594 => "Baltic (ISO 8859-4)",
+            Encoding::Iso885914 => "Celtic (ISO 8859-14)",
+            Encoding::Win1258 => "Vietnamese (Windows 1258)",
+            Encoding::Win874 => "Thai (Windows 874)",
+            Encoding::Gb18030 => "Chinese (GB18030)",
+            Encoding::Gbk => "Chinese (GBK)",
+            Encoding::Big5 => "Chinese (Big5)",
+            Encoding::ShiftJis => "Japanese (Shift JIS)",
+            Encoding::EucJp => "Japanese (EUC-JP)",
+            Encoding::Iso2022Jp => "Japanese (ISO 2022-JP)",
+            Encoding::EucKr => "Korean (EUC-KR)",
         }
     }
-    pub const ALL: [Encoding; 5] = [Encoding::Utf8, Encoding::Utf8Bom, Encoding::Utf16Le, Encoding::Utf16Be, Encoding::Latin1];
+    /// encoding_rs label. UTF-16 is handled on its own.
+    fn rs_name(self) -> &'static str {
+        match self {
+            Encoding::Utf8 | Encoding::Utf8Bom => "utf-8",
+            Encoding::Utf16Le => "utf-16le",
+            Encoding::Utf16Be => "utf-16be",
+            Encoding::Win1252 => "windows-1252",
+            Encoding::Latin1 => "iso-8859-1",
+            Encoding::Latin3 => "iso-8859-3",
+            Encoding::Latin9 => "iso-8859-15",
+            Encoding::MacRoman => "macintosh",
+            Encoding::Win1250 => "windows-1250",
+            Encoding::Latin2 => "iso-8859-2",
+            Encoding::MacCe => "x-mac-ce",
+            Encoding::Win1251 => "windows-1251",
+            Encoding::Iso88595 => "iso-8859-5",
+            Encoding::Koi8R => "koi8-r",
+            Encoding::Koi8U => "koi8-u",
+            Encoding::Cp866 => "ibm866",
+            Encoding::Win1253 => "windows-1253",
+            Encoding::Iso88597 => "iso-8859-7",
+            Encoding::Win1254 => "windows-1254",
+            Encoding::Iso88599 => "iso-8859-9",
+            Encoding::Win1255 => "windows-1255",
+            Encoding::Iso88598 => "iso-8859-8",
+            Encoding::Win1256 => "windows-1256",
+            Encoding::Iso88596 => "iso-8859-6",
+            Encoding::Win1257 => "windows-1257",
+            Encoding::Iso88594 => "iso-8859-4",
+            Encoding::Iso885914 => "iso-8859-14",
+            Encoding::Win1258 => "windows-1258",
+            Encoding::Win874 => "windows-874",
+            Encoding::Gb18030 => "gb18030",
+            Encoding::Gbk => "gbk",
+            Encoding::Big5 => "big5",
+            Encoding::ShiftJis => "shift_jis",
+            Encoding::EucJp => "euc-jp",
+            Encoding::Iso2022Jp => "iso-2022-jp",
+            Encoding::EucKr => "euc-kr",
+        }
+    }
+    pub fn from_label(label: &str) -> Option<Encoding> {
+        Self::ALL.into_iter().find(|e| e.label().eq_ignore_ascii_case(label))
+    }
+    pub const ALL: [Encoding; 37] = [
+        Encoding::Utf8, Encoding::Utf8Bom, Encoding::Utf16Le, Encoding::Utf16Be, Encoding::Win1252, Encoding::Latin1, Encoding::Latin3, Encoding::Latin9, Encoding::MacRoman, Encoding::Win1250, Encoding::Latin2, Encoding::MacCe, Encoding::Win1251, Encoding::Iso88595, Encoding::Koi8R, Encoding::Koi8U, Encoding::Cp866, Encoding::Win1253, Encoding::Iso88597, Encoding::Win1254, Encoding::Iso88599, Encoding::Win1255, Encoding::Iso88598, Encoding::Win1256, Encoding::Iso88596, Encoding::Win1257, Encoding::Iso88594, Encoding::Iso885914, Encoding::Win1258, Encoding::Win874, Encoding::Gb18030, Encoding::Gbk, Encoding::Big5, Encoding::ShiftJis, Encoding::EucJp, Encoding::Iso2022Jp, Encoding::EucKr,
+    ];
 }
 
-/// Decode file bytes; `force` picks an encoding instead of detecting one.
-pub fn decode(bytes: &[u8], force: Option<Encoding>) -> (String, Encoding) {
+fn decode_rs(bytes: &[u8], enc: Encoding) -> String {
+    let coding = encoding_rs::Encoding::for_label(enc.rs_name().as_bytes()).unwrap_or(encoding_rs::WINDOWS_1252);
+    coding.decode(bytes).0.into_owned()
+}
+
+fn encode_rs(text: &str, enc: Encoding) -> Vec<u8> {
+    let coding = encoding_rs::Encoding::for_label(enc.rs_name().as_bytes()).unwrap_or(encoding_rs::WINDOWS_1252);
+    coding.encode(text).0.into_owned()
+}
+
+/// Decode file bytes. `force` picks an encoding; otherwise a BOM or valid UTF-8 wins, and anything else uses `fallback`.
+pub fn decode(bytes: &[u8], force: Option<Encoding>, fallback: Encoding) -> (String, Encoding) {
     let enc = force.unwrap_or_else(|| {
         if bytes.starts_with(&[0xEF, 0xBB, 0xBF]) {
             Encoding::Utf8Bom
@@ -47,18 +168,18 @@ pub fn decode(bytes: &[u8], force: Option<Encoding>) -> (String, Encoding) {
         } else if std::str::from_utf8(bytes).is_ok() {
             Encoding::Utf8
         } else {
-            Encoding::Latin1
+            fallback
         }
     });
     let text = match enc {
-        Encoding::Utf8 => String::from_utf8_lossy(bytes).to_string(),
-        Encoding::Utf8Bom => String::from_utf8_lossy(bytes.strip_prefix(&[0xEF, 0xBB, 0xBF][..]).unwrap_or(bytes)).to_string(),
+        Encoding::Utf8 => String::from_utf8_lossy(bytes).into_owned(),
+        Encoding::Utf8Bom => String::from_utf8_lossy(bytes.strip_prefix(&[0xEF, 0xBB, 0xBF][..]).unwrap_or(bytes)).into_owned(),
         Encoding::Utf16Le | Encoding::Utf16Be => {
             let b = bytes.strip_prefix(if enc == Encoding::Utf16Le { &[0xFF, 0xFE][..] } else { &[0xFE, 0xFF][..] }).unwrap_or(bytes);
             let units: Vec<u16> = b.chunks_exact(2).map(|c| if enc == Encoding::Utf16Le { u16::from_le_bytes([c[0], c[1]]) } else { u16::from_be_bytes([c[0], c[1]]) }).collect();
             String::from_utf16_lossy(&units)
         }
-        Encoding::Latin1 => bytes.iter().map(|&b| b as char).collect(),
+        other => decode_rs(bytes, other),
     };
     (text, enc)
 }
@@ -69,8 +190,28 @@ pub fn encode(text: &str, enc: Encoding) -> Vec<u8> {
         Encoding::Utf8Bom => [&[0xEF, 0xBB, 0xBF][..], text.as_bytes()].concat(),
         Encoding::Utf16Le => [0xFF, 0xFE].into_iter().chain(text.encode_utf16().flat_map(|u| u.to_le_bytes())).collect(),
         Encoding::Utf16Be => [0xFE, 0xFF].into_iter().chain(text.encode_utf16().flat_map(|u| u.to_be_bytes())).collect(),
-        Encoding::Latin1 => text.chars().map(|c| if (c as u32) < 256 { c as u8 } else { b'?' }).collect(),
+        other => encode_rs(text, other),
     }
+}
+
+/// Trim trailing spaces and, when asked, make sure the file ends with a newline. Used on save.
+pub fn tidy_on_save(text: &str, trim: bool, newline_at_eof: bool) -> String {
+    let mut out = if trim {
+        let mut s = String::with_capacity(text.len());
+        for (i, line) in text.split('\n').enumerate() {
+            if i > 0 {
+                s.push('\n');
+            }
+            s.push_str(line.trim_end_matches([' ', '\t']));
+        }
+        s
+    } else {
+        text.to_string()
+    };
+    if newline_at_eof && !out.is_empty() && !out.ends_with('\n') {
+        out.push('\n');
+    }
+    out
 }
 
 pub fn detect_line_ending(raw: &str) -> LineEnding {
@@ -178,6 +319,7 @@ impl App {
         if let Some(o) = f(&d.text, lo, hi) {
             d.text = o.text;
             d.view.select = Some(o.sel);
+            d.view.extra.clear();
         }
     }
 
@@ -237,7 +379,7 @@ impl App {
         }
     }
 
-    fn clipboard_set(&mut self, t: String) {
+    pub(super) fn clipboard_set(&mut self, t: String) {
         if t.is_empty() {
             return;
         }
@@ -359,6 +501,32 @@ impl App {
         };
         d.mod_cache = (h, r);
         r
+    }
+
+    /// Old lines of the current change, for Toggle Diff Hunk. Empty when the hunk only added lines.
+    pub(super) fn inline_diff_text(&self, idx: usize) -> String {
+        let Some(d) = self.docs.get(idx) else { return String::new() };
+        let Some((start, end)) = d.mod_cache.1 else { return String::new() };
+        let old: Vec<&str> = d.saved_text.split('\n').collect();
+        let new_len = d.text.split('\n').count();
+        let suffix = new_len.saturating_sub(end);
+        let old_end = old.len().saturating_sub(suffix);
+        if start >= old_end || start >= old.len() {
+            return String::new();
+        }
+        old[start..old_end.min(old.len())].join("\n")
+    }
+
+    pub(super) fn toggle_diff(&mut self) {
+        let idx = self.active;
+        let range = self.modified_range(idx);
+        let Some(d) = self.docs.get_mut(idx) else { return };
+        if range.is_none() {
+            d.view.inline_diff = false;
+            self.flash("No changes since the last save".into());
+            return;
+        }
+        d.view.inline_diff = !d.view.inline_diff;
     }
 
     fn revert_modification(&mut self) {
@@ -640,7 +808,7 @@ impl App {
                         if bytes.iter().take(4096).any(|b| *b == 0) {
                             continue; // binary
                         }
-                        decode(&bytes, None).0.replace("\r\n", "\n")
+                        decode(&bytes, None, Encoding::Win1252).0.replace("\r\n", "\n")
                     }
                 };
                 n += 1;
@@ -1216,6 +1384,38 @@ impl App {
                 let p = lo + 1 + ind.chars().count() + 1;
                 Some(Out { text: out, sel: (p, p) })
             }),
+            "toggle_spell" => {
+                self.s.spell_check = !self.s.spell_check;
+                if self.s.spell_check && self.spell_dict.is_none() {
+                    self.load_dictionary();
+                }
+            }
+            _ if id.starts_with("dict:") => {
+                self.s.dictionary = id[5..].to_string();
+                self.s.spell_check = true;
+                self.spell_dict = None;
+                self.spell_rx = None;
+                self.load_dictionary();
+            }
+            "next_misspelling" | "prev_misspelling" => {
+                let (lo, hi) = self.sel();
+                let Some(d) = self.docs.get(self.active) else { return true };
+                let ranges = d.spell.1.clone();
+                if ranges.is_empty() {
+                    self.log("No misspelled words");
+                    return true;
+                }
+                let cur = char_to_byte(&d.text, if id == "next_misspelling" { hi } else { lo });
+                let pick = if id == "next_misspelling" {
+                    ranges.iter().find(|r| r.0 >= cur && !(r.0 == cur && lo != hi)).or(ranges.first())
+                } else {
+                    ranges.iter().rev().find(|r| r.1 <= cur).or(ranges.last())
+                };
+                if let Some(&(a, b)) = pick {
+                    let (ca, cb) = (byte_to_char(&d.text, a), byte_to_char(&d.text, b));
+                    self.select(ca, cb);
+                }
+            }
             "reindent" =>self.edit_active(|t, lo, hi| Some(textops::reindent(t, lo, hi, &unit))),
             "close_all" => {
                 while !self.docs.is_empty() {
@@ -1230,7 +1430,7 @@ impl App {
                 if let Some(p) = self.docs.get(self.active).and_then(|d| d.path.clone()) {
                     if let Ok(bytes) = std::fs::read(&p) {
                         let enc = self.docs[self.active].encoding;
-                        let (t, _) = decode(&bytes, Some(enc));
+                        let (t, _) = decode(&bytes, Some(enc), Encoding::Win1252);
                         let t = t.replace("\r\n", "\n").replace('\r', "\n");
                         let d = &mut self.docs[self.active];
                         d.text = t.clone();
@@ -1259,6 +1459,8 @@ impl App {
                     d.view.focus = true;
                 }
             }
+            "soft_undo" => self.soft_step(true),
+            "soft_redo" => self.soft_step(false),
             "cut" => self.copy_or_cut(true),
             "copy" => self.copy_or_cut(false),
             "paste" => self.paste(false),
@@ -1393,6 +1595,9 @@ impl App {
             // Selection
             "single_selection" => {
                 let (lo, _) = self.sel();
+                if let Some(d) = self.docs.get_mut(self.active) {
+                    d.view.extra.clear();
+                }
                 self.select(lo, lo);
             }
             "select_all" => {
@@ -1440,7 +1645,44 @@ impl App {
             "find_prev" => self.find_step(false),
             "replace_next" => self.replace_step(),
             "quick_find" => self.quick_find(false),
-            "quick_add_next" => self.quick_find(true),
+            "quick_find_prev" => {
+                let (lo, hi) = self.sel();
+                if let Some(d) = self.docs.get(self.active) {
+                    let c: Vec<char> = d.text.chars().collect();
+                    let (a, b) = if lo == hi { textops::word_at(&c, lo) } else { (lo, hi) };
+                    if a != b {
+                        self.find.query = c[a..b].iter().collect();
+                        self.find.whole = false;
+                        let (case, regex) = (self.find.case, self.find.regex);
+                        self.find.case = true;
+                        self.find.regex = false;
+                        self.find_step(false);
+                        self.find.case = case;
+                        self.find.regex = regex;
+                    }
+                }
+            }
+            "reopen_closed" => {
+                if let Some(p) = self.closed_files.pop() {
+                    self.open_path(&p);
+                } else {
+                    self.log("No closed files to reopen");
+                }
+            }
+            "goto_words" => self.open_palette(PaletteMode::TextSearch),
+            "focus_side_bar" => {
+                self.s.show_sidebar = true;
+                self.focus_sidebar = true;
+            }
+            "tab_last" => {
+                if !self.docs.is_empty() {
+                    self.active = self.docs.len() - 1;
+                }
+            }
+            "toggle_case" => self.find.case = !self.find.case,
+            "toggle_regex" => self.find.regex = !self.find.regex,
+            "toggle_whole" => self.find.whole = !self.find.whole,
+            "replace_all_panel" => self.replace_all(),
             "use_sel_find" => {
                 self.find.query = self.word_or_selection();
                 self.log(format!("Find: {}", self.find.query));
@@ -1703,8 +1945,16 @@ impl App {
                 let _ = std::fs::create_dir_all(&p);
                 let _ = std::process::Command::new("explorer").arg(&p).spawn();
             }
-            "settings" => self.open_settings_file(),
-            "key_bindings" => self.open_generated("Key Bindings.md", super::menus::key_bindings_doc(), true),
+            "settings" => {
+                self.settings_open = true;
+                self.settings_section = 0;
+            }
+            "settings_file" => self.open_settings_file(),
+            "key_bindings" => {
+                self.settings_open = true;
+                self.settings_section = 4;
+            }
+            "key_bindings_doc" => self.open_generated("Key Bindings.md", super::menus::key_bindings_doc(), true),
             "mouse_bindings" => self.open_generated("Mouse Bindings.md", super::menus::mouse_bindings_doc(), true),
             "customize_scheme" => self.customize_scheme(),
             "choose_font" => self.open_palette(PaletteMode::Fonts),
@@ -1716,6 +1966,20 @@ impl App {
             _ => return false,
         }
         true
+    }
+
+    /// Load the dictionary named in `dictionary` (default en_US) from the Sublime
+    /// `Language - English` package, in the background.
+    pub(super) fn load_dictionary(&mut self) {
+        let dirs = highlight::default_package_dirs();
+        let stem = self.s.dictionary.clone();
+        let (tx, rx) = std::sync::mpsc::channel();
+        std::thread::spawn(move || {
+            let found = spell::find_dictionaries(&dirs);
+            let d = found.iter().find(|(_, _, s)| *s == stem).or(found.first()).and_then(|(label, pkg, s)| spell::load(pkg, s, label));
+            let _ = tx.send(d);
+        });
+        self.spell_rx = Some(rx);
     }
 
     pub(super) fn block_comment_tokens(&self) -> (String, String) {
@@ -1819,3 +2083,22 @@ pub fn scheme_to_json(t: &syntect::highlighting::Theme, name: &str) -> String {
 }
 
 use std::io::Read;
+
+#[cfg(test)]
+mod enc_tests {
+    use super::*;
+
+    #[test]
+    fn extra_encodings_and_save_tidy() {
+        let (s, e) = decode(&[0xE9], None, Encoding::Win1252);
+        assert_eq!(e, Encoding::Win1252);
+        assert_eq!(s, "é");
+        let (u, e) = decode("café".as_bytes(), None, Encoding::Win1252);
+        assert_eq!(e, Encoding::Utf8);
+        assert_eq!(u, "café");
+        assert_eq!(tidy_on_save("a  \nb\t", true, true), "a\nb\n");
+        assert_eq!(Encoding::ALL.len(), 37);
+        assert!(Encoding::from_label("Cyrillic (KOI8-R)").is_some());
+        assert!(encode("é", Encoding::Win1252).contains(&0xE9));
+    }
+}

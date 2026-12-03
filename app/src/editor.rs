@@ -43,6 +43,63 @@ impl ColorCache {
     }
 }
 
+fn is_bracket(c: char, angle: bool) -> bool {
+    matches!(c, '(' | ')' | '[' | ']' | '{' | '}' | '<' | '>') && (angle || !matches!(c, '<' | '>'))
+}
+
+/// The matching bracket for the character at the caret. Tags (`<` / `>`) are included when `tags` is set.
+fn bracket_pair(text: &str, cursor: usize, angle: bool, tags: bool) -> Option<(usize, usize)> {
+    let chars: Vec<char> = text.chars().collect();
+    if chars.is_empty() {
+        return None;
+    }
+    let i = cursor.min(chars.len());
+    let at = if i < chars.len() && is_bracket(chars[i], angle || tags) {
+        i
+    } else if i > 0 && is_bracket(chars[i - 1], angle || tags) {
+        i - 1
+    } else {
+        return None;
+    };
+    let open = chars[at];
+    let (pair, forward) = match open {
+        '(' => (')', true),
+        ')' => ('(', false),
+        '[' => (']', true),
+        ']' => ('[', false),
+        '{' => ('}', true),
+        '}' => ('{', false),
+        '<' => ('>', true),
+        '>' => ('<', false),
+        _ => return None,
+    };
+    let mut depth = 0i32;
+    if forward {
+        for j in at..chars.len() {
+            if chars[j] == open {
+                depth += 1;
+            } else if chars[j] == pair {
+                depth -= 1;
+                if depth == 0 {
+                    return Some((at, j));
+                }
+            }
+        }
+    } else {
+        for j in (0..=at).rev() {
+            if chars[j] == open {
+                depth += 1;
+            } else if chars[j] == pair {
+                depth -= 1;
+                if depth == 0 {
+                    return Some((j, at));
+                }
+            }
+        }
+    }
+    None
+}
+
 pub fn hash_text(s: &str) -> u64 {
     use std::hash::{Hash, Hasher};
     let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -56,6 +113,8 @@ pub struct ViewCfg<'a> {
     pub theme: &'a Theme,
     pub hl_key: String,
     pub pal: &'a Palette,
+    /// draw the gutter details of the original (box behind the current line number)
+    pub sublime_chrome: bool,
     pub font: FontId,
     pub line_height: f32,
     pub wrap: bool,
@@ -72,12 +131,26 @@ pub struct ViewCfg<'a> {
     pub diags: Option<&'a Vec<Diag>>,
     /// vertical guide columns (View ▸ Ruler)
     pub rulers: &'a [usize],
+    /// misspelled words (byte ranges) to underline
+    pub spell: &'a [(usize, usize)],
     /// wrap at this column when word wrap is on (0 = window width)
     pub wrap_column: usize,
     /// bookmarked line numbers (0-based)
     pub bookmarks: &'a [usize],
     /// lines changed since the last save: [start, end) (start == end marks deleted lines)
     pub modified: Option<(usize, usize)>,
+    /// old text of that change, shown beside it when Toggle Diff Hunk is on (empty = hidden)
+    pub diff_old: &'a str,
+    /// gutter buttons that fold / unfold (the setting fold_buttons)
+    pub fold_buttons: bool,
+    /// "none", "selection" or "all"
+    pub draw_white_space: &'a str,
+    pub indent_guides: bool,
+    pub match_brackets: bool,
+    pub match_angle: bool,
+    pub match_tags: bool,
+    pub scroll_speed: f32,
+    pub block_caret: bool,
 }
 
 #[derive(Default)]
@@ -93,6 +166,26 @@ pub struct ViewState {
     pub focus: bool,
     /// offset of the pointer inside the minimap viewport box while dragging it
     pub mm_grab: Option<f32>,
+    /// further selections besides the text box's own cursor (multiple cursors)
+    pub extra: Vec<crate::multi::Sel>,
+    /// hash of the text the extra selections belong to (they are dropped when it changes)
+    pub extra_hash: u64,
+    /// folded regions: (first line, last line); the lines after the first are hidden
+    pub folds: Vec<(usize, usize)>,
+    /// number of lines the folds belong to (they are dropped when it changes)
+    pub folds_lines: usize,
+    /// height of one text line in px (set by the view; used by Page Up / Down)
+    pub line_h: f32,
+    /// the next select request must not scroll the view (Page Down moves the caret only)
+    pub quiet_select: bool,
+    /// where the animated mouse-wheel scroll is heading (y offset)
+    pub wheel_target: Option<f32>,
+    /// tag attributes folded to "…": byte ranges [start, end) of the hidden text
+    pub attr_folds: Vec<(usize, usize)>,
+    /// hash of the text those ranges belong to
+    pub attr_hash: u64,
+    /// Edit ▸ Text ▸ Toggle Diff Hunk
+    pub inline_diff: bool,
 }
 
 #[derive(Default)]
@@ -101,9 +194,35 @@ pub struct ViewOutput {
     pub color_edit: Option<ColorMatch>,
     pub hover_char: Option<usize>,
     pub galley_rows: usize,
+    /// screen position of the caret (bottom-left), for the word-suggestion list
+    pub caret_pos: Option<Pos2>,
 }
 
-fn build_job(text: &str, cfg: &ViewCfg, hl: &HlCache, colors: &[ColorMatch], finds: &[(usize, usize)], wrap_width: f32) -> LayoutJob {
+/// Byte ranges of the folded (hidden) lines: every line after a fold's first line, with its line break.
+fn hidden_ranges(text: &str, folds: &[(usize, usize)]) -> Vec<(usize, usize)> {
+    if folds.is_empty() {
+        return Vec::new();
+    }
+    let starts: Vec<usize> = std::iter::once(0).chain(text.match_indices('\n').map(|(i, _)| i + 1)).collect();
+    let mut v: Vec<(usize, usize)> = Vec::new();
+    for &(h, l) in folds {
+        let (Some(&a), b) = (starts.get(h + 1), starts.get(l + 1).copied().unwrap_or(text.len())) else { continue };
+        if a < b {
+            v.push((a, b));
+        }
+    }
+    v.sort_unstable();
+    let mut out: Vec<(usize, usize)> = Vec::new();
+    for (a, b) in v {
+        match out.last_mut() {
+            Some(last) if a <= last.1 => last.1 = last.1.max(b),
+            _ => out.push((a, b)),
+        }
+    }
+    out
+}
+
+fn build_job(text: &str, cfg: &ViewCfg, hl: &HlCache, colors: &[ColorMatch], finds: &[(usize, usize)], hidden: &[(usize, usize)], wrap_width: f32) -> LayoutJob {
     let mut job = LayoutJob { text: text.to_string(), ..Default::default() };
     job.wrap.max_width = if cfg.wrap { wrap_width } else { f32::INFINITY };
     let base = TextFormat {
@@ -112,6 +231,11 @@ fn build_job(text: &str, cfg: &ViewCfg, hl: &HlCache, colors: &[ColorMatch], fin
         line_height: Some(cfg.line_height),
         ..Default::default()
     };
+    if text.is_empty() {
+        // an empty file still needs one full-height row (egui takes an empty row's height from the first section)
+        job.sections.push(egui::text::LayoutSection { leading_space: 0.0, byte_range: egui::text::ByteIndex(0)..egui::text::ByteIndex(0), format: base });
+        return job;
+    }
     // boundaries of overlays
     let mut cuts: Vec<usize> = Vec::new();
     if cfg.colorizer {
@@ -124,10 +248,28 @@ fn build_job(text: &str, cfg: &ViewCfg, hl: &HlCache, colors: &[ColorMatch], fin
         cuts.push(f.0);
         cuts.push(f.1);
     }
+    for r in cfg.spell {
+        cuts.push(r.0);
+        cuts.push(r.1);
+    }
+    for h in hidden {
+        cuts.push(h.0);
+        cuts.push(h.1);
+    }
     cuts.sort_unstable();
     cuts.dedup();
 
     let fmt_for = |a: usize, mut f: TextFormat| -> TextFormat {
+        // folded lines: no height, no ink
+        let hi = hidden.partition_point(|h| h.0 <= a);
+        if hi > 0 && a < hidden[hi - 1].1 {
+            f.font_id = FontId::monospace(1.0);
+            f.color = Color32::TRANSPARENT;
+            f.background = Color32::TRANSPARENT;
+            f.line_height = Some(0.5);
+            f.underline = Stroke::NONE;
+            return f;
+        }
         if cfg.colorizer {
             let i = colors.partition_point(|c| c.start <= a);
             if i > 0 && a < colors[i - 1].end {
@@ -145,6 +287,10 @@ fn build_job(text: &str, cfg: &ViewCfg, hl: &HlCache, colors: &[ColorMatch], fin
                     ColorStyle::Outline => {}
                 }
             }
+        }
+        let sp = cfg.spell.partition_point(|m| m.0 <= a);
+        if sp > 0 && a < cfg.spell[sp - 1].1 {
+            f.underline = Stroke::new(1.5, Color32::from_rgb(0xf0, 0x5d, 0x5d));
         }
         let j = finds.partition_point(|m| m.0 <= a);
         if j > 0 && a < finds[j - 1].1 {
@@ -259,15 +405,24 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     let char_w = ui.ctx().fonts_mut(|f| f.glyph_width(&cfg.font, '0'));
     let line_count = text.bytes().filter(|&b| b == b'\n').count() + 1;
     let digits = (line_count.max(1) as f32).log10().floor() as usize + 1;
-    let gutter_w = if cfg.line_numbers { (digits.max(2) as f32) * char_w + 36.0 } else { 18.0 };
+    let gutter_w = if cfg.line_numbers { (digits.max(if cfg.sublime_chrome { 1 } else { 2 }) as f32) * char_w + 36.0 } else { 18.0 };
     // the minimap is hidden in narrow panes so the text keeps its room
-    let mm_w = if cfg.minimap && full.width() > 400.0 { 110.0 } else { 0.0 };
+    let mm_w = if cfg.minimap && full.width() > 400.0 { 96.0 } else { 0.0 };
     let gutter_rect = Rect::from_min_max(full.min, Pos2::new(full.left() + gutter_w, full.bottom()));
     let mm_rect = Rect::from_min_max(Pos2::new(full.right() - mm_w, full.top()), full.max);
     let text_rect = Rect::from_min_max(Pos2::new(gutter_rect.right(), full.top()), Pos2::new(mm_rect.left(), full.bottom()));
 
     // apply a requested selection before the widget runs
     let te_id = id.with("te");
+    if !vs.extra.is_empty() && vs.extra_hash != hash_text(text) {
+        vs.extra.clear();
+    }
+    // Ctrl+click adds a cursor; a plain click goes back to one
+    let (press_ctrl, press_plain) = ui.input(|i| {
+        let inside = i.pointer.interact_pos().map(|p| text_rect.contains(p)).unwrap_or(false);
+        (i.pointer.primary_pressed() && i.modifiers.command && inside, i.pointer.primary_pressed() && !i.modifiers.command && inside)
+    });
+    let primary_before = vs.cursor;
     if let Some((a, b)) = vs.select.take() {
         let mut st = egui::TextEdit::load_state(ui.ctx(), te_id).unwrap_or_default();
         st.cursor.set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(a), egui::text::CCursor::new(b))));
@@ -282,6 +437,30 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
         vs.focus = false;
     }
 
+    // folds belong to the lines they were made on
+    let n_lines = text.matches('\n').count() + 1;
+    if vs.folds_lines != n_lines {
+        vs.folds.clear();
+        vs.folds_lines = n_lines;
+    }
+    let text_hash = hash_text(text);
+    if vs.attr_hash != text_hash {
+        vs.attr_folds.clear();
+        vs.attr_hash = 0;
+    }
+    let mut hidden = hidden_ranges(text, &vs.folds);
+    if !vs.attr_folds.is_empty() {
+        hidden.extend(vs.attr_folds.iter().copied());
+        hidden.sort_unstable();
+        let mut merged: Vec<(usize, usize)> = Vec::new();
+        for (a, b) in hidden {
+            match merged.last_mut() {
+                Some(last) if a <= last.1 => last.1 = last.1.max(b),
+                _ => merged.push((a, b)),
+            }
+        }
+        hidden = merged;
+    }
     let finds_q = cfg.find.map(|(q, c, r)| (q.to_string(), c, r));
     let col_wrap = if cfg.wrap && cfg.wrap_column > 0 { Some(cfg.wrap_column as f32 * char_w + 12.0) } else { None };
     let mut layouter = |ui: &egui::Ui, buf: &dyn egui::TextBuffer, wrap_width: f32| -> Arc<egui::Galley> {
@@ -292,7 +471,7 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
         }
         let finds = finds_q.as_ref().map(|(q, c, r)| find_matches(t, q, *c, *r)).unwrap_or_default();
         let ww = col_wrap.map(|w| w.min(wrap_width)).unwrap_or(wrap_width);
-        let job = build_job(t, cfg, &vs.hl, &vs.colors.list, &finds, ww);
+        let job = build_job(t, cfg, &vs.hl, &vs.colors.list, &finds, &hidden, ww);
         ui.ctx().fonts_mut(|f| f.layout_job(job))
     };
 
@@ -300,14 +479,49 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     if cfg.wrap {
         sa = egui::ScrollArea::vertical().id_salt(id.with("scroll")).auto_shrink([false, false]);
     }
+    sa = sa.animated(false);
     if let Some(y) = vs.set_scroll.take() {
+        vs.wheel_target = None;
         sa = sa.vertical_scroll_offset(y.max(0.0));
     }
+    // Mouse wheel (line units): 3 lines per notch. The original eases to the new position within about 0.15 s
+    // (picture-4.gif: 20 % of the distance in the first 100 ms frame, all of it in the next).
+    // The wheel events are taken in the app's raw-input hook; here they become a scroll target.
+    ui.ctx().data_mut(|d| d.insert_temp(egui::Id::new("editor_text_rect"), text_rect));
+    {
+        let notches = ui.ctx().data_mut(|d| d.remove_temp::<f32>(egui::Id::new("wheel_pending"))).unwrap_or(0.0);
+        let max = (vs.content_h - vs.view_h).max(0.0);
+        if notches != 0.0 {
+            let from = vs.wheel_target.unwrap_or(vs.scroll_y);
+            let lines = 3.0 * cfg.scroll_speed.max(0.1);
+            vs.wheel_target = Some((from - notches * lines * cfg.line_height).clamp(0.0, max));
+        }
+        if let Some(t) = vs.wheel_target {
+            let dt = ui.ctx().input(|i| i.stable_dt).min(0.1);
+            let k = 1.0 - (-dt / 0.04).exp();
+            let next = vs.scroll_y + (t - vs.scroll_y) * k;
+            if (t - next).abs() < 0.5 {
+                vs.wheel_target = None;
+                sa = sa.vertical_scroll_offset(t);
+            } else {
+                sa = sa.vertical_scroll_offset(next);
+                ui.ctx().request_repaint();
+            }
+        }
+    }
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(text_rect));
+    if cfg.sublime_chrome {
+        crate::theme::scroll_look(&mut child, cfg.pal.bg, Color32::from_gray(0x53));
+    }
     let view_rows = (text_rect.height() / cfg.line_height).ceil() as usize;
     let sel_take = vs.select.take();
+    let quiet = std::mem::take(&mut vs.quiet_select);
+    vs.line_h = cfg.line_height;
     let scroll_out = sa.show(&mut child, |ui| {
         let bg_idx = ui.painter().add(Shape::Noop);
+        if cfg.block_caret {
+            ui.visuals_mut().text_cursor.stroke.width = (cfg.font.size * 0.55).max(6.0);
+        }
         let te = egui::TextEdit::multiline(text)
             .id(te_id)
             .font(cfg.font.clone())
@@ -323,7 +537,12 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
         ui.allocate_space(egui::vec2(1.0, (text_rect.height() - cfg.line_height * 3.0).max(0.0)));
         if let Some((a, b)) = sel_take {
             let r = o.galley.pos_from_cursor(egui::text::CCursor::new(b.max(a))).translate(o.galley_pos.to_vec2());
-            ui.scroll_to_rect(r.expand(cfg.line_height * 2.0), Some(egui::Align::Center));
+            if quiet {
+                // Page Up / Down: the view stays put unless the caret would leave it (then it moves just enough)
+                ui.scroll_to_rect(r, None);
+            } else {
+                ui.scroll_to_rect(r.expand(cfg.line_height * 2.0), Some(egui::Align::Center));
+            }
         }
         (o, bg_idx)
     });
@@ -336,8 +555,24 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     if let Some(r) = o.cursor_range {
         vs.cursor = Some((r.primary.index.0, r.secondary.index.0));
     }
+    if !vs.folds.is_empty() {
+        if let Some((h, _)) = vs.cursor {
+            let cl = text[..char_to_byte(text, h)].matches('\n').count();
+            vs.folds.retain(|&(a, l)| !(cl > a && cl <= l));
+        }
+    }
+    if press_ctrl {
+        if let Some((h, a)) = primary_before {
+            vs.extra.push(crate::multi::Sel { a, h });
+            vs.extra = crate::multi::normalize(vs.extra.clone());
+            vs.extra_hash = hash_text(text);
+        }
+    } else if press_plain {
+        vs.extra.clear();
+    }
     let galley = &o.galley;
     let gpos = o.galley_pos;
+    out.caret_pos = vs.cursor.map(|(p, _)| galley.pos_from_cursor(egui::text::CCursor::new(p)).translate(gpos.to_vec2()).left_bottom());
     let painter = ui.painter().with_clip_rect(full);
     let text_painter = ui.painter().with_clip_rect(text_rect);
     let clip = text_rect;
@@ -345,12 +580,44 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     // current line highlight + gutter
     let cursor_char = vs.cursor.map(|c| c.0).unwrap_or(0);
     let cur_rect = galley.pos_from_cursor(egui::text::CCursor::new(cursor_char)).translate(gpos.to_vec2());
-    if cfg.highlight_line || o.response.has_focus() {
+    // Everything that goes behind the text: the current line, then the extra selections. (The extra
+    // selections used to be painted over the text, which hid it until the selection was gone.)
+    let mut behind: Vec<Shape> = Vec::new();
+    if cfg.highlight_line {
         let r = Rect::from_min_max(Pos2::new(text_rect.left(), cur_rect.top()), Pos2::new(text_rect.right(), cur_rect.bottom()));
-        if cfg.highlight_line {
-            ui.painter().set(bg_idx, Shape::rect_filled(r, 0.0, cfg.pal.line_hl));
+        behind.push(Shape::rect_filled(r, 0.0, cfg.pal.line_hl));
+    }
+    // extra cursors and selections
+    for sel in &vs.extra {
+        let (lo, hi) = (sel.lo(), sel.hi());
+        let a = galley.pos_from_cursor(egui::text::CCursor::new(lo)).translate(gpos.to_vec2());
+        if lo == hi {
+            text_painter.vline(a.left(), a.y_range(), Stroke::new(2.0, cfg.pal.caret));
+        } else {
+            let b = galley.pos_from_cursor(egui::text::CCursor::new(hi)).translate(gpos.to_vec2());
+            if (a.top() - b.top()).abs() < 1.0 {
+                behind.push(Shape::rect_filled(Rect::from_min_max(Pos2::new(a.left(), a.top()), Pos2::new(b.left(), a.bottom())), 0.0, cfg.pal.selection));
+            } else {
+                // several rows: first row to its end, whole rows between, last row up to the end
+                behind.push(Shape::rect_filled(Rect::from_min_max(Pos2::new(a.left(), a.top()), Pos2::new(text_rect.right(), a.bottom())), 0.0, cfg.pal.selection));
+                if b.top() - a.bottom() > 1.0 {
+                    behind.push(Shape::rect_filled(Rect::from_min_max(Pos2::new(text_rect.left(), a.bottom()), Pos2::new(text_rect.right(), b.top())), 0.0, cfg.pal.selection));
+                }
+                behind.push(Shape::rect_filled(Rect::from_min_max(Pos2::new(text_rect.left(), b.top()), Pos2::new(b.left(), b.bottom())), 0.0, cfg.pal.selection));
+            }
+            text_painter.vline(b.left(), b.y_range(), Stroke::new(2.0, cfg.pal.caret));
         }
     }
+    if cfg.match_brackets {
+        if let Some((a, b)) = bracket_pair(text, cursor_char, cfg.match_angle, cfg.match_tags) {
+            for at in [a, b] {
+                let ra = galley.pos_from_cursor(egui::text::CCursor::new(at)).translate(gpos.to_vec2());
+                let rb = galley.pos_from_cursor(egui::text::CCursor::new(at + 1)).translate(gpos.to_vec2());
+                behind.push(Shape::rect_stroke(Rect::from_min_max(ra.min, rb.max), 0.0, Stroke::new(1.0, cfg.pal.accent), egui::StrokeKind::Outside));
+            }
+        }
+    }
+    ui.painter().set(bg_idx, Shape::Vec(behind));
     painter.rect_filled(gutter_rect, 0.0, cfg.pal.bg);
 
     // walk galley rows: line numbers, indent guides, swatches
@@ -361,6 +628,10 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     let gutter_font = FontId::new(cfg.font.size * 0.92, cfg.font.family.clone());
     let cur_line_top = cur_rect.top();
     let colors = &vs.colors.list;
+    let regions: Vec<(usize, usize, usize)> = if cfg.fold_buttons && text.len() < 2_000_000 { crate::textops::fold_regions(text, cfg.tab_size.max(1)) } else { Vec::new() };
+    let gutter_hovered = ui.input(|i| i.pointer.hover_pos()).map(|p| gutter_rect.contains(p)).unwrap_or(false);
+    let mut toggle_fold: Option<usize> = None;
+    let mut diff_y: Option<f32> = None;
     let mut color_i = 0usize;
     let mut byte_idx = 0usize;
     for prow in galley.rows.iter() {
@@ -368,7 +639,7 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
         let row_h = prow.rect().height();
         let row_chars = prow.char_count_excluding_newline().0;
         let row_char_start = char_idx;
-        let visible = row_top + row_h >= clip.top() && row_top <= clip.bottom();
+        let visible = row_top + row_h >= clip.top() && row_top <= clip.bottom() && row_h >= 2.0;
         let row_text_len_bytes: usize = text_now[byte_idx..].chars().take(row_chars).map(|c| c.len_utf8()).sum();
         let row_byte_start = byte_idx;
         if at_line_start {
@@ -377,6 +648,9 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
                 let l0 = line_no - 1;
                 // changed since save: thin accent bar at the gutter's edge
                 if let Some((ma, mb)) = cfg.modified {
+                    if l0 == ma {
+                        diff_y = Some(row_top);
+                    }
                     let x = gutter_rect.right() - 2.5;
                     if l0 >= ma && l0 < mb {
                         painter.vline(x, row_top..=row_top + row_h, Stroke::new(2.5, mix(cfg.pal.accent, cfg.pal.bg, 0.15)));
@@ -399,14 +673,43 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
                 }
                 if cfg.line_numbers {
                     let is_cur = (row_top - cur_line_top).abs() < 1.0;
-                    let col = if is_cur { cfg.pal.fg } else { cfg.pal.gutter_fg };
+                    let hl_box = mix(cfg.pal.bg, cfg.pal.fg, 0.08);
+                    let col = if is_cur { crate::theme::ensure_contrast(cfg.pal.fg, if cfg.sublime_chrome { hl_box } else { cfg.pal.bg }, 6.0) } else { cfg.pal.gutter_fg };
+                    if is_cur && cfg.sublime_chrome {
+                        // the original draws a box behind the current line's number (reference/Capture.PNG: #2f2f2f)
+                        painter.rect_filled(Rect::from_min_max(Pos2::new(gutter_rect.left(), row_top), Pos2::new(gutter_rect.right(), row_top + row_h)), 0.0, hl_box);
+                    }
                     painter.text(
-                        Pos2::new(gutter_rect.right() - 17.0, row_top + row_h / 2.0),
+                        Pos2::new(gutter_rect.right() - if cfg.sublime_chrome { 10.0 } else { 17.0 }, row_top + row_h / 2.0),
                         egui::Align2::RIGHT_CENTER,
                         line_no.to_string(),
                         gutter_font.clone(),
                         col,
                     );
+                }
+                // folding: "…" after a folded line, triangle in the gutter
+                let folded = vs.folds.iter().any(|&(a, _)| a == l0);
+                if folded {
+                    let end_c = egui::text::CCursor::new(row_char_start + row_chars);
+                    let pe = galley.pos_from_cursor(end_c).translate(gpos.to_vec2());
+                    let mr = Rect::from_min_size(Pos2::new(pe.left() + 6.0, row_top + (row_h - 14.0) / 2.0), egui::vec2(24.0, 14.0));
+                    text_painter.rect_filled(mr, 3.0, mix(cfg.pal.bg, cfg.pal.fg, 0.2));
+                    text_painter.text(mr.center(), egui::Align2::CENTER_CENTER, "…", cfg.font.clone(), mix(cfg.pal.bg, cfg.pal.fg, 0.7));
+                    if ui.interact(mr, id.with(("fold_marker", l0)), Sense::click()).clicked() {
+                        toggle_fold = Some(l0);
+                    }
+                }
+                if cfg.fold_buttons && (folded || (gutter_hovered && regions.iter().any(|r| r.0 == l0))) {
+                    let c = Pos2::new(gutter_rect.right() - 9.0, row_top + row_h / 2.0);
+                    let pts = if folded {
+                        vec![Pos2::new(c.x - 2.5, c.y - 4.0), Pos2::new(c.x + 3.0, c.y), Pos2::new(c.x - 2.5, c.y + 4.0)]
+                    } else {
+                        vec![Pos2::new(c.x - 4.0, c.y - 2.5), Pos2::new(c.x + 4.0, c.y - 2.5), Pos2::new(c.x, c.y + 3.0)]
+                    };
+                    painter.add(Shape::convex_polygon(pts, mix(cfg.pal.bg, cfg.pal.fg, 0.5), Stroke::NONE));
+                    if ui.interact(Rect::from_center_size(c, egui::vec2(14.0, row_h)), id.with(("fold_button", l0)), Sense::click()).clicked() {
+                        toggle_fold = Some(l0);
+                    }
                 }
                 // indent guides (original: indent_guide_options = draw_normal)
                 let line_text = &text_now[row_byte_start..row_byte_start + row_text_len_bytes];
@@ -418,12 +721,33 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
                         _ => break,
                     }
                 }
-                if !line_text.trim().is_empty() {
+                if cfg.indent_guides && !line_text.trim().is_empty() {
                     let mut g = cfg.tab_size;
                     while g <= cols && g > 0 {
                         let x = gpos.x + 4.0 + (g - cfg.tab_size) as f32 * char_w + 1.0;
                         text_painter.vline(x, row_top..=row_top + row_h, Stroke::new(1.0, mix(cfg.pal.bg, cfg.pal.fg, 0.08)));
                         g += cfg.tab_size;
+                    }
+                }
+                if cfg.draw_white_space != "none" && visible {
+                    let (sel_lo, sel_hi) = vs.cursor.map(|(a, b)| (a.min(b), a.max(b))).unwrap_or((0, 0));
+                    let mut col_i = 0usize;
+                    let mut char_i = row_char_start;
+                    for ch in line_text.chars() {
+                        let show = match ch {
+                            ' ' | '\t' => cfg.draw_white_space == "all" || (sel_lo != sel_hi && char_i >= sel_lo && char_i < sel_hi),
+                            _ => false,
+                        };
+                        if show {
+                            let mark = if ch == '\t' { "→" } else { "·" };
+                            let x = gpos.x + 4.0 + col_i as f32 * char_w;
+                            text_painter.text(Pos2::new(x, row_top + row_h / 2.0), egui::Align2::LEFT_CENTER, mark, FontId::new(cfg.font.size * 0.7, cfg.font.family.clone()), mix(cfg.pal.bg, cfg.pal.fg, 0.35));
+                        }
+                        col_i += if ch == '\t' { cfg.tab_size - col_i % cfg.tab_size } else { 1 };
+                        char_i += 1;
+                        if ch != ' ' && ch != '\t' && cfg.draw_white_space != "all" {
+                            // keep scanning; spaces later in the line can still be selected
+                        }
                     }
                 }
             }
@@ -460,6 +784,72 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
             byte_idx += 1;
         }
         at_line_start = prow.ends_with_newline;
+    }
+
+    if let Some(l0) = toggle_fold {
+        if let Some(pos) = vs.folds.iter().position(|&(a, _)| a == l0) {
+            vs.folds.remove(pos);
+        } else if let Some(&(h, l, _)) = regions.iter().find(|r| r.0 == l0) {
+            vs.folds.push((h, l));
+            // keep the cursor out of the lines that just disappeared
+            if let Some((hc, _)) = vs.cursor {
+                let cl = text_now[..char_to_byte(text_now, hc)].matches('\n').count();
+                if cl > h && cl <= l {
+                    let mut start = 0usize;
+                    for (n, ln) in text_now.split('\n').enumerate() {
+                        if n == h {
+                            let c = byte_to_char(text_now, start + ln.len());
+                            vs.select = Some((c, c));
+                            break;
+                        }
+                        start += ln.len() + 1;
+                    }
+                }
+            }
+        }
+    }
+
+    // Toggle Diff Hunk: the lines from the last save, beside the change
+    if !cfg.diff_old.is_empty() {
+        if let Some(y) = diff_y {
+            let lines: Vec<&str> = cfg.diff_old.lines().take(8).collect();
+            if !lines.is_empty() {
+                let font = FontId::new(cfg.font.size * 0.92, cfg.font.family.clone());
+                let w = 280.0_f32.min((text_rect.width() - 24.0).max(40.0));
+                let h = lines.len() as f32 * cfg.line_height + 6.0;
+                let x = (text_rect.right() - w - 12.0).max(text_rect.left() + 8.0);
+                let r = Rect::from_min_size(Pos2::new(x, y), egui::vec2(w, h));
+                text_painter.rect_filled(r, 3.0, Color32::from_rgba_unmultiplied(0x3a, 0x18, 0x18, 230));
+                text_painter.rect_stroke(r, 3.0, Stroke::new(1.0, Color32::from_rgb(0xa0, 0x40, 0x40)), egui::StrokeKind::Outside);
+                for (i, line) in lines.iter().enumerate() {
+                    let shown: String = line.chars().take(48).collect();
+                    text_painter.text(
+                        Pos2::new(r.left() + 6.0, r.top() + 3.0 + i as f32 * cfg.line_height + cfg.line_height * 0.5),
+                        egui::Align2::LEFT_CENTER,
+                        format!("− {shown}"),
+                        font.clone(),
+                        Color32::from_rgb(0xf0, 0xb0, 0xb0),
+                    );
+                }
+            }
+        }
+    }
+    // folded tag attributes: a "…" where the attributes were
+    let mut unfold_attr: Option<usize> = None;
+    if vs.attr_hash == text_hash {
+        for (i, &(a, _)) in vs.attr_folds.iter().enumerate() {
+            let ch = byte_to_char(text, a);
+            let pe = galley.pos_from_cursor(egui::text::CCursor::new(ch)).translate(gpos.to_vec2());
+            let mr = Rect::from_min_size(Pos2::new(pe.left(), pe.top()), egui::vec2(18.0, cfg.line_height.min(16.0)));
+            text_painter.rect_filled(mr, 2.0, mix(cfg.pal.bg, cfg.pal.fg, 0.2));
+            text_painter.text(mr.center(), egui::Align2::CENTER_CENTER, "…", cfg.font.clone(), mix(cfg.pal.bg, cfg.pal.fg, 0.75));
+            if ui.interact(mr, id.with(("attrfold", i)), Sense::click()).clicked() {
+                unfold_attr = Some(i);
+            }
+        }
+    }
+    if let Some(i) = unfold_attr {
+        vs.attr_folds.remove(i);
     }
 
     // diagnostics squiggles and gutter markers
@@ -581,8 +971,8 @@ pub fn checker(p: &egui::Painter, r: Rect) {
 fn minimap(ui: &mut egui::Ui, id: egui::Id, rect: Rect, vs: &mut ViewState, cfg: &ViewCfg, line_count: usize, text: &str) {
     let p = ui.painter().with_clip_rect(rect);
     p.rect_filled(rect, 0.0, cfg.pal.bg);
-    let lh = 2.6f32; // minimap line height in px
-    let cw = 1.15f32;
+    let lh = 2.0f32; // minimap line height in px (measured: attachments/picture-1.png, 3 lines in 6 px)
+    let cw = 0.85f32; // px per character (measured: 73 characters span 62 px)
     let total_h = line_count as f32 * lh;
     let frac = if vs.content_h > vs.view_h { (vs.scroll_y / (vs.content_h - vs.view_h)).clamp(0.0, 1.0) } else { 0.0 };
     let overflow = (total_h - rect.height()).max(0.0);
@@ -630,7 +1020,7 @@ fn minimap(ui: &mut egui::Ui, id: egui::Id, rect: Rect, vs: &mut ViewState, cfg:
     // viewport colour: the minimap control's built-in default in sub_140387134
     // (u32 0x60444444 at +0x120 → r = g = b = 0x44, alpha 0x60)
     if resp.hovered() || resp.dragged() {
-        p.rect_filled(Rect::from_min_size(Pos2::new(rect.left(), vb_top), egui::vec2(rect.width(), vb_h)), 0.0, Color32::from_rgba_unmultiplied(0x44, 0x44, 0x44, 0x60));
+        p.rect_filled(Rect::from_min_size(Pos2::new(rect.left(), vb_top), egui::vec2(rect.width(), vb_h)), 0.0, if cfg.sublime_chrome { Color32::from_rgba_unmultiplied(255, 255, 255, 30) } else { Color32::from_rgba_unmultiplied(0x44, 0x44, 0x44, 0x60) });
     }
     let max_scroll = (vs.content_h - vs.view_h).max(0.0);
     let track = (total_h.min(rect.height()) - vb_h).max(1.0);

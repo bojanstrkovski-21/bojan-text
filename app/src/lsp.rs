@@ -528,3 +528,64 @@ pub fn char_col_from_utf16(line: &str, col16: usize) -> usize {
     }
     line.chars().count()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{Duration, Instant};
+
+    /// Real rust-analyzer on a saved file with a type error. Skipped when the
+    /// server is not installed. Not part of the everyday suite (`#[ignore]`).
+    #[test]
+    #[ignore]
+    fn rust_analyzer_reports_a_type_error() {
+        let Some(exe) = which("rust-analyzer") else {
+            eprintln!("rust-analyzer is not on PATH");
+            return;
+        };
+        let dir = std::env::temp_dir().join(format!("bojan_lsp_{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("src")).unwrap();
+        std::fs::write(
+            dir.join("Cargo.toml"),
+            "[package]\nname = \"bojan_lsp_check\"\nversion = \"0.1.0\"\nedition = \"2021\"\n",
+        )
+        .unwrap();
+        let src = dir.join("src").join("main.rs");
+        let text = "fn main() {\n    let x: i32 = \"no\";\n    let _ = x;\n}\n";
+        std::fs::write(&src, text).unwrap();
+        let spec = ServerSpec {
+            name: "rust-analyzer".into(),
+            command: vec!["rust-analyzer".into()],
+            exts: vec!["rs".into()],
+            source: "test".into(),
+            found: Some(exe),
+        };
+        let mut client = LspClient::start(&spec, Some(&dir)).expect("start rust-analyzer");
+        let deadline = Instant::now() + Duration::from_secs(60);
+        let mut hit = None;
+        while Instant::now() < deadline {
+            client.sync(&src, text, 1);
+            for ev in client.poll() {
+                if let LspEvent::Diagnostics(_, diags) = ev {
+                    if let Some(d) = diags.iter().find(|d| !d.message.is_empty()) {
+                        hit = Some(d.message.clone());
+                    }
+                }
+            }
+            if hit.is_some() && client.initialized {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(40));
+        }
+        let status = client.status.clone();
+        let log = client.log.clone();
+        drop(client);
+        let _ = std::fs::remove_dir_all(&dir);
+        assert!(
+            hit.is_some(),
+            "rust-analyzer sent no diagnostic. status={status} log={log:?}"
+        );
+        eprintln!("language check: {}", hit.unwrap());
+    }
+}

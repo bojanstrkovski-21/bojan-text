@@ -1,0 +1,20 @@
+{
+  "id": "unk_e75e8bef2f8f1b0c",
+  "revision": 2,
+  "question": "Soft Undo / Soft Redo: where the original's soft_undo_command / soft_redo_command (type names at 0x14072c170 / 0x14072c1a0) run and how many selection / edit steps they go back; the code is reached only through virtual tables, so no string or call points to it.",
+  "severity": "low",
+  "domain": "editing",
+  "status": "resolved",
+  "probes": [
+    "Find the vtable through the type descriptor's complete object locator and read slot 0 (run)",
+    "Use Ghidra once its analysis of sublime_text.exe works"
+  ],
+  "evidence_for": [
+    "ev_84511dca940fa0ae4600334e53c82540db4464f8125e35af8ed5cd1cac956a09",
+    "ev_ba6e8af0ba91d811dc8c9e7988036f034aced35c3f1723e8da01047511e9d027",
+    "ev_5865100d7c59793aa05a2a864b048b72d5771749b3bf4f1c26655d03a8f160dc",
+    "ev_fafac499ccf70bcc0360048773dca4318ca7603f7c4f5441b55685656914e0c3"
+  ],
+  "evidence_against": [],
+  "resolution": "Found with Ghidra through the command table 0x140388bec: soft_undo_command's run is 0x14038d08e, which calls 0x140362dbc: if the buffer has an undo or redo stack entry (0x14034c0de) it runs 0x14034b6b6, which pops exactly one record of the same undo stack Ctrl+Z uses (0x14034b8be, records of 0x68 bytes holding the edits and the selection) onto the redo stack, then scrolls the selection into view (mode 5). The app keeps one snapshot per edit or selection change instead."
+}

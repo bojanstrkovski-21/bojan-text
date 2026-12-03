@@ -1,0 +1,45 @@
+{
+  "id": "ev_f7e803309a38f95abbdb0ecfc4381249028f92a87d6d1e014b89ae436bc8f885",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1401614d6"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x1401614d6",
+    "function": "FUN_1401614d6",
+    "pseudo_code": "\r\nlonglong FUN_1401614d6(longlong param_1,undefined4 *param_2,undefined1 param_3,undefined8 param_4,\r\n                      undefined8 param_5)\r\n\r\n{\r\n  longlong lVar1;\r\n  undefined8 *puVar2;\r\n  undefined4 *puVar3;\r\n  undefined4 *puVar4;\r\n  undefined4 *local_2b8;\r\n  undefined4 *puStack_2b0;\r\n  undefined8 local_2a8;\r\n  undefined4 local_298;\r\n  undefined4 uStack_294;\r\n  undefined4 uStack_290;\r\n  undefined4 uStack_28c;\r\n  undefined4 local_288;\r\n  undefined4 uStack_284;\r\n  undefined4 uStack_280;\r\n  undefined4 uStack_27c;\r\n  undefined8 local_278;\r\n  undefined8 uStack_270;\r\n  undefined8 local_268;\r\n  undefined8 local_260;\r\n  undefined8 local_258;\r\n  undefined8 local_248;\r\n  undefined8 local_240;\r\n  undefined1 *local_238;\r\n  undefined1 local_230 [512];\r\n  \r\n  FUN_1401122e2(param_2,param_1);\r\n  *(undefined1 *)(param_1 + 0x20) = param_3;\r\n  *(undefined8 *)(param_1 + 0x28) = param_5;\r\n  *(undefined4 *)(param_1 + 0x30) = 1;\r\n  *(undefined8 *)(param_1 + 0x38) = 0;\r\n  *(undefined8 *)(param_1 + 0x40) = 0;\r\n  *(undefined8 *)(param_1 + 0x48) = 0;\r\n  *(undefined8 *)(param_1 + 0x50) = 0;\r\n  *(undefined8 *)(param_1 + 0x58) = 0;\r\n  *(undefined8 *)(param_1 + 0x60) = 0;\r\n  local_2a8 = 0;\r\n  local_268 = 0;\r\n  local_2b8 = (undefined4 *)0x0;\r\n  puStack_2b0 = (undefined4 *)0x0;\r\n  local_278 = 0;\r\n  uStack_270 = 0;\r\n  local_260 = 0x1000;\r\n  local_258 = 0x1000;\r\n  local_288 = *param_2;\r\n  uStack_284 = param_2[1];\r\n  uStack_280 = param_2[2];\r\n  uStack_27c = param_2[3];\r\n  FUN_140181680(param_4,&local_288,1,&local_2b8,&local_278);\r\n  FUN_1400d3546(param_1 + 0x38,(longlong)puStack_2b0 - (longlong)local_2b8 >> 6);\r\n  local_238 = local_230;\r\n  local_248 = 0;\r\n  local_240 = 0x200;\r\n  puVar4 = local_2b8;\r\n  for (puVar3 = local_2b8; puVar3 != puStack_2b0; puVar3 = puVar3 + 0x10) {\r\n    *(int *)(param_1 + 0x30) = *(int *)(param_1 + 0x30) + 1;\r\n    puVar2 = (undefined8 *)FUN_14051bbcc(0x30);\r\n    lVar1 = *(longlong *)(param_1 + 0x38);\r\n    *puVar2 = load_value_operation::read_callback::vftable;\r\n    puVar2[1] = param_1;\r\n    puVar2[2] = ((longlong)puVar4 - (longlong)local_2b8 >> 6) * 0x28 + lVar1;\r\n    local_298 = *puVar3;\r\n    uStack_294 = puVar3[1];\r\n    uStack_290 = puVar3[2];\r\n    uStack_28c = puVar3[3];\r\n    FUN_14017fd0a(param_4,&local_298,puVar2,0x40000000);\r\n    puVar4 = puVar4 + 0x10;\r\n  }\r\n  FUN_140161678(param_1);\r\n  FUN_140112064(&local_248);\r\n  FUN_14010d68a(&local_278);\r\n  FUN_140035790(&local_2b8);\r\n  return param_1;\r\n}\r\n\r\n",
+    "signature": "longlong FUN_1401614d6(longlong param_1,undefined4 *param_2,undefined1 param_3,undefined8 param_4,undefined8 param_5);"
+  },
+  "summary": "Pseudo-C for FUN_1401614d6 from the Deep engine (79 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1401614d6"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

@@ -1,15 +1,17 @@
 {
   "id": "unk_ac595143d331d62f",
-  "revision": 2,
+  "revision": 4,
   "question": "Exact look of the original window (tab bar height, sidebar width, padding) — no picture of the running original was captured",
   "severity": "medium",
   "domain": "ui",
-  "status": "blocked",
+  "status": "resolved",
   "probes": [
     "capture the running original's window with native_window_capture",
     "compare with rebuild_check picture diff"
   ],
-  "evidence_for": [],
+  "evidence_for": [
+    "ev_85dfc9cb064150f2cffa3d34d076150bd76f6fb305a5b51f050b0fdf8a6dc9b3"
+  ],
   "evidence_against": [],
-  "resolution": "Capturing the running original was declined. Colors come from the Default Dark theme and Mariana scheme files; tab bar 36 px, status bar 26 px, side bar 220 px and minimap 110 px are estimates, marked so in mechanics.json."
+  "resolution": "Settled from the person's own pictures (reference/ and attachments/picture-1.png, 100 % scale, pixel-measured): menu bar 22 px #2b2b2b, tab bar 32 px #414141 with 1 px #797979 separators, status bar 22 px #2e3238, side bar 157 px wide (#22262a, 20 px rows, selected row #393f46, label at 29 px), minimap 96 px wide, scroll bar 7 px, editor background #121212. The side bar width is whatever the person last dragged it to (157 px in the picture); Sublime keeps it in the session, so no fixed default exists in the theme files."
 }

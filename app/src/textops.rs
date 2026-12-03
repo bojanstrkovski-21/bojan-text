@@ -266,6 +266,92 @@ pub fn delete_to(text: &str, lo: usize, end: bool) -> (Out, String) {
     (Out { text: splice(&c, a, b, ""), sel: (a, a) }, s(&c[a..b]))
 }
 
+/// Auto-pairing, from Default (Windows).sublime-keymap ("Auto-pair quotes / brackets",
+/// `auto_match_enabled` = true by default). Returns the edit for typing `ch`, or None to
+/// let the character be typed normally.
+/// * selection + opener  -> wrap the selection (the selection stays inside);
+/// * quotes: pair when the text after the cursor starts with tab, space, `)`, `]`, `}`, `>`
+///   or the line end, and the text before does not end with the quote, a letter, digit or `_`;
+///   typing the closing quote in front of the same quote moves over it;
+/// * `(` and `[`: pair when what follows is tab, space, `)`, `]`, `;`, `}` or the line end;
+///   `{`: the same without `;`;
+/// * `)`, `]`, `}` in front of the same character moves over it.
+pub fn auto_pair(text: &str, lo: usize, hi: usize, ch: char) -> Option<Out> {
+    let c: Vec<char> = text.chars().collect();
+    if lo > hi || hi > c.len() {
+        return None; // stale cursor
+    }
+    let close = match ch {
+        '"' => '"',
+        '\'' => '\'',
+        '(' => ')',
+        '[' => ']',
+        '{' => '}',
+        ')' | ']' | '}' => {
+            if lo == hi && c.get(lo) == Some(&ch) {
+                return Some(Out { text: text.to_string(), sel: (lo + 1, lo + 1) });
+            }
+            return None;
+        }
+        _ => return None,
+    };
+    if lo != hi {
+        let mut out: String = c[..lo].iter().collect();
+        out.push(ch);
+        out.extend(c[lo..hi].iter());
+        out.push(close);
+        out.extend(c[hi..].iter());
+        return Some(Out { text: out, sel: (lo + 1, hi + 1) });
+    }
+    let prev = lo.checked_sub(1).map(|i| c[i]);
+    let next = c.get(lo).copied();
+    let quote = ch == '"' || ch == '\'';
+    if quote {
+        // typing the closing quote of a string: move over it
+        if next == Some(ch) {
+            let before = c[line_start(&c, lo)..lo].iter().filter(|x| **x == ch).count();
+            if before % 2 == 1 {
+                return Some(Out { text: text.to_string(), sel: (lo + 1, lo + 1) });
+            }
+        }
+        let follow_ok = next.map(|n| matches!(n, '\t' | ' ' | ')' | ']' | '}' | '>' | '\n')).unwrap_or(true);
+        let prev_bad = prev.map(|p| p == ch || p.is_ascii_alphanumeric() || p == '_').unwrap_or(false);
+        if !(follow_ok && !prev_bad) {
+            return None;
+        }
+    } else {
+        let follow_ok = next
+            .map(|n| match ch {
+                '{' => matches!(n, '\t' | ' ' | ')' | ']' | '}' | '\n'),
+                _ => matches!(n, '\t' | ' ' | ')' | ']' | ';' | '}' | '\n'),
+            })
+            .unwrap_or(true);
+        if !follow_ok {
+            return None;
+        }
+    }
+    let mut out: String = c[..lo].iter().collect();
+    out.push(ch);
+    out.push(close);
+    out.extend(c[lo..].iter());
+    Some(Out { text: out, sel: (lo + 1, lo + 1) })
+}
+
+/// Backspace between an auto-inserted pair deletes both ("Delete Left Right" macro).
+pub fn pair_backspace(text: &str, lo: usize, hi: usize) -> Option<Out> {
+    if lo != hi || lo == 0 {
+        return None;
+    }
+    let c: Vec<char> = text.chars().collect();
+    // the cursor can be one frame behind the text (after Soft Undo)
+    let (p, n) = (*c.get(lo - 1)?, *c.get(lo)?);
+    let pair = matches!((p, n), ('(', ')') | ('[', ']') | ('{', '}') | ('"', '"') | ('\'', '\''));
+    if !pair {
+        return None;
+    }
+    Some(Out { text: splice(&c, lo - 1, lo + 1, ""), sel: (lo - 1, lo - 1) })
+}
+
 /// Enter key (Default (Windows).sublime-keymap): inserts "\n" and, with `auto_indent`,
 /// copies the current line's indent. When `{` is right before the cursor and `}` right
 /// after it, the "Add Line in Braces" macro runs instead (blank indented line between).
@@ -979,6 +1065,15 @@ mod tests {
         assert_eq!(o.text, "x\nx\ny");
     }
     #[test]
+    fn tag_attribute_fold_span() {
+        let t = "<div class=\"a\" id=\"b\">";
+        let (a, b) = tag_attr_span(t, 5).unwrap();
+        assert_eq!(&t[a..b], " class=\"a\" id=\"b\"");
+        assert!(tag_attr_span("<div>", 2).is_none());
+        assert!(tag_attr_span("hello", 1).is_none());
+        assert!(tag_attr_span("<div class=\"a>b\">", 6).is_some());
+    }
+    #[test]
     fn tags_and_brackets() {
         let t = "<div><p>hi</p>";
         let o = close_tag(t, t.chars().count()).unwrap();
@@ -989,6 +1084,22 @@ mod tests {
         let (s, at) = expand_snippet("for ${1:i} in $2 {\n\t$0\n}");
         assert_eq!(s, "for i in  {\n\t\n}");
         assert_eq!(at, 4);
+    }
+    #[test]
+    fn auto_pair_rules() {
+        assert_eq!(auto_pair("", 0, 0, '(').unwrap().text, "()");
+        assert!(auto_pair("a", 1, 1, '"').is_none());
+        // after a letter a quote is not paired (it may be an apostrophe)
+        assert!(auto_pair("it", 2, 2, '\'').is_none());
+        // typing ) in front of ) moves over it
+        let o = auto_pair("()", 1, 1, ')').unwrap();
+        assert_eq!((o.text.as_str(), o.sel), ("()", (2, 2)));
+        // selection is wrapped
+        assert_eq!(auto_pair("abc", 0, 3, '[').unwrap().text, "[abc]");
+        // backspace removes the pair
+        assert_eq!(pair_backspace("{}", 1, 1).unwrap().text, "");
+        // no pair before a word character
+        assert!(auto_pair("x", 0, 0, '(').is_none());
     }
     #[test]
     fn enter_rules() {
@@ -1009,5 +1120,138 @@ mod tests {
     fn wrap() {
         let o = wrap_paragraph("one two three four five", 0, 0, 10);
         assert_eq!(o.text, "one two\nthree four\nfive");
+    }
+}
+
+/// Byte range of the attributes inside the tag that contains `cursor_char`, from the first
+/// space after the tag name up to (not including) `>`. None when the cursor is not in a tag
+/// that has attributes. Quotes are skipped, so a `>` inside an attribute does not end the tag.
+pub fn tag_attr_span(text: &str, cursor_char: usize) -> Option<(usize, usize)> {
+    let b = text.as_bytes();
+    let cur = text.char_indices().nth(cursor_char).map(|(i, _)| i).unwrap_or(text.len()).min(b.len());
+    let mut i = cur;
+    let mut walked = 0usize;
+    while i > 0 {
+        i -= 1;
+        walked += 1;
+        if walked > 4000 {
+            return None;
+        }
+        if b[i] == b'>' {
+            return None;
+        }
+        if b[i] != b'<' {
+            continue;
+        }
+        if b.get(i + 1) == Some(&b'/') {
+            return None;
+        }
+        let gt = tag_gt(b, i)?;
+        if cur > gt {
+            return None;
+        }
+        let mut j = i + 1;
+        while j < gt && (b[j].is_ascii_alphanumeric() || matches!(b[j], b':' | b'-' | b'_' | b'.')) {
+            j += 1;
+        }
+        if j >= gt || !matches!(b[j], b' ' | b'\t' | b'\n' | b'\r') {
+            return None;
+        }
+        return Some((j, gt));
+    }
+    None
+}
+
+fn tag_gt(b: &[u8], lt: usize) -> Option<usize> {
+    let mut i = lt + 1;
+    let mut quote = 0u8;
+    while i < b.len() {
+        let c = b[i];
+        if quote != 0 {
+            if c == quote {
+                quote = 0;
+            }
+        } else if c == b'"' || c == b'\'' {
+            quote = c;
+        } else if c == b'>' {
+            return Some(i);
+        } else if c == b'<' {
+            return None;
+        }
+        i += 1;
+    }
+    None
+}
+
+/// Foldable regions by indentation: (first line, last line, 0) for every line that is followed by more deeply
+/// indented lines (blank lines are ignored). Lines are counted from 0.
+pub fn fold_regions(text: &str, tab: usize) -> Vec<(usize, usize, usize)> {
+    let lines: Vec<&str> = text.split('\n').collect();
+    if lines.len() > 100_000 {
+        return Vec::new();
+    }
+    let ind: Vec<Option<usize>> = lines
+        .iter()
+        .map(|l| {
+            if l.trim().is_empty() {
+                None
+            } else {
+                let mut c = 0usize;
+                for ch in l.chars() {
+                    match ch {
+                        ' ' => c += 1,
+                        '\t' => c += tab - c % tab,
+                        _ => break,
+                    }
+                }
+                Some(c)
+            }
+        })
+        .collect();
+    let mut out = Vec::new();
+    for i in 0..lines.len() {
+        let Some(ii) = ind[i] else { continue };
+        let mut last = None;
+        let mut j = i + 1;
+        while j < lines.len() {
+            match ind[j] {
+                None => {}
+                Some(x) if x > ii => last = Some(j),
+                Some(_) => break,
+            }
+            j += 1;
+        }
+        if let Some(l) = last {
+            out.push((i, l, 0));
+        }
+    }
+    out
+}
+
+/// The same regions with their nesting depth (1 = not inside another region).
+pub fn fold_depths(regs: &[(usize, usize, usize)]) -> Vec<(usize, usize, usize)> {
+    let mut stack: Vec<usize> = Vec::new();
+    let mut out = Vec::with_capacity(regs.len());
+    for &(h, l, _) in regs {
+        while stack.last().map(|&e| e < h).unwrap_or(false) {
+            stack.pop();
+        }
+        out.push((h, l, stack.len() + 1));
+        stack.push(l);
+    }
+    out
+}
+
+#[cfg(test)]
+mod fold_tests {
+    use super::*;
+
+    #[test]
+    fn regions_and_depths() {
+        let t = "fn a() {\n    if x {\n        y();\n    }\n}\n\nfn b() {\n    z();\n}\n";
+        let r = fold_regions(t, 4);
+        assert_eq!(r, vec![(0, 3, 0), (1, 2, 0), (6, 7, 0)]);
+        let d = fold_depths(&r);
+        assert_eq!(d.iter().map(|x| x.2).collect::<Vec<_>>(), vec![1, 2, 1]);
     }
 }

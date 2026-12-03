@@ -1,0 +1,64 @@
+{
+  "id": "ev_f4fbd055d94b2802091b160535b2df6f0bb3fcb2793a470980e20d965e266d35",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140357d04"
+  },
+  "result": {
+    "calls": [
+      "sub_140359742"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x140357d04",
+    "function": "sub_140357d04",
+    "gotos": 0,
+    "inline_asm": 0,
+    "pseudo_code": "int64_t sub_140357d04(int64_t rcx, int64_t rdx)\n{\n    r9 = rdx;\n    rax = *(uint64_t*)(rcx);\n    rdx = *(uint64_t*)(rax + 0x6c8);\n    rax = *(uint64_t*)(rdx + 0x318);\n    if (*(uint64_t*)(rdx + 0x338) < 4 /* unsigned */) {\n        r8 = rdx + 0x320;\n    } else {\n        r8 = *(uint64_t*)(rdx + 0x320);\n    }\n    if (rax < 4 /* unsigned */) {\n        rdx += 0x300;\n        return sub_140359742(); /* tail call */\n    } else {\n        return sub_140359742(rcx, *(uint64_t*)(rdx + 0x300)); /* tail call */\n    }\n}\n",
+    "signature": "int64_t sub_140357d04(int64_t rcx, int64_t rdx)",
+    "strings": [],
+    "structured": true
+  },
+  "summary": "Pseudo-C for sub_140357d04 (18 lines).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140357d04"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ev_ba6e8af0ba91d811dc8c9e7988036f034aced35c3f1723e8da01047511e9d027",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140362dbc"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x140362dbc",
+    "function": "FUN_140362dbc",
+    "pseudo_code": "\r\nvoid FUN_140362dbc(longlong *param_1)\r\n\r\n{\r\n  longlong lVar1;\r\n  undefined8 uVar2;\r\n  char cVar3;\r\n  \r\n  lVar1 = *param_1;\r\n  uVar2 = *(undefined8 *)(lVar1 + 0x6c8);\r\n  cVar3 = FUN_14034c0de(uVar2);\r\n  if (cVar3 != '\\0') {\r\n    FUN_14034b6b6(uVar2,lVar1);\r\n    FUN_1403558d8(param_1,5);\r\n    return;\r\n  }\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_140362dbc(longlong *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_140362dbc from the Deep engine (19 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140362dbc"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

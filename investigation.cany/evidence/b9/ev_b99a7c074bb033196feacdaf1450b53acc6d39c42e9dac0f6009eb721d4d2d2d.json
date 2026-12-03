@@ -1,0 +1,49 @@
+{
+  "id": "ev_b99a7c074bb033196feacdaf1450b53acc6d39c42e9dac0f6009eb721d4d2d2d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "scroll_lines"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x14072c0b0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVscroll_lines_command@@"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings match \"scroll_lines\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

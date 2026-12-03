@@ -1,0 +1,69 @@
+{
+  "id": "ev_055b25177444ee690300bb1cdfd16fce64ec864fd7b17c42ec63d4ae45b63354",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": ".sublime-keymap"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1406b9aa0",
+        "references": [
+          {
+            "from": "0x140101bfd",
+            "function": "sub_140101bba"
+          },
+          {
+            "from": "0x140102acc",
+            "function": "sub_140102a8e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Default.sublime-keymap"
+      },
+      {
+        "address": "0x1406b9ab7",
+        "references": [
+          {
+            "from": "0x140101e5f",
+            "function": "sub_140101e2c"
+          }
+        ],
+        "section": ".rdata",
+        "text": "*.sublime-keymap"
+      }
+    ],
+    "total": 2
+  },
+  "summary": "2 strings match \".sublime-keymap\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2,
+    "total": 2
+  },
+  "locations": [],
+  "links": []
+}

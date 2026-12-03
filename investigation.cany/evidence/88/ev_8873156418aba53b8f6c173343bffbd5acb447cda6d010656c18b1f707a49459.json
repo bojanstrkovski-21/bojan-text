@@ -1,0 +1,4975 @@
+{
+  "id": "ev_8873156418aba53b8f6c173343bffbd5acb447cda6d010656c18b1f707a49459",
+  "subject": {
+    "kind": "pe",
+    "sha256": "ddf03e6e6bd1dbe2c7a0e8e342a98c383957514ec16c2d7a0f7b4fec62cd0a6b",
+    "name": "probe.exe"
+  },
+  "operation": "native_rust_binary_show",
+  "params": {
+    "path": "D:\\My Backups\\Bojan\\craft-text\\app\\tools\\probe\\target\\debug\\probe.exe"
+  },
+  "result": {
+    "container": "pe",
+    "file_size": 207110656,
+    "path": "D:\\My Backups\\Bojan\\craft-text\\app\\tools\\probe\\target\\debug\\probe.exe",
+    "report": {
+      "auditable": null,
+      "auditable_error": null,
+      "crates": [
+        {
+          "name": "accesskit",
+          "occurrences": 5,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.25.2"
+        },
+        {
+          "name": "addr2line",
+          "occurrences": 3,
+          "origin": "toolchain-vendored",
+          "source": "toolchain-vendored",
+          "version": "0.27.1"
+        },
+        {
+          "name": "ahash",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.8.12"
+        },
+        {
+          "name": "arboard",
+          "occurrences": 9,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "3.7.0"
+        },
+        {
+          "name": "arrayvec",
+          "occurrences": 5,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.7.8"
+        },
+        {
+          "name": "bitflags",
+          "occurrences": 11,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.13.2"
+        },
+        {
+          "name": "bytemuck",
+          "occurrences": 14,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.25.2"
+        },
+        {
+          "name": "byteorder-lite",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.0"
+        },
+        {
+          "name": "clipboard-win",
+          "occurrences": 6,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "5.4.3"
+        },
+        {
+          "name": "color",
+          "occurrences": 13,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.3.3"
+        },
+        {
+          "name": "crc32fast",
+          "occurrences": 9,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.5.4"
+        },
+        {
+          "name": "dpi",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.2"
+        },
+        {
+          "name": "ecolor",
+          "occurrences": 15,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "eframe",
+          "occurrences": 27,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "egui",
+          "occurrences": 108,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "egui-winit",
+          "occurrences": 12,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "egui_glow",
+          "occurrences": 9,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "emath",
+          "occurrences": 28,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "epaint",
+          "occurrences": 64,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.37.0"
+        },
+        {
+          "name": "error-code",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "3.4.0"
+        },
+        {
+          "name": "euclid",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.22.14"
+        },
+        {
+          "name": "fdeflate",
+          "occurrences": 7,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.3.7"
+        },
+        {
+          "name": "fearless_simd",
+          "occurrences": 48,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.4.1"
+        },
+        {
+          "name": "flate2",
+          "occurrences": 8,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.1.10"
+        },
+        {
+          "name": "foldhash",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.0"
+        },
+        {
+          "name": "font-types",
+          "occurrences": 24,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.12.7"
+        },
+        {
+          "name": "form_urlencoded",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.2.2"
+        },
+        {
+          "name": "gimli",
+          "occurrences": 4,
+          "origin": "toolchain-vendored",
+          "source": "toolchain-vendored",
+          "version": "0.34.0"
+        },
+        {
+          "name": "glow",
+          "occurrences": 11,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.17.0"
+        },
+        {
+          "name": "glutin",
+          "occurrences": 33,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.32.3"
+        },
+        {
+          "name": "glutin-winit",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.5.0"
+        },
+        {
+          "name": "glutin_egl_sys",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.7.1"
+        },
+        {
+          "name": "glutin_wgl_sys",
+          "occurrences": 1,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.6.1"
+        },
+        {
+          "name": "guillotiere",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.7.0"
+        },
+        {
+          "name": "harfrust",
+          "occurrences": 113,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.12.0"
+        },
+        {
+          "name": "hashbrown",
+          "occurrences": 12,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.17.1"
+        },
+        {
+          "name": "hashbrown",
+          "occurrences": 6,
+          "origin": "toolchain-vendored",
+          "source": "toolchain-vendored",
+          "version": "0.17.1"
+        },
+        {
+          "name": "icu_collections",
+          "occurrences": 16,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.4.0"
+        },
+        {
+          "name": "icu_locale_core",
+          "occurrences": 64,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.4.0"
+        },
+        {
+          "name": "icu_normalizer",
+          "occurrences": 5,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.4.0"
+        },
+        {
+          "name": "icu_properties",
+          "occurrences": 7,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.4.0"
+        },
+        {
+          "name": "icu_provider",
+          "occurrences": 5,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.4.0"
+        },
+        {
+          "name": "idna",
+          "occurrences": 11,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.1.0"
+        },
+        {
+          "name": "idna_adapter",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.2.2"
+        },
+        {
+          "name": "image",
+          "occurrences": 64,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.25.10"
+        },
+        {
+          "name": "itertools",
+          "occurrences": 7,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.15.0"
+        },
+        {
+          "name": "kurbo",
+          "occurrences": 65,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.13.1"
+        },
+        {
+          "name": "libloading",
+          "occurrences": 5,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.8.9"
+        },
+        {
+          "name": "litemap",
+          "occurrences": 1,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.8.3"
+        },
+        {
+          "name": "log",
+          "occurrences": 25,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.4.35"
+        },
+        {
+          "name": "memchr",
+          "occurrences": 4,
+          "origin": "toolchain-vendored",
+          "source": "toolchain-vendored",
+          "version": "2.8.3"
+        },
+        {
+          "name": "miniz_oxide",
+          "occurrences": 15,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.9.1"
+        },
+        {
+          "name": "miniz_oxide",
+          "occurrences": 2,
+          "origin": "toolchain-vendored",
+          "source": "toolchain-vendored",
+          "version": "0.9.1"
+        },
+        {
+          "name": "moxcms",
+          "occurrences": 87,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.8.1"
+        },
+        {
+          "name": "nohash-hasher",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.0"
+        },
+        {
+          "name": "num-traits",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.19"
+        },
+        {
+          "name": "once_cell",
+          "occurrences": 6,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.21.4"
+        },
+        {
+          "name": "parking_lot",
+          "occurrences": 12,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.12.5"
+        },
+        {
+          "name": "parking_lot_core",
+          "occurrences": 12,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.9.12"
+        },
+        {
+          "name": "peniko",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.6.1"
+        },
+        {
+          "name": "percent-encoding",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.3.2"
+        },
+        {
+          "name": "png",
+          "occurrences": 33,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.18.1"
+        },
+        {
+          "name": "polycool",
+          "occurrences": 10,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.4.0"
+        },
+        {
+          "name": "potential_utf",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.6"
+        },
+        {
+          "name": "pxfm",
+          "occurrences": 183,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.30"
+        },
+        {
+          "name": "raw-window-handle",
+          "occurrences": 9,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.6.2"
+        },
+        {
+          "name": "read-fonts",
+          "occurrences": 181,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.41.0"
+        },
+        {
+          "name": "rustc-demangle",
+          "occurrences": 3,
+          "origin": "toolchain-vendored",
+          "source": "toolchain-vendored",
+          "version": "0.1.28"
+        },
+        {
+          "name": "self_cell",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.3.0"
+        },
+        {
+          "name": "simd-adler32",
+          "occurrences": 5,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.3.10"
+        },
+        {
+          "name": "skrifa",
+          "occurrences": 99,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.44.0"
+        },
+        {
+          "name": "smallvec",
+          "occurrences": 11,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.16.4"
+        },
+        {
+          "name": "smol_str",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.2"
+        },
+        {
+          "name": "tinystr",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.8.5"
+        },
+        {
+          "name": "tracing",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.44"
+        },
+        {
+          "name": "tracing-core",
+          "occurrences": 19,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.36"
+        },
+        {
+          "name": "unicode-general-category",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.1.0"
+        },
+        {
+          "name": "unicode-properties",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.1.5"
+        },
+        {
+          "name": "unicode-segmentation",
+          "occurrences": 9,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.13.3"
+        },
+        {
+          "name": "url",
+          "occurrences": 15,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "2.5.8"
+        },
+        {
+          "name": "utf8_iter",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.1.0"
+        },
+        {
+          "name": "utf_types",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.0.0"
+        },
+        {
+          "name": "uuid",
+          "occurrences": 8,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.29.0"
+        },
+        {
+          "name": "vello_common",
+          "occurrences": 87,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.0"
+        },
+        {
+          "name": "vello_cpu",
+          "occurrences": 56,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.0"
+        },
+        {
+          "name": "webbrowser",
+          "occurrences": 4,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "1.2.6"
+        },
+        {
+          "name": "windows-sys",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.52.0"
+        },
+        {
+          "name": "winit",
+          "occurrences": 76,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.30.13"
+        },
+        {
+          "name": "writeable",
+          "occurrences": 3,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.6.4"
+        },
+        {
+          "name": "yoke",
+          "occurrences": 2,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.8.4"
+        },
+        {
+          "name": "zerotrie",
+          "occurrences": 8,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.2.5"
+        },
+        {
+          "name": "zerovec",
+          "occurrences": 17,
+          "origin": "index.crates.io-1949cf8c6b5b557f",
+          "source": "registry",
+          "version": "0.11.9"
+        }
+      ],
+      "is_rust": true,
+      "panic_messages": [
+        {
+          "count": 1,
+          "value": "called `Option::unwrap()` on a `None` value"
+        },
+        {
+          "count": 95,
+          "value": "called `Result::unwrap()` on an `Err` value"
+        },
+        {
+          "count": 1,
+          "value": "index out of bounds: the len is "
+        },
+        {
+          "count": 1,
+          "value": "attempt to add with overflow"
+        },
+        {
+          "count": 1,
+          "value": "attempt to subtract with overflow"
+        },
+        {
+          "count": 1,
+          "value": "attempt to multiply with overflow"
+        },
+        {
+          "count": 3,
+          "value": "RUST_BACKTRACE"
+        },
+        {
+          "count": 2,
+          "value": "rust_begin_unwind"
+        },
+        {
+          "count": 6,
+          "value": "rust_panic"
+        }
+      ],
+      "rustc_commits": [
+        {
+          "count": 1853,
+          "value": "58cf8f9c35b355199727627d07ae34a4e2846d67"
+        }
+      ],
+      "rustc_versions": [
+        {
+          "count": 363,
+          "value": "1.99.1 (58cf8f9c3 2026-10-13)"
+        }
+      ],
+      "signals": [
+        "104763 Rust-mangled symbol names",
+        "Rust toolchain source paths (/rustc/<commit>/)",
+        "rustc version string",
+        "92 Cargo dependency paths",
+        "Rust standard-library panic text"
+      ],
+      "source_paths": {
+        "dependencies": 1929,
+        "local": [
+          {
+            "count": 292,
+            "value": "library\\core\\src\\num\\uint_macros.rs"
+          },
+          {
+            "count": 286,
+            "value": "library\\core\\src\\ub_checks.rs"
+          },
+          {
+            "count": 264,
+            "value": "library\\core\\src\\option.rs"
+          },
+          {
+            "count": 260,
+            "value": "library\\core\\src\\ptr\\mod.rs"
+          },
+          {
+            "count": 256,
+            "value": "library\\core\\src\\ptr\\mut_ptr.rs"
+          },
+          {
+            "count": 251,
+            "value": "library\\core\\src\\ptr\\const_ptr.rs"
+          },
+          {
+            "count": 247,
+            "value": "library\\core\\src\\ptr\\non_null.rs"
+          },
+          {
+            "count": 242,
+            "value": "library\\core\\src\\slice\\mod.rs"
+          },
+          {
+            "count": 232,
+            "value": "library\\core\\src\\cmp.rs"
+          },
+          {
+            "count": 222,
+            "value": "library\\core\\src\\intrinsics\\mod.rs"
+          },
+          {
+            "count": 201,
+            "value": "library\\core\\src\\iter\\traits\\iterator.rs"
+          },
+          {
+            "count": 200,
+            "value": "library\\core\\src\\slice\\index.rs"
+          },
+          {
+            "count": 193,
+            "value": "library\\core\\src\\result.rs"
+          },
+          {
+            "count": 192,
+            "value": "library\\core\\src\\fmt\\mod.rs"
+          },
+          {
+            "count": 186,
+            "value": "library\\core\\src\\ptr\\metadata.rs"
+          },
+          {
+            "count": 185,
+            "value": "src\\lib.rs"
+          },
+          {
+            "count": 183,
+            "value": "library\\core\\src\\slice\\iter.rs"
+          },
+          {
+            "count": 180,
+            "value": "library\\core\\src\\mem\\mod.rs"
+          },
+          {
+            "count": 170,
+            "value": "library\\core\\src\\iter\\traits\\collect.rs"
+          },
+          {
+            "count": 164,
+            "value": "library\\core\\src\\slice\\raw.rs"
+          },
+          {
+            "count": 160,
+            "value": "library\\core\\src\\convert\\mod.rs"
+          },
+          {
+            "count": 154,
+            "value": "library\\core\\src\\hint.rs"
+          },
+          {
+            "count": 140,
+            "value": "library\\alloc\\src\\raw_vec\\mod.rs"
+          },
+          {
+            "count": 139,
+            "value": "library\\core\\src\\macros\\mod.rs"
+          },
+          {
+            "count": 138,
+            "value": "library\\core\\src\\ops\\function.rs"
+          },
+          {
+            "count": 128,
+            "value": "library\\alloc\\src\\vec\\mod.rs"
+          },
+          {
+            "count": 118,
+            "value": "library\\core\\src\\convert\\num.rs"
+          },
+          {
+            "count": 116,
+            "value": "library\\core\\src\\mem\\maybe_uninit.rs"
+          },
+          {
+            "count": 113,
+            "value": "library\\core\\src\\mem\\manually_drop.rs"
+          },
+          {
+            "count": 112,
+            "value": "library\\core\\src\\num\\niche_types.rs"
+          },
+          {
+            "count": 111,
+            "value": "library\\core\\src\\alloc\\layout.rs"
+          },
+          {
+            "count": 111,
+            "value": "library\\core\\src\\slice\\iter\\macros.rs"
+          },
+          {
+            "count": 110,
+            "value": "library\\core\\src\\num\\int_macros.rs"
+          },
+          {
+            "count": 104,
+            "value": "library\\core\\src\\iter\\range.rs"
+          },
+          {
+            "count": 104,
+            "value": "library\\core\\src\\mem\\maybe_dangling.rs"
+          },
+          {
+            "count": 102,
+            "value": "library\\core\\src\\num\\nonzero.rs"
+          },
+          {
+            "count": 101,
+            "value": "library\\alloc\\src\\boxed.rs"
+          },
+          {
+            "count": 93,
+            "value": "library\\core\\src\\iter\\adapters\\map.rs"
+          },
+          {
+            "count": 92,
+            "value": "library\\core\\src\\array\\mod.rs"
+          },
+          {
+            "count": 91,
+            "value": "library\\alloc\\src\\slice.rs"
+          },
+          {
+            "count": 91,
+            "value": "library\\core\\src\\str\\mod.rs"
+          },
+          {
+            "count": 83,
+            "value": "library\\core\\src\\sync\\atomic.rs"
+          },
+          {
+            "count": 81,
+            "value": "library\\core\\src\\fmt\\rt.rs"
+          },
+          {
+            "count": 81,
+            "value": "library\\core\\src\\ops\\control_flow.rs"
+          },
+          {
+            "count": 80,
+            "value": "library\\core\\src\\char\\methods.rs"
+          },
+          {
+            "count": 74,
+            "value": "library\\core\\src\\iter\\adapters\\enumerate.rs"
+          },
+          {
+            "count": 71,
+            "value": "library\\core\\src\\ptr\\unique.rs"
+          },
+          {
+            "count": 71,
+            "value": "library\\core\\src\\slice\\cmp.rs"
+          },
+          {
+            "count": 67,
+            "value": "library\\core\\src\\mem\\alignment.rs"
+          },
+          {
+            "count": 66,
+            "value": "library\\core\\src\\str\\traits.rs"
+          },
+          {
+            "count": 64,
+            "value": "src\\raw.rs"
+          },
+          {
+            "count": 60,
+            "value": "library\\core\\src\\num\\mod.rs"
+          },
+          {
+            "count": 56,
+            "value": "library\\core\\src\\array\\iter\\iter_inner.rs"
+          },
+          {
+            "count": 55,
+            "value": "library\\alloc\\src\\string.rs"
+          },
+          {
+            "count": 54,
+            "value": "library\\core\\src\\clone.rs"
+          },
+          {
+            "count": 53,
+            "value": "library\\alloc\\src\\alloc.rs"
+          },
+          {
+            "count": 53,
+            "value": "library\\core\\src\\cell.rs"
+          },
+          {
+            "count": 52,
+            "value": "library\\core\\src\\iter\\adapters\\zip.rs"
+          },
+          {
+            "count": 50,
+            "value": "library\\core\\src\\char\\convert.rs"
+          },
+          {
+            "count": 47,
+            "value": "library\\core\\src\\array\\iter.rs"
+          },
+          {
+            "count": 44,
+            "value": "library\\alloc\\src\\vec\\spec_extend.rs"
+          },
+          {
+            "count": 42,
+            "value": "library\\core\\src\\hash\\mod.rs"
+          },
+          {
+            "count": 41,
+            "value": "library\\core\\src\\num\\f32.rs"
+          },
+          {
+            "count": 41,
+            "value": "library\\core\\src\\ops\\try_trait.rs"
+          },
+          {
+            "count": 41,
+            "value": "src\\util.rs"
+          },
+          {
+            "count": 40,
+            "value": "library\\core\\src\\iter\\adapters\\take.rs"
+          },
+          {
+            "count": 40,
+            "value": "library\\core\\src\\num\\f64.rs"
+          },
+          {
+            "count": 39,
+            "value": "library\\core\\src\\iter\\adapters\\rev.rs"
+          },
+          {
+            "count": 37,
+            "value": "library\\core\\src\\panic.rs"
+          },
+          {
+            "count": 36,
+            "value": "library\\alloc\\src\\str.rs"
+          },
+          {
+            "count": 36,
+            "value": "library\\core\\src\\fmt\\num.rs"
+          },
+          {
+            "count": 35,
+            "value": "library\\core\\src\\any.rs"
+          },
+          {
+            "count": 34,
+            "value": "library\\core\\src\\iter\\traits\\exact_size.rs"
+          },
+          {
+            "count": 34,
+            "value": "library\\core\\src\\str\\converts.rs"
+          },
+          {
+            "count": 34,
+            "value": "library\\core\\src\\str\\iter.rs"
+          },
+          {
+            "count": 33,
+            "value": "library\\core\\src\\iter\\adapters\\flatten.rs"
+          },
+          {
+            "count": 33,
+            "value": "library\\core\\src\\iter\\adapters\\skip.rs"
+          },
+          {
+            "count": 32,
+            "value": "library\\core\\src\\array\\drain.rs"
+          },
+          {
+            "count": 32,
+            "value": "library\\core\\src\\iter\\adapters\\filter.rs"
+          },
+          {
+            "count": 32,
+            "value": "library\\core\\src\\iter\\adapters\\fuse.rs"
+          },
+          {
+            "count": 32,
+            "value": "library\\core\\src\\ops\\range.rs"
+          },
+          {
+            "count": 30,
+            "value": "library\\alloc\\src\\vec\\set_len_on_drop.rs"
+          },
+          {
+            "count": 30,
+            "value": "library\\core\\src\\ops\\index_range.rs"
+          },
+          {
+            "count": 29,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\mod.rs"
+          },
+          {
+            "count": 28,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\sse2.rs"
+          },
+          {
+            "count": 27,
+            "value": "library\\core\\src\\iter\\adapters\\copied.rs"
+          },
+          {
+            "count": 26,
+            "value": "library\\core\\src\\iter\\adapters\\filter_map.rs"
+          },
+          {
+            "count": 25,
+            "value": "library\\core\\src\\iter\\adapters\\chain.rs"
+          },
+          {
+            "count": 24,
+            "value": "library\\core\\src\\iter\\traits\\double_ended.rs"
+          },
+          {
+            "count": 24,
+            "value": "library\\core\\src\\str\\pattern.rs"
+          },
+          {
+            "count": 24,
+            "value": "src\\map.rs"
+          },
+          {
+            "count": 24,
+            "value": "src\\rect.rs"
+          },
+          {
+            "count": 23,
+            "value": "library\\alloc\\src\\sync.rs"
+          },
+          {
+            "count": 23,
+            "value": "library\\core\\src\\internal_macros.rs"
+          },
+          {
+            "count": 23,
+            "value": "library\\core\\src\\slice\\sort\\shared\\smallsort.rs"
+          },
+          {
+            "count": 23,
+            "value": "src\\traits.rs"
+          },
+          {
+            "count": 22,
+            "value": "library\\core\\src\\array\\equality.rs"
+          },
+          {
+            "count": 22,
+            "value": "library\\core\\src\\borrow.rs"
+          },
+          {
+            "count": 22,
+            "value": "library\\core\\src\\tuple.rs"
+          },
+          {
+            "count": 22,
+            "value": "src\\rustc_entry.rs"
+          },
+          {
+            "count": 21,
+            "value": "library\\alloc\\src\\vec\\spec_from_iter.rs"
+          },
+          {
+            "count": 21,
+            "value": "library\\core\\src\\bool.rs"
+          },
+          {
+            "count": 21,
+            "value": "library\\core\\src\\panicking.rs"
+          },
+          {
+            "count": 21,
+            "value": "library\\std\\src\\panicking.rs"
+          },
+          {
+            "count": 21,
+            "value": "src\\fixed.rs"
+          },
+          {
+            "count": 20,
+            "value": "library\\core\\src\\iter\\adapters\\step_by.rs"
+          },
+          {
+            "count": 20,
+            "value": "library\\core\\src\\ops\\arith.rs"
+          },
+          {
+            "count": 19,
+            "value": "library\\alloc\\src\\rc.rs"
+          },
+          {
+            "count": 19,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\simd.rs"
+          },
+          {
+            "count": 19,
+            "value": "library\\core\\src\\io\\error\\repr_bitpacked.rs"
+          },
+          {
+            "count": 19,
+            "value": "src\\vec2.rs"
+          },
+          {
+            "count": 18,
+            "value": "library\\alloc\\src\\vec\\spec_from_iter_nested.rs"
+          },
+          {
+            "count": 18,
+            "value": "library\\core\\src\\slice\\sort\\stable\\quicksort.rs"
+          },
+          {
+            "count": 18,
+            "value": "library\\std\\src\\sys\\thread_local\\os.rs"
+          },
+          {
+            "count": 18,
+            "value": "src\\control\\group\\sse2.rs"
+          },
+          {
+            "count": 18,
+            "value": "src\\control\\tag.rs"
+          },
+          {
+            "count": 18,
+            "value": "src\\main.rs"
+          },
+          {
+            "count": 18,
+            "value": "src\\pos2.rs"
+          },
+          {
+            "count": 17,
+            "value": "library\\alloc\\src\\vec\\spec_from_elem.rs"
+          },
+          {
+            "count": 17,
+            "value": "library\\core\\src\\num\\error.rs"
+          },
+          {
+            "count": 17,
+            "value": "library\\core\\src\\slice\\sort\\stable\\mod.rs"
+          },
+          {
+            "count": 17,
+            "value": "library\\std\\src\\num\\f32.rs"
+          },
+          {
+            "count": 17,
+            "value": "src\\internal.rs"
+          },
+          {
+            "count": 17,
+            "value": "src\\public.rs"
+          },
+          {
+            "count": 17,
+            "value": "src\\scopeguard.rs"
+          },
+          {
+            "count": 16,
+            "value": "library\\core\\src\\default.rs"
+          },
+          {
+            "count": 16,
+            "value": "library\\core\\src\\io\\error.rs"
+          },
+          {
+            "count": 16,
+            "value": "library\\core\\src\\iter\\traits\\accum.rs"
+          },
+          {
+            "count": 16,
+            "value": "library\\core\\src\\slice\\ascii.rs"
+          },
+          {
+            "count": 16,
+            "value": "library\\core\\src\\time.rs"
+          },
+          {
+            "count": 16,
+            "value": "src\\generated\\simd_types.rs"
+          },
+          {
+            "count": 15,
+            "value": "library\\alloc\\src\\vec\\into_iter.rs"
+          },
+          {
+            "count": 15,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\macros.rs"
+          },
+          {
+            "count": 15,
+            "value": "src\\macros.rs"
+          },
+          {
+            "count": 14,
+            "value": "library\\alloc\\src\\fmt.rs"
+          },
+          {
+            "count": 14,
+            "value": "library\\core\\src\\fmt\\builders.rs"
+          },
+          {
+            "count": 14,
+            "value": "library\\core\\src\\iter\\adapters\\take_while.rs"
+          },
+          {
+            "count": 14,
+            "value": "library\\core\\src\\ops\\bit.rs"
+          },
+          {
+            "count": 14,
+            "value": "library\\std\\src\\hash\\random.rs"
+          },
+          {
+            "count": 14,
+            "value": "library\\std\\src\\sys\\thread_local\\key\\windows.rs"
+          },
+          {
+            "count": 14,
+            "value": "src\\callsite.rs"
+          },
+          {
+            "count": 14,
+            "value": "src\\generated\\avx2.rs"
+          },
+          {
+            "count": 14,
+            "value": "src\\generated\\sse4_2.rs"
+          },
+          {
+            "count": 14,
+            "value": "src\\metadata.rs"
+          },
+          {
+            "count": 14,
+            "value": "src\\point.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\alloc\\src\\borrow.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\alloc\\src\\collections\\btree\\node.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\core\\src\\hash\\sip.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\core\\src\\iter\\adapters\\peekable.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\core\\src\\slice\\memchr.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\core\\src\\str\\validations.rs"
+          },
+          {
+            "count": 13,
+            "value": "library\\std\\src\\num\\f64.rs"
+          },
+          {
+            "count": 12,
+            "value": "library\\core\\src\\iter\\adapters\\cloned.rs"
+          },
+          {
+            "count": 12,
+            "value": "library\\core\\src\\slice\\sort\\shared\\mod.rs"
+          },
+          {
+            "count": 12,
+            "value": "library\\std\\src\\ffi\\os_str.rs"
+          },
+          {
+            "count": 12,
+            "value": "src\\generated\\fallback.rs"
+          },
+          {
+            "count": 12,
+            "value": "src\\mutex.rs"
+          },
+          {
+            "count": 12,
+            "value": "src\\set.rs"
+          },
+          {
+            "count": 12,
+            "value": "src\\span.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\alloc\\src\\collections\\btree\\mem.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\alloc\\src\\vec\\is_zero.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\core\\src\\clone\\uninit.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\core\\src\\iter\\mod.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\core\\src\\slice\\sort\\shared\\pivot.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\std\\src\\panic.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\std\\src\\process.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\std\\src\\rt.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\std\\src\\sync\\once.rs"
+          },
+          {
+            "count": 11,
+            "value": "library\\std\\src\\sys\\sync\\once\\futex.rs"
+          },
+          {
+            "count": 11,
+            "value": "src\\bezpath.rs"
+          },
+          {
+            "count": 11,
+            "value": "src\\control\\bitmask.rs"
+          },
+          {
+            "count": 11,
+            "value": "src\\generated\\ops.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\alloc\\src\\collections\\btree\\navigate.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\alloc\\src\\vec\\drain.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\core\\src\\error.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\core\\src\\io\\error\\os_functions_atomic.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\core\\src\\io\\write.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\core\\src\\unicode\\unicode_data.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\std\\src\\sys\\alloc\\windows.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\std\\src\\sys\\os_str\\wtf8.rs"
+          },
+          {
+            "count": 10,
+            "value": "library\\std\\src\\sys\\stdio\\windows.rs"
+          },
+          {
+            "count": 10,
+            "value": "src\\line.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\alloc\\src\\wtf8\\mod.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\core\\src\\panic\\unwind_safe.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\core\\src\\slice\\sort\\stable\\drift.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\core\\src\\slice\\sort\\stable\\merge.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\core\\src\\slice\\specialize.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\std\\src\\sync\\poison.rs"
+          },
+          {
+            "count": 9,
+            "value": "library\\std\\src\\sys\\pal\\windows\\mod.rs"
+          },
+          {
+            "count": 9,
+            "value": "src\\generated\\simd_trait.rs"
+          },
+          {
+            "count": 9,
+            "value": "src\\specialize.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\alloc\\src\\io\\impls.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\core\\src\\wtf8.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std\\src\\collections\\hash\\map.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std\\src\\collections\\hash\\set.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std\\src\\io\\error.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std\\src\\path.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std\\src\\sync\\mpmc\\utils.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std_detect\\src\\detect\\cache.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std_detect\\src\\detect\\macros.rs"
+          },
+          {
+            "count": 8,
+            "value": "library\\std_detect\\src\\detect\\mod.rs"
+          },
+          {
+            "count": 8,
+            "value": "src\\align.rs"
+          },
+          {
+            "count": 8,
+            "value": "src\\tag.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\alloc\\src\\boxed\\convert.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\alloc\\src\\collections\\mod.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\std\\src\\sync\\mpmc\\select.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\std\\src\\sync\\poison\\mutex.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\std\\src\\sys\\time\\windows.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\std\\src\\thread\\local.rs"
+          },
+          {
+            "count": 7,
+            "value": "library\\std\\src\\time.rs"
+          },
+          {
+            "count": 7,
+            "value": "src\\affine.rs"
+          },
+          {
+            "count": 7,
+            "value": "src\\codepointtrie\\cptrie.rs"
+          },
+          {
+            "count": 7,
+            "value": "src\\cubicbez.rs"
+          },
+          {
+            "count": 7,
+            "value": "src\\error.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\alloc\\src\\collections\\btree\\borrow.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\alloc\\src\\collections\\btree\\map\\entry.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\alloc\\src\\collections\\vec_deque\\mod.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\avx.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\avx2.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\core\\src\\alloc\\global.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\core\\src\\io\\cursor.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\core\\src\\slice\\sort\\unstable\\mod.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\core\\src\\str\\error.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\std\\src\\alloc.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\std\\src\\sync\\mpmc\\context.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\std\\src\\sync\\mpmc\\waker.rs"
+          },
+          {
+            "count": 6,
+            "value": "library\\std\\src\\sys\\io\\error\\windows.rs"
+          },
+          {
+            "count": 6,
+            "value": "src\\common.rs"
+          },
+          {
+            "count": 6,
+            "value": "src\\offset.rs"
+          },
+          {
+            "count": 6,
+            "value": "src\\pixmap.rs"
+          },
+          {
+            "count": 6,
+            "value": "src\\ps\\cs.rs"
+          },
+          {
+            "count": 6,
+            "value": "src\\read.rs"
+          },
+          {
+            "count": 6,
+            "value": "src\\tables.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\alloc\\src\\collections\\btree\\search.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\alloc\\src\\ffi\\c_str.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\alloc\\src\\io\\cursor.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\alloc\\src\\vec\\partial_eq.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\ssse3.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\alloc\\mod.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\char\\mod.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\intrinsics\\bounds.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\iter\\sources\\from_fn.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\iter\\sources\\once.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\iter\\sources\\repeat.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\marker.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\core\\src\\panic\\location.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\std\\src\\sync\\once_lock.rs"
+          },
+          {
+            "count": 5,
+            "value": "library\\std\\src\\sys\\thread_local\\mod.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\alloc.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\arrayvec.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\color.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\context.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\cursor.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\encode.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\gui_rounding.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\hsva.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\image.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\iter.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\mask.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\parking_lot.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\simd.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\subscriber.rs"
+          },
+          {
+            "count": 5,
+            "value": "src\\version.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\alloc\\src\\collections\\btree\\dedup_sorted_iter.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\alloc\\src\\collections\\btree\\map.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\alloc\\src\\vec\\in_place_collect.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\..\\..\\portable-simd\\crates\\core_simd\\src\\vector.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\sse41.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\ascii\\ascii_char.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\char\\decode.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\ffi\\c_str.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\io\\borrowed_buf.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\iter\\adapters\\mod.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\ops\\deref.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\core\\src\\str\\count.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\fs.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\os\\windows\\ffi.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\os\\windows\\io\\handle.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\sync\\mpmc\\counter.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\sync\\mpmc\\list.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\sys\\sync\\mutex\\futex.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\sys\\sync\\rwlock\\futex.rs"
+          },
+          {
+            "count": 4,
+            "value": "library\\std\\src\\thread\\functions.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\basic.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\color32.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\direction.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\elision.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\event_loop.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\fallback_hash.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\field.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\flatten.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\flatten_simd.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\glyph_id.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\operations.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\ordered_float.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\parser.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\random_state.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\specialized\\pclmulqdq.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\stroke.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\table_provider.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\ule\\mod.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\ule\\plain.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\zerovec\\mod.rs"
+          },
+          {
+            "count": 4,
+            "value": "src\\zerovec\\slice.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\alloc\\src\\boxed\\iter.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\alloc\\src\\io\\copy\\generic.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\alloc\\src\\io\\error.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\alloc\\src\\io\\read.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\alloc\\src\\vec\\cow.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\alloc\\src\\vec\\splice.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\..\\..\\portable-simd\\crates\\core_simd\\src\\masks.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\fma.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\sse.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\cell\\once.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\io\\impls.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\io\\io_slice.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\io\\io_slice\\repr_windows.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\iter\\sources\\repeat_with.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\pin.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\slice\\sort\\unstable\\heapsort.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\core\\src\\slice\\sort\\unstable\\quicksort.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\std\\src\\sync\\mpmc\\error.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\std\\src\\sys\\sync\\futex\\windows.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\std\\src\\sys\\sync\\thread_parking\\futex.rs"
+          },
+          {
+            "count": 3,
+            "value": "library\\std\\src\\thread\\thread.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\../generated/font.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\__private_api.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\bbox.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\brush.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\cartable_ptr.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\cast.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\display.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\egl.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\font_data.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\geometry.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\gradient.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\grapheme.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\handler.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\helpers.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\identities.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\impls.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\io\\encoder.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\kinda_sorta_dangling.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\matrix.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\mesh.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\monitor.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\painter.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\platform\\windows.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\platform_impl\\windows\\mod.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\platform_impl\\windows\\monitor.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\platform_impl\\windows\\window.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\ps\\cff\\../../../generated/generated_cff.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\tables\\fvar.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\tables\\glyf.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\tables\\variations.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\text_metadata.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\utf8.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\varzerovec\\components.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\vec2b.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\viewport.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\window.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\yoke.rs"
+          },
+          {
+            "count": 3,
+            "value": "src\\zerofrom_impls.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\collections\\btree\\append.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\collections\\btree\\fix.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\collections\\btree\\remove.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\collections\\vec_deque\\into_iter.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\collections\\vec_deque\\iter.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\io\\buf_read.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\alloc\\src\\io\\buffered\\bufreader\\buffer.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\core\\src\\..\\..\\portable-simd\\crates\\core_simd\\src\\simd\\cmp\\eq.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\core\\src\\..\\..\\portable-simd\\crates\\core_simd\\src\\swizzle.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\core\\src\\escape.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\core\\src\\io\\seek.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\core\\src\\mem\\drop_guard.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\core\\src\\num\\wrapping.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\std\\src\\sync\\mpmc\\array.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\std\\src\\sync\\mpmc\\mod.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\std\\src\\sync\\mpmc\\zero.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\std\\src\\sync\\mpsc.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\std\\src\\sync\\poison\\rwlock.rs"
+          },
+          {
+            "count": 2,
+            "value": "library\\std\\src\\sys\\fs\\windows.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\allocation.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\application.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\arrayvec_impl.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\blob.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\cache_key.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\char16trie\\trie.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\code_point_map.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\codecs\\png.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\colorspace.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\corner_radius_f32.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\data\\input\\viewport_info.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\data\\output.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\dynamic.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\encoder.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\errors.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\event.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\fast.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\id.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\images\\dynimage.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\io.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\io\\free_functions.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\margin.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\margin_f32.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\name_id.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\numeric.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\offset_array.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\outline\\path.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\platform\\pump_events.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\platform_impl\\windows\\event_loop.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\platform_impl\\windows\\icon.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\provider.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ps\\cff\\../../../generated/generated_cff2.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ps\\cff\\index.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ps\\cff\\v1.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ps\\num.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\quadbez.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\race.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\range.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\raw_mutex.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\raw_rwlock.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\read\\mod.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\response.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\rgba8.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\rot2.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\rwlock.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\store\\slice_impl.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\system.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_cmap.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_glyf.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_gvar.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_hmtx.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_hvar.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_layout.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\../../generated/generated_os2.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\aat.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\cmap.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\layout.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\tables\\loca.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\text\\index.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\text\\text_layout_types.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\textures.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ts_transform.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ui.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\ule\\encode.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\util\\mod.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\varzerovec\\slice.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\varzerovec\\vec.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\zeroable.rs"
+          },
+          {
+            "count": 2,
+            "value": "src\\zerotrie.rs"
+          },
+          {
+            "count": 1,
+            "value": "Backups\\Bojan\\craft-text\\app\\tools\\probe\\target\\debug\\build\\glutin_egl_sys-76f8f608cb9c1152\\out/egl_bindings.rs"
+          },
+          {
+            "count": 1,
+            "value": "Backups\\Bojan\\craft-text\\app\\tools\\probe\\target\\debug\\build\\glutin_wgl_sys-22e1ce4f0f39ad3a\\out/wgl_extra_bindings.rs"
+          },
+          {
+            "count": 1,
+            "value": "https://docs.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\collections\\vec_deque\\spec_extend.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\io\\buffered\\bufreader.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\io\\copy.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\io\\copy\\specialization.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\io\\util.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\macros.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\alloc\\src\\vec\\in_place_drop.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\avx512f.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\pclmulqdq.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\..\\..\\stdarch\\crates\\core_arch\\src\\x86\\vpclmulqdq.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\io\\util.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\iter\\adapters\\by_ref_sized.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\iter\\sources\\repeat_n.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\net\\ip_addr.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\num\\imp\\int_log10.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\core\\src\\slice\\rotate.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\env.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\os\\windows\\fs.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\os\\windows\\io\\raw.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\sync\\lazy_lock.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\sys\\backtrace.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\sys\\pal\\windows\\handle.rs"
+          },
+          {
+            "count": 1,
+            "value": "library\\std\\src\\sys\\process\\windows.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_nfc_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_nfd_data_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_nfd_supplement_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_nfd_tables_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_nfkd_data_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_nfkd_tables_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\normalizer_uts46_data_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_alnum_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_alphabetic_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_ascii_hex_digit_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_basic_emoji_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_bidi_control_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_bidi_mirrored_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_blank_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_case_ignorable_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_case_sensitive_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_cased_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_changes_when_casefolded_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_changes_when_casemapped_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_changes_when_lowercased_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_changes_when_nfkc_casefolded_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_changes_when_titlecased_v1.rs"
+          },
+          {
+            "count": 1,
+            "value": "src\\../data\\property_binary_changes_when_uppercased_v1.rs"
+          }
+        ],
+        "local_truncated": true,
+        "toolchain": 1853
+      },
+      "std_layout": "library/ (rustc 1.47 or later)",
+      "strength": "strong",
+      "symbols": {
+        "crates": [
+          {
+            "count": 36186,
+            "value": "core"
+          },
+          {
+            "count": 9017,
+            "value": "read_fonts"
+          },
+          {
+            "count": 8678,
+            "value": "alloc"
+          },
+          {
+            "count": 6356,
+            "value": "egui"
+          },
+          {
+            "count": 3165,
+            "value": "image"
+          },
+          {
+            "count": 2746,
+            "value": "std"
+          },
+          {
+            "count": 2251,
+            "value": "hashbrown"
+          },
+          {
+            "count": 1952,
+            "value": "skrifa"
+          },
+          {
+            "count": 1811,
+            "value": "vello_cpu"
+          },
+          {
+            "count": 1761,
+            "value": "harfrust"
+          },
+          {
+            "count": 1758,
+            "value": "moxcms"
+          },
+          {
+            "count": 1632,
+            "value": "windows_sys"
+          },
+          {
+            "count": 1625,
+            "value": "glow"
+          },
+          {
+            "count": 1614,
+            "value": "winit"
+          },
+          {
+            "count": 1245,
+            "value": "fearless_simd"
+          },
+          {
+            "count": 1156,
+            "value": "pxfm"
+          },
+          {
+            "count": 1115,
+            "value": "epaint"
+          },
+          {
+            "count": 839,
+            "value": "font_types"
+          },
+          {
+            "count": 789,
+            "value": "smallvec"
+          },
+          {
+            "count": 687,
+            "value": "icu_locale_core"
+          },
+          {
+            "count": 605,
+            "value": "vello_common"
+          },
+          {
+            "count": 577,
+            "value": "icu_properties"
+          },
+          {
+            "count": 549,
+            "value": "kurbo"
+          },
+          {
+            "count": 534,
+            "value": "glutin"
+          },
+          {
+            "count": 499,
+            "value": "png"
+          },
+          {
+            "count": 480,
+            "value": "usize as core"
+          },
+          {
+            "count": 409,
+            "value": "bytemuck"
+          },
+          {
+            "count": 393,
+            "value": "arrayvec"
+          },
+          {
+            "count": 380,
+            "value": "color"
+          },
+          {
+            "count": 334,
+            "value": "accesskit"
+          },
+          {
+            "count": 322,
+            "value": "zerovec"
+          },
+          {
+            "count": 282,
+            "value": "tracing_core"
+          },
+          {
+            "count": 281,
+            "value": "emath"
+          },
+          {
+            "count": 271,
+            "value": "url"
+          },
+          {
+            "count": 244,
+            "value": "eframe"
+          },
+          {
+            "count": 234,
+            "value": "miniz_oxide"
+          },
+          {
+            "count": 217,
+            "value": "icu_provider"
+          },
+          {
+            "count": 187,
+            "value": "[u8]>"
+          },
+          {
+            "count": 186,
+            "value": "&mut core"
+          },
+          {
+            "count": 186,
+            "value": "polycool"
+          },
+          {
+            "count": 184,
+            "value": "str>"
+          },
+          {
+            "count": 179,
+            "value": "f32>"
+          },
+          {
+            "count": 179,
+            "value": "icu_normalizer"
+          },
+          {
+            "count": 174,
+            "value": "&read_fonts"
+          },
+          {
+            "count": 174,
+            "value": "bitflags"
+          },
+          {
+            "count": 171,
+            "value": "u32 as core"
+          },
+          {
+            "count": 165,
+            "value": "ecolor"
+          },
+          {
+            "count": 162,
+            "value": "uuid"
+          },
+          {
+            "count": 154,
+            "value": "usize>"
+          },
+          {
+            "count": 152,
+            "value": "parking_lot"
+          },
+          {
+            "count": 151,
+            "value": "parking_lot_core"
+          },
+          {
+            "count": 141,
+            "value": "f64>"
+          },
+          {
+            "count": 137,
+            "value": "flate2"
+          },
+          {
+            "count": 135,
+            "value": "[font_types"
+          },
+          {
+            "count": 134,
+            "value": "[read_fonts"
+          },
+          {
+            "count": 134,
+            "value": "raw_window_handle"
+          },
+          {
+            "count": 133,
+            "value": "lock_api"
+          },
+          {
+            "count": 133,
+            "value": "u8 as core"
+          },
+          {
+            "count": 132,
+            "value": "&alloc"
+          },
+          {
+            "count": 129,
+            "value": "unicode_segmentation"
+          },
+          {
+            "count": 128,
+            "value": "tinystr"
+          },
+          {
+            "count": 123,
+            "value": "peniko"
+          },
+          {
+            "count": 122,
+            "value": "icu_collections"
+          },
+          {
+            "count": 122,
+            "value": "idna"
+          },
+          {
+            "count": 116,
+            "value": "log"
+          },
+          {
+            "count": 109,
+            "value": "egui_winit"
+          },
+          {
+            "count": 105,
+            "value": "bool>"
+          },
+          {
+            "count": 105,
+            "value": "gimli"
+          },
+          {
+            "count": 102,
+            "value": "&core"
+          },
+          {
+            "count": 102,
+            "value": "u16 as core"
+          },
+          {
+            "count": 100,
+            "value": "u32>"
+          },
+          {
+            "count": 97,
+            "value": "f32 as core"
+          },
+          {
+            "count": 92,
+            "value": "&str as core"
+          },
+          {
+            "count": 90,
+            "value": "[skrifa"
+          },
+          {
+            "count": 88,
+            "value": "dyn core"
+          },
+          {
+            "count": 87,
+            "value": "ahash"
+          },
+          {
+            "count": 85,
+            "value": "arboard"
+          },
+          {
+            "count": 83,
+            "value": "[_]>"
+          },
+          {
+            "count": 83,
+            "value": "char>"
+          },
+          {
+            "count": 81,
+            "value": "dpi"
+          },
+          {
+            "count": 80,
+            "value": "&[read_fonts"
+          },
+          {
+            "count": 80,
+            "value": "&std"
+          },
+          {
+            "count": 77,
+            "value": "object"
+          },
+          {
+            "count": 76,
+            "value": "&egui"
+          },
+          {
+            "count": 76,
+            "value": "i32 as core"
+          },
+          {
+            "count": 75,
+            "value": "[harfrust"
+          },
+          {
+            "count": 75,
+            "value": "libloading"
+          },
+          {
+            "count": 75,
+            "value": "u64 as core"
+          },
+          {
+            "count": 74,
+            "value": "once_cell"
+          },
+          {
+            "count": 73,
+            "value": "crc32fast"
+          },
+          {
+            "count": 66,
+            "value": "[core"
+          },
+          {
+            "count": 64,
+            "value": "&mut <read_fonts"
+          },
+          {
+            "count": 63,
+            "value": "[epaint"
+          },
+          {
+            "count": 63,
+            "value": "f64 as core"
+          },
+          {
+            "count": 62,
+            "value": "u8>"
+          },
+          {
+            "count": 62,
+            "value": "zerotrie"
+          },
+          {
+            "count": 58,
+            "value": "guillotiere"
+          },
+          {
+            "count": 58,
+            "value": "u16>"
+          },
+          {
+            "count": 57,
+            "value": "str as core"
+          },
+          {
+            "count": 57,
+            "value": "yoke"
+          },
+          {
+            "count": 55,
+            "value": "clipboard_win"
+          },
+          {
+            "count": 54,
+            "value": "&winit"
+          },
+          {
+            "count": 54,
+            "value": "glutin_egl_sys"
+          },
+          {
+            "count": 53,
+            "value": "&vello_common"
+          },
+          {
+            "count": 53,
+            "value": "egui_glow"
+          },
+          {
+            "count": 53,
+            "value": "std_detect"
+          },
+          {
+            "count": 52,
+            "value": "[vello_common"
+          },
+          {
+            "count": 51,
+            "value": "char as core"
+          },
+          {
+            "count": 48,
+            "value": "[egui"
+          },
+          {
+            "count": 45,
+            "value": "&[u8] as core"
+          },
+          {
+            "count": 44,
+            "value": "fdeflate"
+          },
+          {
+            "count": 43,
+            "value": "*const _>"
+          },
+          {
+            "count": 42,
+            "value": "[alloc"
+          },
+          {
+            "count": 42,
+            "value": "[u16]>"
+          },
+          {
+            "count": 41,
+            "value": "[f32]>"
+          },
+          {
+            "count": 41,
+            "value": "rustc_demangle"
+          },
+          {
+            "count": 40,
+            "value": "memchr"
+          },
+          {
+            "count": 39,
+            "value": "smol_str"
+          },
+          {
+            "count": 39,
+            "value": "u64>"
+          },
+          {
+            "count": 38,
+            "value": "percent_encoding"
+          },
+          {
+            "count": 36,
+            "value": "&mut alloc"
+          },
+          {
+            "count": 36,
+            "value": "&mut epaint"
+          },
+          {
+            "count": 36,
+            "value": "[f32; 3]>"
+          },
+          {
+            "count": 36,
+            "value": "simd_adler32"
+          },
+          {
+            "count": 36,
+            "value": "str as alloc"
+          },
+          {
+            "count": 35,
+            "value": "&u32 as core"
+          },
+          {
+            "count": 35,
+            "value": "bool as core"
+          },
+          {
+            "count": 35,
+            "value": "tracing"
+          },
+          {
+            "count": 34,
+            "value": "i32>"
+          },
+          {
+            "count": 33,
+            "value": "&[font_types"
+          },
+          {
+            "count": 33,
+            "value": "f32 as num_traits"
+          },
+          {
+            "count": 33,
+            "value": "webbrowser"
+          },
+          {
+            "count": 32,
+            "value": "&accesskit"
+          },
+          {
+            "count": 32,
+            "value": "&epaint"
+          },
+          {
+            "count": 31,
+            "value": "&raw_window_handle"
+          },
+          {
+            "count": 30,
+            "value": "[char]>"
+          },
+          {
+            "count": 29,
+            "value": "writeable"
+          },
+          {
+            "count": 28,
+            "value": "&image"
+          },
+          {
+            "count": 28,
+            "value": "&mut bitflags"
+          },
+          {
+            "count": 28,
+            "value": "&mut harfrust"
+          },
+          {
+            "count": 28,
+            "value": "[u8; 4] as core"
+          },
+          {
+            "count": 27,
+            "value": "[u32]>"
+          },
+          {
+            "count": 26,
+            "value": "[(egui"
+          },
+          {
+            "count": 26,
+            "value": "[zerovec"
+          },
+          {
+            "count": 26,
+            "value": "form_urlencoded"
+          },
+          {
+            "count": 25,
+            "value": "&mut <skrifa"
+          },
+          {
+            "count": 25,
+            "value": "isize as core"
+          },
+          {
+            "count": 24,
+            "value": "&mut &mut core"
+          },
+          {
+            "count": 24,
+            "value": "&usize as core"
+          },
+          {
+            "count": 24,
+            "value": "euclid"
+          },
+          {
+            "count": 24,
+            "value": "i16 as core"
+          },
+          {
+            "count": 24,
+            "value": "isize>"
+          },
+          {
+            "count": 24,
+            "value": "nohash_hasher"
+          },
+          {
+            "count": 24,
+            "value": "potential_utf"
+          },
+          {
+            "count": 23,
+            "value": "&mut skrifa"
+          },
+          {
+            "count": 23,
+            "value": "[icu_locale_core"
+          },
+          {
+            "count": 23,
+            "value": "i64 as core"
+          },
+          {
+            "count": 23,
+            "value": "i8 as core"
+          },
+          {
+            "count": 22,
+            "value": "&mut egui"
+          },
+          {
+            "count": 22,
+            "value": "*const ()>"
+          },
+          {
+            "count": 22,
+            "value": "[u8] as core"
+          },
+          {
+            "count": 22,
+            "value": "error_code"
+          },
+          {
+            "count": 21,
+            "value": "&u8 as core"
+          },
+          {
+            "count": 21,
+            "value": "itertools"
+          },
+          {
+            "count": 20,
+            "value": "() as core"
+          },
+          {
+            "count": 20,
+            "value": "(egui"
+          },
+          {
+            "count": 20,
+            "value": "[emath"
+          },
+          {
+            "count": 20,
+            "value": "i64>"
+          },
+          {
+            "count": 20,
+            "value": "u128>"
+          },
+          {
+            "count": 19,
+            "value": "&&str as core"
+          },
+          {
+            "count": 19,
+            "value": "&glutin"
+          },
+          {
+            "count": 19,
+            "value": "[i32]>"
+          },
+          {
+            "count": 19,
+            "value": "f64 as num_traits"
+          },
+          {
+            "count": 18,
+            "value": "[f64]>"
+          },
+          {
+            "count": 18,
+            "value": "_ as <[_]>"
+          },
+          {
+            "count": 18,
+            "value": "__rustc"
+          },
+          {
+            "count": 18,
+            "value": "u16 as num_traits"
+          },
+          {
+            "count": 18,
+            "value": "u8 as num_traits"
+          },
+          {
+            "count": 17,
+            "value": "&icu_locale_core"
+          },
+          {
+            "count": 17,
+            "value": "[kurbo"
+          },
+          {
+            "count": 17,
+            "value": "dyn tracing_core"
+          },
+          {
+            "count": 16,
+            "value": "&mut moxcms"
+          },
+          {
+            "count": 16,
+            "value": "[accesskit"
+          },
+          {
+            "count": 16,
+            "value": "[moxcms"
+          },
+          {
+            "count": 16,
+            "value": "glutin_wgl_sys"
+          },
+          {
+            "count": 16,
+            "value": "utf8_iter"
+          },
+          {
+            "count": 15,
+            "value": "&[(&str, read_fonts"
+          },
+          {
+            "count": 15,
+            "value": "(icu_locale_core"
+          },
+          {
+            "count": 15,
+            "value": "[bitflags"
+          },
+          {
+            "count": 15,
+            "value": "fn() -> core"
+          },
+          {
+            "count": 15,
+            "value": "litemap"
+          },
+          {
+            "count": 14,
+            "value": "&[bitflags"
+          },
+          {
+            "count": 14,
+            "value": "&mut [font_types"
+          },
+          {
+            "count": 14,
+            "value": "&mut smallvec"
+          },
+          {
+            "count": 14,
+            "value": "[u8; 2] as core"
+          },
+          {
+            "count": 14,
+            "value": "addr2line"
+          },
+          {
+            "count": 14,
+            "value": "f32 as image"
+          },
+          {
+            "count": 14,
+            "value": "u16 as image"
+          },
+          {
+            "count": 14,
+            "value": "u32 as num_traits"
+          },
+          {
+            "count": 14,
+            "value": "u8 as image"
+          },
+          {
+            "count": 13,
+            "value": "&() as core"
+          },
+          {
+            "count": 13,
+            "value": "&f64 as core"
+          },
+          {
+            "count": 13,
+            "value": "&mut [u8] as core"
+          },
+          {
+            "count": 13,
+            "value": "[u8; 8] as core"
+          },
+          {
+            "count": 12,
+            "value": "&dpi"
+          },
+          {
+            "count": 12,
+            "value": "&f32 as core"
+          },
+          {
+            "count": 12,
+            "value": "&u16 as core"
+          },
+          {
+            "count": 12,
+            "value": "&vello_cpu"
+          },
+          {
+            "count": 12,
+            "value": "[(core"
+          },
+          {
+            "count": 12,
+            "value": "[tinystr"
+          },
+          {
+            "count": 12,
+            "value": "[u8; 16] as core"
+          },
+          {
+            "count": 12,
+            "value": "self_cell"
+          },
+          {
+            "count": 12,
+            "value": "u16 as read_fonts"
+          },
+          {
+            "count": 12,
+            "value": "u32 as read_fonts"
+          },
+          {
+            "count": 11,
+            "value": "&emath"
+          },
+          {
+            "count": 11,
+            "value": "&png"
+          },
+          {
+            "count": 11,
+            "value": "[(usize, char)]>"
+          },
+          {
+            "count": 11,
+            "value": "[u8; 4]>"
+          },
+          {
+            "count": 11,
+            "value": "[vello_cpu"
+          },
+          {
+            "count": 11,
+            "value": "f32 as emath"
+          },
+          {
+            "count": 11,
+            "value": "i16>"
+          },
+          {
+            "count": 11,
+            "value": "i32 as num_traits"
+          },
+          {
+            "count": 11,
+            "value": "probe"
+          },
+          {
+            "count": 11,
+            "value": "u128 as core"
+          },
+          {
+            "count": 11,
+            "value": "u8 as <[_]>"
+          },
+          {
+            "count": 10,
+            "value": "&[harfrust"
+          },
+          {
+            "count": 10,
+            "value": "&mut <core"
+          },
+          {
+            "count": 10,
+            "value": "&mut <icu_locale_core"
+          },
+          {
+            "count": 10,
+            "value": "&mut image"
+          },
+          {
+            "count": 10,
+            "value": "&skrifa"
+          },
+          {
+            "count": 10,
+            "value": "&u64 as core"
+          },
+          {
+            "count": 10,
+            "value": "(u32, u32) as core"
+          },
+          {
+            "count": 10,
+            "value": "[(u32, core"
+          },
+          {
+            "count": 10,
+            "value": "[f32; 4]>"
+          },
+          {
+            "count": 10,
+            "value": "[i16]>"
+          },
+          {
+            "count": 10,
+            "value": "[icu_normalizer"
+          },
+          {
+            "count": 10,
+            "value": "byteorder_lite"
+          },
+          {
+            "count": 10,
+            "value": "foldhash"
+          },
+          {
+            "count": 10,
+            "value": "glutin_winit"
+          },
+          {
+            "count": 10,
+            "value": "i128 as core"
+          },
+          {
+            "count": 10,
+            "value": "u16 as moxcms"
+          },
+          {
+            "count": 10,
+            "value": "u32 as harfrust"
+          },
+          {
+            "count": 9,
+            "value": "&[kurbo"
+          },
+          {
+            "count": 9,
+            "value": "&font_types"
+          },
+          {
+            "count": 9,
+            "value": "(font_types"
+          },
+          {
+            "count": 9,
+            "value": "*const core"
+          },
+          {
+            "count": 9,
+            "value": "f32 as fearless_simd"
+          },
+          {
+            "count": 9,
+            "value": "u8 as alloc"
+          },
+          {
+            "count": 8,
+            "value": "&[skrifa"
+          },
+          {
+            "count": 8,
+            "value": "&bool as core"
+          },
+          {
+            "count": 8,
+            "value": "&mut <egui"
+          },
+          {
+            "count": 8,
+            "value": "&mut read_fonts"
+          },
+          {
+            "count": 8,
+            "value": "[&str]>"
+          },
+          {
+            "count": 8,
+            "value": "[(char, char, unicode_segmentation"
+          },
+          {
+            "count": 8,
+            "value": "[(font_types"
+          },
+          {
+            "count": 8,
+            "value": "[f32; 4] as core"
+          },
+          {
+            "count": 8,
+            "value": "[peniko"
+          },
+          {
+            "count": 8,
+            "value": "[usize]>"
+          },
+          {
+            "count": 8,
+            "value": "i8>"
+          },
+          {
+            "count": 8,
+            "value": "u16 as zerovec"
+          },
+          {
+            "count": 7,
+            "value": "&[u8] as alloc"
+          },
+          {
+            "count": 7,
+            "value": "&dyn core"
+          },
+          {
+            "count": 7,
+            "value": "&fearless_simd"
+          },
+          {
+            "count": 7,
+            "value": "&i32 as core"
+          },
+          {
+            "count": 7,
+            "value": "&mut &mut <core"
+          },
+          {
+            "count": 7,
+            "value": "&mut arrayvec"
+          },
+          {
+            "count": 7,
+            "value": "&str as egui"
+          },
+          {
+            "count": 7,
+            "value": "(&[u8], &read_fonts"
+          },
+          {
+            "count": 7,
+            "value": "[(icu_locale_core"
+          },
+          {
+            "count": 7,
+            "value": "[f32; 16] as core"
+          },
+          {
+            "count": 7,
+            "value": "[f64; 3] as core"
+          },
+          {
+            "count": 7,
+            "value": "[guillotiere"
+          },
+          {
+            "count": 7,
+            "value": "[u16; 2] as core"
+          },
+          {
+            "count": 7,
+            "value": "[u8; 32] as core"
+          },
+          {
+            "count": 7,
+            "value": "u8 as read_fonts"
+          },
+          {
+            "count": 7,
+            "value": "u8 as zerovec"
+          },
+          {
+            "count": 6,
+            "value": "&&core"
+          },
+          {
+            "count": 6,
+            "value": "&[f32] as core"
+          },
+          {
+            "count": 6,
+            "value": "&harfrust"
+          },
+          {
+            "count": 6,
+            "value": "&icu_collections"
+          },
+          {
+            "count": 6,
+            "value": "&smallvec"
+          },
+          {
+            "count": 6,
+            "value": "&smol_str"
+          },
+          {
+            "count": 6,
+            "value": "&zerovec"
+          },
+          {
+            "count": 6,
+            "value": "(epaint"
+          },
+          {
+            "count": 6,
+            "value": "*mut core"
+          },
+          {
+            "count": 6,
+            "value": "[(image"
+          },
+          {
+            "count": 6,
+            "value": "[bool]>"
+          },
+          {
+            "count": 6,
+            "value": "[color"
+          },
+          {
+            "count": 6,
+            "value": "[u16; 17]>"
+          },
+          {
+            "count": 6,
+            "value": "[u64]>"
+          },
+          {
+            "count": 6,
+            "value": "[u8; 3] as core"
+          },
+          {
+            "count": 6,
+            "value": "cursor_icon"
+          },
+          {
+            "count": 6,
+            "value": "f32 as alloc"
+          },
+          {
+            "count": 6,
+            "value": "i128>"
+          },
+          {
+            "count": 6,
+            "value": "u16 as alloc"
+          },
+          {
+            "count": 6,
+            "value": "u32 as alloc"
+          },
+          {
+            "count": 6,
+            "value": "u32 as bitflags"
+          },
+          {
+            "count": 6,
+            "value": "usize as parking_lot_core"
+          },
+          {
+            "count": 5,
+            "value": "&(egui"
+          },
+          {
+            "count": 5,
+            "value": "&[&str] as core"
+          },
+          {
+            "count": 5,
+            "value": "&[egui"
+          },
+          {
+            "count": 5,
+            "value": "&arrayvec"
+          },
+          {
+            "count": 5,
+            "value": "&char as core"
+          },
+          {
+            "count": 5,
+            "value": "&color"
+          },
+          {
+            "count": 5,
+            "value": "&ecolor"
+          },
+          {
+            "count": 5,
+            "value": "&kurbo"
+          },
+          {
+            "count": 5,
+            "value": "&mut url"
+          },
+          {
+            "count": 5,
+            "value": "&peniko"
+          },
+          {
+            "count": 5,
+            "value": "&tracing_core"
+          },
+          {
+            "count": 5,
+            "value": "(core"
+          },
+          {
+            "count": 5,
+            "value": "[(&epaint"
+          },
+          {
+            "count": 5,
+            "value": "[i32; 16] as core"
+          },
+          {
+            "count": 5,
+            "value": "[i32; 513] as core"
+          },
+          {
+            "count": 5,
+            "value": "[image"
+          },
+          {
+            "count": 5,
+            "value": "[png"
+          },
+          {
+            "count": 5,
+            "value": "[u32] as core"
+          },
+          {
+            "count": 5,
+            "value": "[u8; 288] as core"
+          },
+          {
+            "count": 5,
+            "value": "[usize; 2] as core"
+          },
+          {
+            "count": 5,
+            "value": "char as idna"
+          },
+          {
+            "count": 5,
+            "value": "f32 as moxcms"
+          },
+          {
+            "count": 5,
+            "value": "f32 as read_fonts"
+          },
+          {
+            "count": 5,
+            "value": "f64 as dpi"
+          },
+          {
+            "count": 5,
+            "value": "num_traits"
+          },
+          {
+            "count": 5,
+            "value": "str as unicode_segmentation"
+          },
+          {
+            "count": 5,
+            "value": "u16 as font_types"
+          },
+          {
+            "count": 5,
+            "value": "u32 as zerovec"
+          },
+          {
+            "count": 5,
+            "value": "u8 as bitflags"
+          },
+          {
+            "count": 5,
+            "value": "u8 as idna"
+          },
+          {
+            "count": 5,
+            "value": "unicode_properties"
+          },
+          {
+            "count": 4,
+            "value": "&<egui"
+          },
+          {
+            "count": 4,
+            "value": "&[(icu_locale_core"
+          },
+          {
+            "count": 4,
+            "value": "&[epaint"
+          },
+          {
+            "count": 4,
+            "value": "&[icu_locale_core"
+          },
+          {
+            "count": 4,
+            "value": "&[u16] as core"
+          },
+          {
+            "count": 4,
+            "value": "&moxcms"
+          },
+          {
+            "count": 4,
+            "value": "&mut [f32] as core"
+          },
+          {
+            "count": 4,
+            "value": "&object"
+          },
+          {
+            "count": 4,
+            "value": "(char, epaint"
+          },
+          {
+            "count": 4,
+            "value": "(i32, i32) as core"
+          },
+          {
+            "count": 4,
+            "value": "[(&[u8; 4], font_types"
+          },
+          {
+            "count": 4,
+            "value": "[(skrifa"
+          },
+          {
+            "count": 4,
+            "value": "[bool; 2] as core"
+          },
+          {
+            "count": 4,
+            "value": "[f32; 1]>"
+          },
+          {
+            "count": 4,
+            "value": "[f32; 2] as core"
+          },
+          {
+            "count": 4,
+            "value": "[f32; 2]>"
+          },
+          {
+            "count": 4,
+            "value": "[f32; 3] as core"
+          },
+          {
+            "count": 4,
+            "value": "[f32; 8] as core"
+          },
+          {
+            "count": 4,
+            "value": "[f32] as core"
+          },
+          {
+            "count": 4,
+            "value": "[f64; 6] as core"
+          },
+          {
+            "count": 4,
+            "value": "[i16; 2]>"
+          },
+          {
+            "count": 4,
+            "value": "[u16; 4] as core"
+          },
+          {
+            "count": 4,
+            "value": "[u32; 2] as core"
+          },
+          {
+            "count": 4,
+            "value": "[u8; 1] as core"
+          },
+          {
+            "count": 4,
+            "value": "[u8; 23] as core"
+          },
+          {
+            "count": 4,
+            "value": "[u8; 512] as core"
+          },
+          {
+            "count": 4,
+            "value": "[u8] as alloc"
+          },
+          {
+            "count": 4,
+            "value": "bool as alloc"
+          },
+          {
+            "count": 4,
+            "value": "f32 as dpi"
+          },
+          {
+            "count": 4,
+            "value": "f64 as alloc"
+          },
+          {
+            "count": 4,
+            "value": "f64 as moxcms"
+          },
+          {
+            "count": 4,
+            "value": "for<'a, 'b, 'c, 'd> fn(&'a [u8], &'b mut [u8], &'c png"
+          },
+          {
+            "count": 4,
+            "value": "i16 as font_types"
+          },
+          {
+            "count": 4,
+            "value": "i32 as alloc"
+          },
+          {
+            "count": 4,
+            "value": "i32 as font_types"
+          },
+          {
+            "count": 4,
+            "value": "i32 as read_fonts"
+          },
+          {
+            "count": 4,
+            "value": "i8 as font_types"
+          },
+          {
+            "count": 4,
+            "value": "idna_adapter"
+          },
+          {
+            "count": 4,
+            "value": "str as hashbrown"
+          },
+          {
+            "count": 4,
+            "value": "u32 as dpi"
+          },
+          {
+            "count": 4,
+            "value": "u32 as font_types"
+          },
+          {
+            "count": 4,
+            "value": "u64 as alloc"
+          },
+          {
+            "count": 4,
+            "value": "u8 as fearless_simd"
+          },
+          {
+            "count": 4,
+            "value": "u8 as font_types"
+          },
+          {
+            "count": 3,
+            "value": "! as core"
+          },
+          {
+            "count": 3,
+            "value": "&&egui"
+          },
+          {
+            "count": 3,
+            "value": "&() as yoke"
+          },
+          {
+            "count": 3,
+            "value": "&<read_fonts"
+          },
+          {
+            "count": 3,
+            "value": "&[(font_types"
+          },
+          {
+            "count": 3,
+            "value": "&[u8; 4] as core"
+          },
+          {
+            "count": 3,
+            "value": "&[u8; 8] as core"
+          },
+          {
+            "count": 3,
+            "value": "&[u8] as png"
+          },
+          {
+            "count": 3,
+            "value": "&[vello_common"
+          },
+          {
+            "count": 3,
+            "value": "&i64 as core"
+          },
+          {
+            "count": 3,
+            "value": "&icu_provider"
+          },
+          {
+            "count": 3,
+            "value": "&mut <kurbo"
+          },
+          {
+            "count": 3,
+            "value": "&mut [emath"
+          },
+          {
+            "count": 3,
+            "value": "&mut [epaint"
+          },
+          {
+            "count": 3,
+            "value": "&mut [f32; 4] as core"
+          },
+          {
+            "count": 3,
+            "value": "&mut [read_fonts"
+          },
+          {
+            "count": 3,
+            "value": "&mut [skrifa"
+          },
+          {
+            "count": 3,
+            "value": "&mut [u8; 4] as core"
+          },
+          {
+            "count": 3,
+            "value": "(&epaint"
+          },
+          {
+            "count": 3,
+            "value": "() as log"
+          },
+          {
+            "count": 3,
+            "value": "(emath"
+          },
+          {
+            "count": 3,
+            "value": "(f64, f64) as core"
+          },
+          {
+            "count": 3,
+            "value": "(u16, u16) as core"
+          },
+          {
+            "count": 3,
+            "value": "*mut winit"
+          },
+          {
+            "count": 3,
+            "value": "[&mut fearless_simd"
+          },
+          {
+            "count": 3,
+            "value": "[(u16, u8)]>"
+          },
+          {
+            "count": 3,
+            "value": "[<read_fonts"
+          },
+          {
+            "count": 3,
+            "value": "[[f32; 4]]>"
+          },
+          {
+            "count": 3,
+            "value": "[[u8; 4]]>"
+          },
+          {
+            "count": 3,
+            "value": "[bool; 513] as core"
+          },
+          {
+            "count": 3,
+            "value": "[bool] as core"
+          },
+          {
+            "count": 3,
+            "value": "[char; 2] as core"
+          },
+          {
+            "count": 3,
+            "value": "[f32; 4] as fearless_simd"
+          },
+          {
+            "count": 3,
+            "value": "[i16] as core"
+          },
+          {
+            "count": 3,
+            "value": "[i8; 2] as core"
+          },
+          {
+            "count": 3,
+            "value": "[u16] as core"
+          },
+          {
+            "count": 3,
+            "value": "[u32; 16] as core"
+          },
+          {
+            "count": 3,
+            "value": "[u8; 12] as core"
+          },
+          {
+            "count": 3,
+            "value": "[u8; 16] as fearless_simd"
+          },
+          {
+            "count": 3,
+            "value": "[u8; 320] as core"
+          },
+          {
+            "count": 3,
+            "value": "[u8; 33026] as core"
+          },
+          {
+            "count": 3,
+            "value": "[u8] as zerovec"
+          },
+          {
+            "count": 3,
+            "value": "[usize] as core"
+          },
+          {
+            "count": 3,
+            "value": "adler2"
+          },
+          {
+            "count": 3,
+            "value": "char as zerovec"
+          },
+          {
+            "count": 3,
+            "value": "f64 as pxfm"
+          },
+          {
+            "count": 3,
+            "value": "i32 as dpi"
+          },
+          {
+            "count": 3,
+            "value": "u16 as bitflags"
+          },
+          {
+            "count": 3,
+            "value": "u16 as fearless_simd"
+          },
+          {
+            "count": 3,
+            "value": "u32 as fearless_simd"
+          },
+          {
+            "count": 3,
+            "value": "u8 as moxcms"
+          },
+          {
+            "count": 3,
+            "value": "utf_types"
+          },
+          {
+            "count": 2,
+            "value": "&&&str as core"
+          },
+          {
+            "count": 2,
+            "value": "&&(usize, &str) as core"
+          },
+          {
+            "count": 2,
+            "value": "&&std"
+          },
+          {
+            "count": 2,
+            "value": "&&u64 as core"
+          },
+          {
+            "count": 2,
+            "value": "&&usize as core"
+          },
+          {
+            "count": 2,
+            "value": "&(font_types"
+          },
+          {
+            "count": 2,
+            "value": "&(usize, &str) as core"
+          },
+          {
+            "count": 2,
+            "value": "&*const core"
+          },
+          {
+            "count": 2,
+            "value": "&[accesskit"
+          },
+          {
+            "count": 2,
+            "value": "&[color"
+          },
+          {
+            "count": 2,
+            "value": "&[f32; 4] as core"
+          },
+          {
+            "count": 2,
+            "value": "&[f64; 6] as core"
+          },
+          {
+            "count": 2,
+            "value": "&[peniko"
+          },
+          {
+            "count": 2,
+            "value": "&[u32] as core"
+          },
+          {
+            "count": 2,
+            "value": "&[u8; 16] as core"
+          },
+          {
+            "count": 2,
+            "value": "&bytemuck"
+          },
+          {
+            "count": 2,
+            "value": "&cursor_icon"
+          },
+          {
+            "count": 2,
+            "value": "&dyn tracing_core"
+          },
+          {
+            "count": 2,
+            "value": "&eframe"
+          },
+          {
+            "count": 2,
+            "value": "&egui_glow"
+          },
+          {
+            "count": 2,
+            "value": "&flate2"
+          },
+          {
+            "count": 2,
+            "value": "&guillotiere"
+          },
+          {
+            "count": 2,
+            "value": "&icu_normalizer"
+          },
+          {
+            "count": 2,
+            "value": "&libloading"
+          },
+          {
+            "count": 2,
+            "value": "&mut &mut alloc"
+          },
+          {
+            "count": 2,
+            "value": "&mut <alloc"
+          },
+          {
+            "count": 2,
+            "value": "&mut <epaint"
+          },
+          {
+            "count": 2,
+            "value": "&mut <u32 as core"
+          },
+          {
+            "count": 2,
+            "value": "&mut [harfrust"
+          },
+          {
+            "count": 2,
+            "value": "&mut [i32] as core"
+          },
+          {
+            "count": 2,
+            "value": "&mut [u16] as core"
+          },
+          {
+            "count": 2,
+            "value": "&mut [u8; 1] as core"
+          },
+          {
+            "count": 2,
+            "value": "&mut [u8; 2] as core"
+          },
+          {
+            "count": 2,
+            "value": "&mut [u8; 3] as core"
+          },
+          {
+            "count": 2,
+            "value": "&mut clipboard_win"
+          },
+          {
+            "count": 2,
+            "value": "&mut dyn core"
+          },
+          {
+            "count": 2,
+            "value": "&mut idna"
+          },
+          {
+            "count": 2,
+            "value": "&mut kurbo"
+          },
+          {
+            "count": 2,
+            "value": "&mut std"
+          },
+          {
+            "count": 2,
+            "value": "&str as alloc"
+          },
+          {
+            "count": 2,
+            "value": "&unicode_segmentation"
+          },
+          {
+            "count": 2,
+            "value": "() as egui"
+          },
+          {
+            "count": 2,
+            "value": "(<egui"
+          },
+          {
+            "count": 2,
+            "value": "(f32, f32) as core"
+          },
+          {
+            "count": 2,
+            "value": "(f64, emath"
+          },
+          {
+            "count": 2,
+            "value": "(read_fonts"
+          },
+          {
+            "count": 2,
+            "value": "(usize, &str) as core"
+          },
+          {
+            "count": 2,
+            "value": "(usize, usize) as core"
+          },
+          {
+            "count": 2,
+            "value": "*const alloc"
+          },
+          {
+            "count": 2,
+            "value": "*const dyn tracing_core"
+          },
+          {
+            "count": 2,
+            "value": "*const i8>"
+          },
+          {
+            "count": 2,
+            "value": "*const parking_lot_core"
+          },
+          {
+            "count": 2,
+            "value": "*const tracing_core"
+          },
+          {
+            "count": 2,
+            "value": "*mut parking_lot_core"
+          },
+          {
+            "count": 2,
+            "value": "*mut tracing_core"
+          },
+          {
+            "count": 2,
+            "value": "[&[u8]]>"
+          },
+          {
+            "count": 2,
+            "value": "[&str] as alloc"
+          },
+          {
+            "count": 2,
+            "value": "[&str] as core"
+          },
+          {
+            "count": 2,
+            "value": "[(*const parking_lot_core"
+          },
+          {
+            "count": 2,
+            "value": "[(u16, &str)]>"
+          },
+          {
+            "count": 2,
+            "value": "[(u64, u64)]>"
+          },
+          {
+            "count": 2,
+            "value": "[(usize, font_types"
+          },
+          {
+            "count": 2,
+            "value": "[[f32; 16]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[f32; 1]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[f32; 2]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[f32; 3]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[f32; 4]] as core"
+          },
+          {
+            "count": 2,
+            "value": "[[f64; 3]; 3] as core"
+          },
+          {
+            "count": 2,
+            "value": "[[u16; 1]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[u16; 2]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[u16; 3]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[u16; 4]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[u8; 1]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[u8; 2]]>"
+          },
+          {
+            "count": 2,
+            "value": "[[u8; 3]]>"
+          }
+        ],
+        "rust_legacy": 0,
+        "rust_v0": 104763,
+        "samples": [
+          {
+            "demangled": "__rustc::rust_panic",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc10rust_panic"
+          },
+          {
+            "demangled": "__rustc::__rdl_alloc",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc11___rdl_alloc"
+          },
+          {
+            "demangled": "__rustc::__rust_abort",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc12___rust_abort"
+          },
+          {
+            "demangled": "__rustc::__rdl_dealloc",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc13___rdl_dealloc"
+          },
+          {
+            "demangled": "__rustc::__rdl_realloc",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc13___rdl_realloc"
+          },
+          {
+            "demangled": "__rustc::__rust_drop_panic",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc17___rust_drop_panic"
+          },
+          {
+            "demangled": "__rustc::rust_begin_unwind",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc17rust_begin_unwind"
+          },
+          {
+            "demangled": "__rustc::__rdl_alloc_zeroed",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc18___rdl_alloc_zeroed"
+          },
+          {
+            "demangled": "__rustc::__rust_foreign_exception",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc24___rust_foreign_exception"
+          },
+          {
+            "demangled": "__rustc::__rust_alloc_error_handler",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc26___rust_alloc_error_handler"
+          },
+          {
+            "demangled": "__rustc::__rdl_alloc_error_handler",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc25___rdl_alloc_error_handler"
+          },
+          {
+            "demangled": "__rustc::__rust_start_panic",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc18___rust_start_panic"
+          },
+          {
+            "demangled": "__rustc::__rust_panic_cleanup",
+            "mangled": "_RNvCs5fGHjzWXRav_7___rustc20___rust_panic_cleanup"
+          },
+          {
+            "demangled": "winit::platform_impl::windows::event_loop::main_thread_id::INIT_MAIN_THREAD_ID",
+            "mangled": "_RNvNvNtNtNtCs2l738QEs8Tf_5winit13platform_impl7windows10event_loop14main_thread_id19INIT_MAIN_THREAD_ID"
+          },
+          {
+            "demangled": "probe::main::{closure#0}",
+            "mangled": "_RNCNvCs4upsyx3Eprg_5probe4main0B3_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::clear_color",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App11clear_colorB4_"
+          },
+          {
+            "demangled": "<ecolor::color32::Color32>::from_rgba_unmultiplied",
+            "mangled": "_RNvMs1_NtCssy1sksUgjq_6ecolor7color32NtB5_7Color3222from_rgba_unmultipliedCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<ecolor::color32::Color32>::to_normalized_gamma_f32",
+            "mangled": "_RNvMs1_NtCssy1sksUgjq_6ecolor7color32NtB5_7Color3223to_normalized_gamma_f32Cs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::raw_input_hook",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App14raw_input_hookB4_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::auto_save_interval",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App18auto_save_intervalB4_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::persist_egui_memory",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App19persist_egui_memoryB4_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::save",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App4saveB4_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::logic",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App5logicB4_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::on_exit",
+            "mangled": "_RNvYNtCs4upsyx3Eprg_5probe1ANtNtCshW90QGLRBT7_6eframe3epi3App7on_exitB4_"
+          },
+          {
+            "demangled": "<probe::A as eframe::epi::App>::ui",
+            "mangled": "_RNvXCs4upsyx3Eprg_5probeNtB2_1ANtNtCshW90QGLRBT7_6eframe3epi3App2ui"
+          },
+          {
+            "demangled": "<ecolor::color32::Color32>::from_rgba_unmultiplied_const",
+            "mangled": "_RNvMs1_NtCssy1sksUgjq_6ecolor7color32NtB5_7Color3228from_rgba_unmultiplied_constCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<ecolor::color32::Color32>::from_rgba_premultiplied",
+            "mangled": "_RNvMs1_NtCssy1sksUgjq_6ecolor7color32NtB5_7Color3223from_rgba_premultipliedCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "ecolor::mul_frac_round",
+            "mangled": "_RNvCssy1sksUgjq_6ecolor14mul_frac_roundCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<ecolor::color32::Color32>::from_rgb",
+            "mangled": "_RNvMs1_NtCssy1sksUgjq_6ecolor7color32NtB5_7Color328from_rgbCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<egui::painter::Painter>::ctx",
+            "mangled": "_RNvMNtCskTEnhKOG2gs_4egui7painterNtB2_7Painter3ctxCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<fn() as core::ops::function::FnOnce<()>>::call_once",
+            "mangled": "_RNvYFEuINtNtNtCs2Ja4erDm0Jl_4core3ops8function6FnOnceuE9call_onceCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "probe::main",
+            "mangled": "_RNvCs4upsyx3Eprg_5probe4main"
+          },
+          {
+            "demangled": "<eframe::epi::NativeOptions as core::default::Default>::default",
+            "mangled": "_RNvXs2_NtCshW90QGLRBT7_6eframe3epiNtB5_13NativeOptionsNtNtCs2Ja4erDm0Jl_4core7default7Default7default"
+          },
+          {
+            "demangled": "eframe::run_native",
+            "mangled": "_RNvCshW90QGLRBT7_6eframe10run_native"
+          },
+          {
+            "demangled": "<egui::ui::Ui>::label::<&str>",
+            "mangled": "_RINvMs5_NtCskTEnhKOG2gs_4egui2uiNtB6_2Ui5labelReEB8_"
+          },
+          {
+            "demangled": "<egui::ui::Ui>::ctx",
+            "mangled": "_RNvMs_NtCskTEnhKOG2gs_4egui2uiNtB4_2Ui3ctxCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<egui::context::Context>::request_repaint",
+            "mangled": "_RNvMsa_NtCskTEnhKOG2gs_4egui7contextNtB5_7Context15request_repaint"
+          },
+          {
+            "demangled": "<egui::context::Context>::send_viewport_cmd",
+            "mangled": "_RNvMso_NtCskTEnhKOG2gs_4egui7contextNtB5_7Context17send_viewport_cmd"
+          },
+          {
+            "demangled": "<probe::main::{closure#0} as core::ops::function::FnOnce<(&eframe::epi::CreationContext,)>>::call_once::{shim:vtable#0}",
+            "mangled": "_RNSNvYNCNvCs4upsyx3Eprg_5probe4main0INtNtNtCs2Ja4erDm0Jl_4core3ops8function6FnOnceTRNtNtCshW90QGLRBT7_6eframe3epi15CreationContextEE9call_once6vtableB8_"
+          },
+          {
+            "demangled": "<() as std::process::Termination>::report",
+            "mangled": "_RNvXsU_NtCs9qcQDiGWtgW_3std7processuNtB5_11Termination6reportCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "std::panicking::EMPTY_PANIC",
+            "mangled": "_RNvNtCs9qcQDiGWtgW_3std9panicking11EMPTY_PANIC"
+          },
+          {
+            "demangled": "<core::result::Result<(), eframe::Error>>::is_ok",
+            "mangled": "_RNvMNtCs2Ja4erDm0Jl_4core6resultINtB2_6ResultuNtCshW90QGLRBT7_6eframe5ErrorE5is_okCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "alloc::boxed::box_new_uninit",
+            "mangled": "_RNvNtCsinMxvmwVKXS_5alloc5boxed14box_new_uninitCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<core::time::Duration>::from_secs",
+            "mangled": "_RNvMNtCs2Ja4erDm0Jl_4core4timeNtB2_8Duration9from_secsCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()>",
+            "mangled": "_RINvNtNtCs9qcQDiGWtgW_3std3sys9backtrace28___rust_begin_short_backtraceFEuuECs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<core::fmt::Arguments>::from_str",
+            "mangled": "_RNvMs4_NtCs2Ja4erDm0Jl_4core3fmtNtB5_9Arguments8from_strCs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "std::io::stdio::_eprint",
+            "mangled": "_RNvNtNtCs9qcQDiGWtgW_3std2io5stdio7__eprint"
+          },
+          {
+            "demangled": "core::ptr::drop_glue::<core::result::Result<(), eframe::Error>>",
+            "mangled": "_RINvNtCs2Ja4erDm0Jl_4core3ptr9drop_glueINtNtB4_6result6ResultuNtCshW90QGLRBT7_6eframe5ErrorEEB10_"
+          },
+          {
+            "demangled": "<core::fmt::rt::Argument>::new_debug::<bool>",
+            "mangled": "_RINvMNtNtCs2Ja4erDm0Jl_4core3fmt2rtNtB3_8Argument9new_debugbECs4upsyx3Eprg_5probe"
+          },
+          {
+            "demangled": "<core::fmt::Arguments>::new::<9, 1>",
+            "mangled": "_RINvMs2_NtCs2Ja4erDm0Jl_4core3fmtNtB6_9Arguments3newKj9_Kj1_ECs5ShlXQKXGWT_10font_types"
+          }
+        ],
+        "stripped": false,
+        "total": 115823
+      }
+    }
+  },
+  "summary": "Strong Rust evidence rustc 1.99.1 (58cf8f9c3 2026-10-13): 92 crate(s) from Cargo paths, 500 local source path(s), symbols present (104763 Rust names).",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "string_heuristics",
+      "message": "Crates, versions and source paths come from text left in the file; a path next to other text can pick up a few stray characters, and crates without panics or debug paths leave no trace."
+    },
+    {
+      "code": "no_auditable_data",
+      "message": "No cargo-auditable (.dep-v0) section: the crate list is partial and versions come only from paths."
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [
+    {
+      "kind": "path",
+      "value": "D:\\My Backups\\Bojan\\craft-text\\app\\tools\\probe\\target\\debug\\probe.exe"
+    }
+  ],
+  "links": []
+}

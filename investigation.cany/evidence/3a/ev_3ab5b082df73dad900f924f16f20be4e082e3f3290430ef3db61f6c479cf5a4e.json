@@ -1,0 +1,45 @@
+{
+  "id": "ev_3ab5b082df73dad900f924f16f20be4e082e3f3290430ef3db61f6c479cf5a4e",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140101bba"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x140101bba",
+    "function": "FUN_140101bba",
+    "pseudo_code": "\r\nvoid FUN_140101bba(longlong param_1)\r\n\r\n{\r\n  undefined8 *puVar1;\r\n  char *local_50;\r\n  char *local_48;\r\n  char *local_40;\r\n  char *local_38;\r\n  char *local_30;\r\n  char *local_28;\r\n  char *local_20;\r\n  char *local_18;\r\n  \r\n  if (*(char *)(param_1 + 0x2a8) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 0x2a8) = 0;\r\n    puVar1 = (undefined8 *)FUN_14051bbcc(0x18);\r\n    *puVar1 = reload_key_bindings_callback::vftable;\r\n    puVar1[1] = param_1;\r\n    puVar1[2] = param_1 + 0x160;\r\n    local_20 = \"Default.sublime-keymap\";\r\n    local_18 = \"\";\r\n    FUN_14016148e(&local_20,0,*(undefined8 *)(param_1 + 0xf8),puVar1);\r\n  }\r\n  if (*(char *)(param_1 + 0x2a9) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 0x2a9) = 0;\r\n    puVar1 = (undefined8 *)FUN_14051bbcc(0x18);\r\n    *puVar1 = load_pointer_bindings_callback::vftable;\r\n    puVar1[1] = 0;\r\n    puVar1[2] = param_1 + 0x1b0;\r\n    local_30 = \"Default.sublime-mousemap\";\r\n    local_28 = \"\";\r\n    FUN_14016148e(&local_30,0,*(undefined8 *)(param_1 + 0xf8),puVar1);\r\n    puVar1 = (undefined8 *)FUN_14051bbcc(0x18);\r\n    *puVar1 = load_pointer_bindings_callback::vftable;\r\n    puVar1[1] = 0;\r\n    puVar1[2] = param_1 + 0x1f0;\r\n    local_40 = \"Scroll Bar.sublime-mousemap\";\r\n    local_38 = \"\";\r\n    FUN_14016148e(&local_40,0,*(undefined8 *)(param_1 + 0xf8),puVar1);\r\n  }\r\n  if (*(char *)(param_1 + 0x2aa) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 0x2aa) = 0;\r\n    puVar1 = (undefined8 *)FUN_14051bbcc(0x18);\r\n    *puVar1 = load_menu_callback::vftable;\r\n    puVar1[1] = 0;\r\n    puVar1[2] = param_1 + 0x230;\r\n    local_50 = \"Main.sublime-menu\";\r\n    local_48 = \"\";\r\n    FUN_14016148e(&local_50,\"ext.sublime-menu\",*(undefined8 *)(param_1 + 0xf8),puVar1);\r\n  }\r\n  if (*(char *)(param_1 + 0x2ab) == '\\x01') {\r\n    *(undefined1 *)(param_1 + 0x2ab) = 0;\r\n    FUN_140101d52(param_1);\r\n    return;\r\n  }\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_140101bba(longlong param_1);"
+  },
+  "summary": "Pseudo-C for FUN_140101bba from the Deep engine (59 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140101bba"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

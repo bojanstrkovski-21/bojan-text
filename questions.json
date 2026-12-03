@@ -7,7 +7,9 @@
       "from_session": true,
       "backend": "Claude Code",
       "after": 199,
-      "at_ms": 1793949458271
+      "at_ms": 1793949458271,
+      "deep": true,
+      "told": true
     },
     {
       "question": "lets explore keybinds i was thinking we add a popup window for editing the shortcuts since we already have view them in makdown which is good one thanks for that,\nand for changing setings again settings window something like vscode or zed editor have but way simpler for any settings that can be changed and keybinds editor can be separate option and open as section in settings window and be available if settings is opened or just keybinds so we dont create two separate windows\nalso lets check why are missing syntaxes or are those ones that i have have added to sublime-text i need to know so we can decide which needs to be added",
@@ -15,7 +17,9 @@
       "from_session": true,
       "backend": "Claude Code",
       "after": 230,
-      "at_ms": 1793954305148
+      "at_ms": 1793954305148,
+      "deep": true,
+      "told": true
     },
     {
       "question": "go on",
@@ -23,7 +27,9 @@
       "from_session": true,
       "backend": "Claude Code",
       "after": 230,
-      "at_ms": 1793968838466
+      "at_ms": 1793968838466,
+      "deep": true,
+      "told": true
     },
     {
       "question": "yes go on",
@@ -31,7 +37,9 @@
       "from_session": true,
       "backend": "Claude Code",
       "after": 230,
-      "at_ms": 1793969297733
+      "at_ms": 1793969297733,
+      "deep": true,
+      "told": true
     }
   ]
 }

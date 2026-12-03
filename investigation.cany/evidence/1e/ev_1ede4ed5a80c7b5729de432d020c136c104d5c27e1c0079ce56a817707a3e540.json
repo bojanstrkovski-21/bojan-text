@@ -1,0 +1,51 @@
+{
+  "id": "ev_1ede4ed5a80c7b5729de432d020c136c104d5c27e1c0079ce56a817707a3e540",
+  "subject": {
+    "kind": "unknown",
+    "sha256": "b288969c47195d5daeedc4af6dd99c51a125459b2f0851fd28b3c54802e1c2ae",
+    "name": "2026-11-26 09-29-39.mkv"
+  },
+  "operation": "core_target_triage",
+  "params": {
+    "path": null
+  },
+  "result": {
+    "description": "A file we don't recognise yet",
+    "kind": "unknown",
+    "next_steps": [
+      {
+        "tool": "native_bytes_show",
+        "why": "look at the raw bytes"
+      },
+      {
+        "tool": "core_target_open",
+        "why": "reopen with format=raw-binary if it is machine code"
+      }
+    ],
+    "plain_english": "2026-11-26 09-29-39.mkv isn't a format we recognise yet.",
+    "recommended_toolsets": [
+      "core"
+    ],
+    "size": 2383958
+  },
+  "summary": "2026-11-26 09-29-39.mkv isn't a format we recognise yet.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "detected_by_content",
+      "message": "the kind is detected from the first bytes and, to break ties, the file name"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

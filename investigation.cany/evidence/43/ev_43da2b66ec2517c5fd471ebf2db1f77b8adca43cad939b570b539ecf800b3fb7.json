@@ -1,0 +1,49 @@
+{
+  "id": "ev_43da2b66ec2517c5fd471ebf2db1f77b8adca43cad939b570b539ecf800b3fb7",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "soft_redo"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x14072c1a0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVsoft_redo_command@@"
+      }
+    ],
+    "total": 1
+  },
+  "summary": "1 strings match \"soft_redo\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

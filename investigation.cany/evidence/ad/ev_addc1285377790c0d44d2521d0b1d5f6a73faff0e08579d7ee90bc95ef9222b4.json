@@ -1,0 +1,118 @@
+{
+  "id": "ev_addc1285377790c0d44d2521d0b1d5f6a73faff0e08579d7ee90bc95ef9222b4",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "undo_"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1406b2f97",
+        "references": [
+          {
+            "from": "0x14004559f",
+            "function": "sub_1400445fe"
+          },
+          {
+            "from": "0x1400f1c31",
+            "function": "sub_1400f1752"
+          }
+        ],
+        "section": ".rdata",
+        "text": "remember_undo_history"
+      },
+      {
+        "address": "0x1406b6794",
+        "references": [
+          {
+            "from": "0x140389ba5",
+            "function": "sub_140388bec"
+          }
+        ],
+        "section": ".rdata",
+        "text": "glue_marked_undo_"
+      },
+      {
+        "address": "0x1406bc7d1",
+        "references": [
+          {
+            "from": "0x140045aba",
+            "function": "sub_1400445fe"
+          },
+          {
+            "from": "0x1400f1fd6",
+            "function": "sub_1400f1752"
+          }
+        ],
+        "section": ".rdata",
+        "text": "undo_stack"
+      },
+      {
+        "address": "0x1406bd5d9",
+        "references": [
+          {
+            "from": "0x140389b54",
+            "function": "sub_140388bec"
+          }
+        ],
+        "section": ".rdata",
+        "text": "unmark_undo_groups_for_gluing"
+      },
+      {
+        "address": "0x1406bd5fd",
+        "references": [
+          {
+            "from": "0x140389aad",
+            "function": "sub_140388bec"
+          }
+        ],
+        "section": ".rdata",
+        "text": "mark_undo_groups_for_gluing"
+      },
+      {
+        "address": "0x14072c110",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVundo_command@@"
+      },
+      {
+        "address": "0x14072c170",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVsoft_undo_command@@"
+      }
+    ],
+    "total": 7
+  },
+  "summary": "7 strings match \"undo_\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 7,
+    "total": 7
+  },
+  "locations": [],
+  "links": []
+}

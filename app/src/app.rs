@@ -12,10 +12,18 @@ use std::sync::mpsc::Receiver;
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
 use syntect::parsing::SyntaxSet;
+use crate::spell;
 
 mod features;
 mod keys;
+mod keytest;
+mod keytests;
 mod menus;
+mod multi_ops;
+mod folding;
+mod soft;
+mod userkeys;
+mod userprefs;
 mod palette;
 mod ui;
 
@@ -53,6 +61,11 @@ pub struct Settings {
     pub lsp_enabled: bool,
     pub recent: Vec<String>,
     pub show_problems: bool,
+    /// spell_check (default false) and dictionary (default en_US), from Preferences.sublime-settings
+    pub spell_check: bool,
+    pub dictionary: String,
+    /// auto_match_enabled (default true): auto-close brackets and quotes
+    pub auto_match: bool,
     pub show_tabs: bool,
     pub show_status_bar: bool,
     pub show_menu: bool,
@@ -62,14 +75,73 @@ pub struct Settings {
     pub save_all_on_build: bool,
     pub font_file: Option<String>,
     pub recent_projects: Vec<String>,
+    /// side bar width in px: drag its edge to change it (157 px in the person's Sublime picture)
+    pub sidebar_width: f32,
+    /// fold buttons in the gutter (the original's setting fold_buttons, default on)
+    pub fold_buttons: bool,
+    /// shortcuts changed in Preferences: each pair is the keys ("Ctrl+Shift+P") and the command id.
+    /// An empty key string means that command has no shortcut. These stay in Bojan Text.
+    pub key_overrides: Vec<(String, String)>,
+    /// "none", "selection" or "all" (Sublime draw_white_space)
+    #[serde(default = "white_space_default")]
+    pub draw_white_space: String,
+    #[serde(default = "yes")]
+    pub draw_indent_guides: bool,
+    #[serde(default = "yes")]
+    pub match_brackets: bool,
+    #[serde(default)]
+    pub match_brackets_angle: bool,
+    #[serde(default = "yes")]
+    pub match_tags: bool,
+    #[serde(default)]
+    pub trim_trailing_white_space_on_save: bool,
+    #[serde(default)]
+    pub ensure_newline_at_eof_on_save: bool,
+    #[serde(default = "enc_utf8")]
+    pub default_encoding: String,
+    #[serde(default = "enc_1252")]
+    pub fallback_encoding: String,
+    #[serde(default = "le_system")]
+    pub default_line_ending: String,
+    #[serde(default = "one_f")]
+    pub scroll_speed: f32,
+    #[serde(default)]
+    pub show_encoding: bool,
+    #[serde(default)]
+    pub show_line_endings: bool,
+    #[serde(default = "yes")]
+    pub show_indentation: bool,
+    #[serde(default = "yes")]
+    pub show_syntax: bool,
+    #[serde(default)]
+    pub reload_file_on_change: bool,
+    #[serde(default)]
+    pub save_on_focus_lost: bool,
+    #[serde(default = "yes")]
+    pub open_tabs_after_current: bool,
+    #[serde(default)]
+    pub sidebar_on_right: bool,
+    #[serde(default = "yes")]
+    pub highlight_modified_tabs: bool,
+    #[serde(default)]
+    pub hide_new_tab_button: bool,
+    #[serde(default)]
+    pub block_caret: bool,
 }
+
+fn yes() -> bool { true }
+fn one_f() -> f32 { 1.0 }
+fn white_space_default() -> String { "selection".into() }
+fn enc_utf8() -> String { "UTF-8".into() }
+fn enc_1252() -> String { "Western (Windows 1252)".into() }
+fn le_system() -> String { "system".into() }
 
 impl Default for Settings {
     fn default() -> Self {
         Self {
             scheme: "Bojan Night".into(),
             theme: ThemeOptions::default(),
-            show_sidebar: true,
+            show_sidebar: false,
             show_minimap: true,
             word_wrap: false,
             tab_size: 4,
@@ -87,6 +159,9 @@ impl Default for Settings {
             lsp_enabled: true,
             recent: Vec::new(),
             show_problems: false,
+            spell_check: false,
+            dictionary: "en_US".into(),
+            auto_match: true,
             show_tabs: true,
             show_status_bar: true,
             show_menu: true,
@@ -96,6 +171,31 @@ impl Default for Settings {
             save_all_on_build: true,
             font_file: None,
             recent_projects: Vec::new(),
+            sidebar_width: 157.0,
+            fold_buttons: true,
+            key_overrides: Vec::new(),
+            draw_white_space: white_space_default(),
+            draw_indent_guides: true,
+            match_brackets: true,
+            match_brackets_angle: false,
+            match_tags: true,
+            trim_trailing_white_space_on_save: false,
+            ensure_newline_at_eof_on_save: false,
+            default_encoding: enc_utf8(),
+            fallback_encoding: enc_1252(),
+            default_line_ending: le_system(),
+            scroll_speed: 1.0,
+            show_encoding: false,
+            show_line_endings: false,
+            show_indentation: true,
+            show_syntax: true,
+            reload_file_on_change: false,
+            save_on_focus_lost: false,
+            open_tabs_after_current: true,
+            sidebar_on_right: false,
+            highlight_modified_tabs: true,
+            hide_new_tab_button: false,
+            block_caret: false,
         }
     }
 }
@@ -140,8 +240,12 @@ pub struct Doc {
     pub mod_cache: (u64, Option<(usize, usize)>),
     /// split pane this file is shown in (View ▸ Layout)
     pub group: usize,
+    /// misspelled words: (text hash, byte ranges)
+    pub spell: (u64, Vec<(usize, usize)>),
     /// non-zero: this is a split copy (File ▸ Split View) kept in sync with its twin
     pub clone_id: u64,
+    /// last time the file on disk was seen, for reload_file_on_change
+    pub disk_seen: Option<std::time::SystemTime>,
 }
 
 impl Doc {
@@ -180,6 +284,7 @@ enum PaletteMode {
     PackageFiles,
     Projects,
     Fonts,
+    TextSearch,
 }
 
 #[derive(Default)]
@@ -243,6 +348,19 @@ pub struct App {
     win_lsp: bool,
     win_about: bool,
     win_colors: bool,
+    /// Preferences window (appearance, editor, colorizer, markdown, key bindings)
+    settings_open: bool,
+    settings_section: usize,
+    settings_query: String,
+    /// command id waiting for new keys, or None
+    key_capture: Option<String>,
+    /// first half of a two-step shortcut ("Ctrl+K") while the second key is still to come
+    key_capture_first: Option<String>,
+    was_focused: bool,
+    reload_check: Instant,
+    /// which pane's file list is open (the arrow at the right of the tab bar)
+    tab_list: Option<usize>,
+    tab_list_frame: u64,
     color_edit: Option<ColorEdit>,
     servers: Vec<ServerSpec>,
     clients: HashMap<String, LspClient>,
@@ -276,12 +394,25 @@ pub struct App {
     last_macro: Vec<egui::Event>,
     play_macro: Option<Vec<egui::Event>>,
     pending_events: Vec<egui::Event>,
+    /// pointer events of --click / --hover, handed to egui before the next frame
+    shot_pointer: Vec<egui::Event>,
     viewport_cmds: Vec<egui::ViewportCommand>,
     fullscreen: bool,
     distraction: Option<(bool, bool, bool, bool, bool)>,
     fonts_dirty: bool,
     scope_popup: Option<String>,
     chord_k: Option<Instant>,
+    chord_j: Option<Instant>,
+    soft: HashMap<u64, soft::SoftHist>,
+    /// the person's own Sublime Text key bindings
+    user_keys: Vec<(KeyboardShortcut, String)>,
+    user_keys_mtime: Option<std::time::SystemTime>,
+    user_keys_check: Instant,
+    /// the person's own Sublime preferences (font, size, colour scheme, tab style ...)
+    user_prefs_mtime: Option<std::time::SystemTime>,
+    user_prefs_check: Instant,
+    user_scheme: Option<String>,
+    user_scheme_pending: bool,
     /// palette lists computed when the palette opens: (label, id, detail)
     pal_items: Vec<(String, String, String)>,
     project_symbols_rx: Option<Receiver<Vec<(String, String, String)>>>,
@@ -296,8 +427,20 @@ pub struct App {
     focus_group: usize,
     group_active: Vec<Option<u64>>,
     last_active_id: Option<u64>,
+    key_test: Option<keytest::KeyTestState>,
+    key_log: Vec<String>,
+    key_dry: bool,
+    spell_dict: Option<Arc<spell::Dict>>,
+    spell_rx: Option<Receiver<Option<spell::Dict>>>,
+    spell_dicts: Vec<(String, PathBuf, String)>,
+    closed_files: Vec<PathBuf>,
+    focus_sidebar: bool,
     clone_sync: HashMap<u64, u64>,
     next_clone: u64,
+    /// tabs picked with Selection ▸ Tab Selection (empty = only the focused tab)
+    tab_sel: Vec<u64>,
+    /// word list under the caret while typing
+    suggest: Option<palette::Suggest>,
 }
 
 const SAMPLE_WELCOME: &str = include_str!("../assets/samples/Welcome.md");
@@ -317,7 +460,9 @@ impl App {
             s,
             docs: Vec::new(),
             active: 0,
-            next_id: 1,
+            // Document ids start from the clock, not from 1: the text view's scroll position is stored by id and
+            // kept between runs, so a new file with id 1 inherited the old scroll offset and looked empty.
+            next_id: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(1).max(1),
             syntax_set: Arc::new(SyntaxSet::load_defaults_newlines()),
             schemes,
             scheme_idx,
@@ -339,6 +484,15 @@ impl App {
             win_lsp: false,
             win_about: false,
             win_colors: false,
+            settings_open: false,
+            settings_section: 0,
+            settings_query: String::new(),
+            key_capture: None,
+            key_capture_first: None,
+            was_focused: true,
+            reload_check: Instant::now(),
+            tab_list: None,
+            tab_list_frame: 0,
             color_edit: None,
             servers: Vec::new(),
             clients: HashMap::new(),
@@ -371,12 +525,22 @@ impl App {
             last_macro: Vec::new(),
             play_macro: None,
             pending_events: Vec::new(),
+            shot_pointer: Vec::new(),
             viewport_cmds: Vec::new(),
             fullscreen: false,
             distraction: None,
             fonts_dirty: false,
             scope_popup: None,
             chord_k: None,
+            chord_j: None,
+            soft: HashMap::new(),
+            user_keys: userkeys::load_user_keymap(),
+            user_keys_mtime: userkeys::user_keymap_path().and_then(|p| std::fs::metadata(p).ok()).and_then(|m| m.modified().ok()),
+            user_keys_check: Instant::now(),
+            user_prefs_mtime: userprefs::prefs_path().and_then(|p| std::fs::metadata(p).ok()).and_then(|m| m.modified().ok()),
+            user_prefs_check: Instant::now(),
+            user_scheme: None,
+            user_scheme_pending: false,
             pal_items: Vec::new(),
             project_symbols_rx: None,
             syntax_popup: false,
@@ -388,9 +552,23 @@ impl App {
             focus_group: 0,
             group_active: vec![None],
             last_active_id: None,
+            key_test: None,
+            key_log: Vec::new(),
+            key_dry: false,
+            spell_dict: None,
+            spell_rx: None,
+            spell_dicts: Vec::new(),
+            closed_files: Vec::new(),
+            focus_sidebar: false,
             clone_sync: HashMap::new(),
             next_clone: 1,
+            tab_sel: Vec::new(),
+            suggest: None,
         };
+        if std::env::args().any(|a| a == "--test-keys") {
+            app.key_test = Some(keytest::KeyTestState::new());
+            app.key_dry = true;
+        }
         if app.s.font_file.is_some() {
             theme::install_fonts_with(&cc.egui_ctx, app.s.font_file.as_deref());
         }
@@ -409,9 +587,19 @@ impl App {
             }
             app.scheme_idx = app.schemes.iter().position(|x| x.name == app.s.scheme).unwrap_or(app.scheme_idx);
         }
+        // the person's own Sublime preferences win over the stored ones
+        app.apply_user_prefs();
+        if app.s.theme.sublime_chrome {
+            // the original's menus and tabs use 12 px Segoe UI (9 pt), measured in reference/
+            app.s.theme.ui_font_size = 12.0;
+        }
+        if app.fonts_dirty {
+            app.fonts_dirty = false;
+            theme::install_fonts_with(&cc.egui_ctx, app.s.font_file.as_deref());
+        }
         let session = if std::env::args().any(|a| a == "--new-window") { None } else { session };
         // Sublime packages + language servers are discovered in the background.
-        if app.s.use_sublime_packages && app.shot.is_none() {
+        if app.s.use_sublime_packages && (app.shot.is_none() || std::env::args().any(|a| a == "--with-packages")) {
             app.start_scan();
         }
         if app.shot.is_none() {
@@ -425,7 +613,7 @@ impl App {
                         let id = app.new_doc(&d.title, t.clone(), p.as_ref().map(PathBuf::from));
                         if let Some(doc) = app.docs.iter_mut().find(|x| x.id == id) {
                             if let Some(p) = &d.path {
-                                let saved = std::fs::read(p).map(|b| features::decode(&b, None).0.replace("\r\n", "\n")).unwrap_or_default();
+                                let saved = std::fs::read(p).map(|b| features::decode(&b, None, Encoding::Win1252).0.replace("\r\n", "\n")).unwrap_or_default();
                                 doc.saved_hash = hash_text(&saved);
                                 doc.saved_text = saved;
                             }
@@ -449,20 +637,38 @@ impl App {
                 app.open_path(&f);
             }
         }
+        // screenshot switches: --show-sidebar, --samples (open the three demo files)
+        if std::env::args().any(|a| a == "--show-sidebar") {
+            app.s.show_sidebar = true;
+        }
+        if std::env::args().any(|a| a == "--samples") {
+            app.open_samples();
+        }
         if app.docs.is_empty() {
-            let w = app.new_doc("Welcome.md", SAMPLE_WELCOME.into(), None);
-            app.new_doc("colors.css", SAMPLE_CSS.into(), None);
-            app.new_doc("palette.rs", SAMPLE_RS.into(), None);
-            if let Some(d) = app.docs.iter_mut().find(|d| d.id == w) {
-                d.syntax_override = Some("Markdown".into());
-                d.md_mode = MdMode::Split;
-            }
-            for d in app.docs.iter_mut() {
-                d.saved_hash = hash_text(&d.text);
-            }
+            // like Sublime Text: one empty "untitled" file (the samples are in Help > Welcome Samples)
+            app.new_doc("untitled", String::new(), None);
             app.active = 0;
         }
         app
+    }
+
+    /// Help > Welcome Samples: the three demo files (Markdown preview, colour codes, Rust).
+    pub(super) fn open_samples(&mut self) {
+        let w = self.new_doc("Welcome.md", SAMPLE_WELCOME.into(), None);
+        self.new_doc("colors.css", SAMPLE_CSS.into(), None);
+        self.new_doc("palette.rs", SAMPLE_RS.into(), None);
+        if let Some(d) = self.docs.iter_mut().find(|d| d.id == w) {
+            d.syntax_override = Some("Markdown".into());
+            d.md_mode = MdMode::Split;
+        }
+        for d in self.docs.iter_mut() {
+            if d.path.is_none() && d.title != "untitled" {
+                d.saved_hash = hash_text(&d.text);
+            }
+        }
+        if let Some(i) = self.docs.iter().position(|d| d.id == w) {
+            self.active = i;
+        }
     }
 
     fn start_scan(&mut self) {
@@ -483,7 +689,7 @@ impl App {
         self.next_id += 1;
         let mut d = Doc {
             id,
-            path,
+            path: path.clone(),
             title: title.to_string(),
             saved_hash: hash_text(&text),
             text,
@@ -500,17 +706,27 @@ impl App {
             bookmarks: Vec::new(),
             mod_cache: (0, None),
             group: self.focus_group.min(self.groups.saturating_sub(1)),
+            spell: (0, Vec::new()),
             clone_id: 0,
+            disk_seen: path.as_ref().and_then(|p| std::fs::metadata(p).ok()).and_then(|m| m.modified().ok()),
+        };
+        d.encoding = Encoding::from_label(&self.s.default_encoding).unwrap_or(Encoding::Utf8);
+        d.line_ending = match self.s.default_line_ending.as_str() {
+            "windows" => LineEnding::Windows,
+            "unix" => LineEnding::Unix,
+            "cr" | "mac" => LineEnding::Mac,
+            _ => if cfg!(windows) { LineEnding::Windows } else { LineEnding::Unix },
         };
         if d.path.is_some() {
             d.saved_text = d.text.clone();
         }
+        let insert_at = if self.s.open_tabs_after_current && !self.docs.is_empty() { self.active + 1 } else { self.docs.len() };
         if d.is_markdown() && self.s.md_auto_split {
             d.md_mode = MdMode::Split;
         }
         d.view.focus = true;
-        self.docs.push(d);
-        self.active = self.docs.len() - 1;
+        self.docs.insert(insert_at.min(self.docs.len()), d);
+        self.active = insert_at.min(self.docs.len().saturating_sub(1));
         id
     }
 
@@ -521,7 +737,8 @@ impl App {
         }
         match std::fs::read(p) {
             Ok(bytes) => {
-                let (raw, enc) = features::decode(&bytes, None);
+                let fallback = Encoding::from_label(&self.s.fallback_encoding).unwrap_or(Encoding::Win1252);
+                let (raw, enc) = features::decode(&bytes, None, fallback);
                 let le = features::detect_line_ending(&raw);
                 let text = raw.replace("\r\n", "\n").replace('\r', "\n");
                 let title = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
@@ -560,7 +777,12 @@ impl App {
             LineEnding::Unix => "\n",
             LineEnding::Mac => "\r",
         };
-        let text = self.docs[i].text.replace('\n', nl);
+        let tidy = features::tidy_on_save(&self.docs[i].text, self.s.trim_trailing_white_space_on_save, self.s.ensure_newline_at_eof_on_save);
+        if tidy != self.docs[i].text {
+            self.docs[i].text = tidy.clone();
+            self.docs[i].view.hl.invalidate();
+        }
+        let text = tidy.replace('\n', nl);
         let bytes = features::encode(&text, self.docs[i].encoding);
         match std::fs::write(&path, bytes) {
             Ok(_) => {
@@ -607,7 +829,13 @@ impl App {
                     _ => return,
                 }
             }
+            if let Some(p) = self.docs[i].path.clone() {
+                self.closed_files.retain(|x| *x != p);
+                self.closed_files.push(p);
+            }
+            let closed = self.docs[i].id;
             self.docs.remove(i);
+            self.tab_sel.retain(|x| *x != closed);
             if self.active >= self.docs.len() {
                 self.active = self.docs.len().saturating_sub(1);
             }
@@ -663,15 +891,15 @@ impl App {
             ("Goto Definition", "goto_def", "F12"),
             ("View: Toggle Side Bar", "toggle_sidebar", "Ctrl+K, Ctrl+B"),
             ("View: Toggle Minimap", "toggle_minimap", ""),
-            ("View: Toggle Word Wrap", "toggle_wrap", "Alt+Z"),
+            ("View: Toggle Word Wrap", "toggle_wrap", ""),
             ("View: Toggle Problems Panel", "toggle_problems", ""),
-            ("Markdown: Preview Split / Off", "md_split", "Alt+M"),
+            ("Markdown: Preview Split / Off", "md_split", ""),
             ("Markdown: Preview Only", "md_preview", ""),
-            ("Markdown: Open Preview in Browser (live)", "md_browser", "Alt+B"),
+            ("Markdown: Open Preview in Browser (live)", "md_browser", ""),
             ("Markdown: Export HTML…", "md_export", ""),
             ("Colors: List Color Codes in File", "colors_list", ""),
             ("Colors: Toggle Colorizer", "toggle_colorizer", ""),
-            ("Colors: Edit Color at Cursor", "color_at_cursor", "Alt+C"),
+            ("Colors: Edit Color at Cursor", "color_at_cursor", ""),
             ("Preferences: Theme & Appearance…", "theme", ""),
             ("Preferences: Select Color Scheme…", "pick_scheme", ""),
             ("Set Syntax…", "pick_syntax", ""),
@@ -703,7 +931,7 @@ impl App {
             ("Edit: Unindent", "unindent", "Ctrl+["),
             ("Edit: Swap Line Up", "swap_up", "Ctrl+Shift+Up"),
             ("Edit: Swap Line Down", "swap_down", "Ctrl+Shift+Down"),
-            ("Edit: Join Lines", "join_lines", "Ctrl+J"),
+            ("Edit: Join Lines", "join_lines", "Ctrl+Shift+J"),
             ("Edit: Toggle Block Comment", "block_comment", "Ctrl+Shift+/"),
             ("Edit: Insert Line Before", "line_before", "Ctrl+Shift+Enter"),
             ("Edit: Insert Line After", "line_after", "Ctrl+Enter"),
@@ -727,6 +955,11 @@ impl App {
             ("Convert Case: kebab-case", "kebab", ""),
             ("Edit: Wrap Paragraph at Ruler", "wrap_at:0", "Alt+Q"),
             ("Edit: Show Completions", "complete", "Ctrl+Space"),
+            ("Edit: Toggle Diff Hunk", "toggle_diff", "Ctrl+K, Ctrl+/"),
+            ("Edit: Fold Tag Attributes", "fold_tag", "Ctrl+K, Ctrl+T"),
+            ("Tab Selection: Select to Left", "tabs_select_left", "Ctrl+J, Ctrl+Shift+Left"),
+            ("Tab Selection: Select to Right", "tabs_select_right", "Ctrl+J, Ctrl+Shift+Right"),
+            ("Tab Selection: Unselect Others", "tabs_unselect_others", "Ctrl+J, Ctrl+Up"),
             ("Edit: Sort Lines (Case Sensitive)", "sort_case", "Ctrl+F9"),
             ("Permute Lines: Reverse", "reverse_lines", ""),
             ("Permute Lines: Unique", "unique_lines", ""),
@@ -734,10 +967,12 @@ impl App {
             ("Selection: Expand Selection", "expand_sel", "Ctrl+Shift+Space"),
             ("Selection: Expand to Line", "expand_line", "Ctrl+L"),
             ("Selection: Expand to Word", "expand_word", "Ctrl+D"),
+            ("Selection: Add Previous Line", "add_line_prev", "Alt+Shift+Up"),
+            ("Selection: Add Next Line", "add_line_next", "Alt+Shift+Down"),
             ("Selection: Expand to Paragraph", "expand_para", ""),
             ("Selection: Expand to Scope", "expand_scope", ""),
             ("Selection: Expand to Brackets", "expand_brackets", "Ctrl+Shift+M"),
-            ("Selection: Expand to Indentation", "expand_indent", "Ctrl+Shift+J"),
+            ("Selection: Expand to Indentation", "expand_indent", ""),
             ("Selection: Expand to Tag", "expand_tag", "Ctrl+Shift+A"),
             ("Find: Find Next", "find_next", "F3"),
             ("Find: Find Previous", "find_prev", "Shift+F3"),
@@ -792,7 +1027,6 @@ impl App {
             ("Preferences: Settings", "settings", ""),
             ("Preferences: Key Bindings", "key_bindings", ""),
             ("Preferences: Customize Color Scheme", "customize_scheme", ""),
-            ("Preferences: Browse Packages", "browse_packages", ""),
             ("Preferences: Choose Font…", "choose_font", ""),
             ("Preferences: Reset Font Size", "font_reset", "Ctrl+0"),
             ("Help: Documentation", "help", ""),
@@ -914,8 +1148,10 @@ impl App {
             "zoom_in" => self.s.theme.editor_font_size = (self.s.theme.editor_font_size + 1.0).min(40.0),
             "zoom_out" => self.s.theme.editor_font_size = (self.s.theme.editor_font_size - 1.0).max(8.0),
             "about" => self.win_about = true,
+            "welcome_samples" => self.open_samples(),
+            "toggle_diff" => self.toggle_diff(),
             other => {
-                if !self.run_extra(other) {
+                if !self.run_extra(other) && !self.run_multi(other) && !self.run_fold(other) && !self.run_tabs(other) {
                     self.log(format!("Unknown command: {other}"));
                 }
             }
@@ -937,6 +1173,7 @@ impl App {
     }
 
     fn open_palette(&mut self, m: PaletteMode) {
+        self.suggest = None;
         self.palette = Some(m);
         self.pal_query.clear();
         self.pal_sel = 0;
@@ -1318,9 +1555,71 @@ fn index_files(root: &Path) -> Vec<PathBuf> {
 }
 
 impl eframe::App for App {
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
+        raw_input.events.append(&mut self.shot_pointer);
+        // Mouse wheel over the text: taken here (before egui smooths it) and applied by the editor as exactly
+        // 3 lines per notch.
+        let rect = ctx.data(|d| d.get_temp::<egui::Rect>(egui::Id::new("editor_text_rect")));
+        let mut pos = ctx.input(|i| i.pointer.hover_pos());
+        for e in &raw_input.events {
+            if let egui::Event::PointerMoved(p) = e {
+                pos = Some(*p);
+            }
+        }
+        if let (Some(r), Some(p)) = (rect, pos) {
+            if r.contains(p) {
+                let mut sum = 0.0f32;
+                raw_input.events.retain(|e| match e {
+                    egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Line, delta, modifiers, .. } if modifiers.is_none() => {
+                        sum += delta.y;
+                        false
+                    }
+                    _ => true,
+                });
+                if sum != 0.0 {
+                    ctx.data_mut(|d| {
+                        let v = d.get_temp::<f32>(egui::Id::new("wheel_pending")).unwrap_or(0.0) + sum;
+                        d.insert_temp(egui::Id::new("wheel_pending"), v);
+                    });
+                }
+            }
+        }
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
         self.frame += 1;
+        let focused = ctx.input(|i| i.viewport().focused).unwrap_or(true);
+        if self.was_focused && !focused && self.s.save_on_focus_lost {
+            let n = self.docs.len();
+            for i in 0..n {
+                if self.docs[i].dirty() && self.docs[i].path.is_some() {
+                    self.save_doc(i, false);
+                }
+            }
+        }
+        self.was_focused = focused;
+        if self.s.reload_file_on_change && self.reload_check.elapsed().as_secs_f32() > 2.0 {
+            self.reload_check = Instant::now();
+            let paths: Vec<(usize, PathBuf)> = self.docs.iter().enumerate().filter(|(_, d)| d.path.is_some() && !d.dirty()).filter_map(|(i, d)| d.path.clone().map(|p| (i, p))).collect();
+            for (i, p) in paths {
+                let seen = std::fs::metadata(&p).ok().and_then(|m| m.modified().ok());
+                if seen.is_some() && seen != self.docs[i].disk_seen {
+                    if let Ok(bytes) = std::fs::read(&p) {
+                        let fallback = Encoding::from_label(&self.s.fallback_encoding).unwrap_or(Encoding::Win1252);
+                        let (raw, enc) = features::decode(&bytes, Some(self.docs[i].encoding), fallback);
+                        let text = raw.replace("\r\n", "\n").replace('\r', "\n");
+                        let d = &mut self.docs[i];
+                        d.text = text.clone();
+                        d.saved_text = text;
+                        d.saved_hash = hash_text(&d.text);
+                        d.encoding = enc;
+                        d.disk_seen = seen;
+                        d.view.hl.invalidate();
+                    }
+                }
+            }
+        }
 
         // background package scan finished?
         if let Some(rx) = &self.scan_rx {
@@ -1338,6 +1637,10 @@ impl eframe::App for App {
                         }
                     }
                     self.scheme_idx = self.schemes.iter().position(|s| s.name == current).unwrap_or(0);
+                    if self.user_scheme_pending {
+                        let found = self.select_user_scheme();
+                        self.user_scheme_pending = !found;
+                    }
                     let total = res.report.total_loaded();
                     self.flash(format!("Loaded {total} languages from Sublime Text packages"));
                 }
@@ -1380,6 +1683,30 @@ impl eframe::App for App {
         }
         let live: HashSet<u64> = self.docs.iter().map(|d| d.id).collect();
         self.mru.retain(|x| live.contains(x));
+        if let Some(rx) = &self.spell_rx {
+            if let Ok(d) = rx.try_recv() {
+                self.spell_rx = None;
+                match d {
+                    Some(d) => {
+                        self.log(format!("Spell check: {} ({} words and forms)", d.name, d.len()));
+                        self.spell_dict = Some(Arc::new(d));
+                        for doc in self.docs.iter_mut() {
+                            doc.spell.0 = 0;
+                        }
+                    }
+                    None => {
+                        self.s.spell_check = false;
+                        self.log("Spell check: the dictionary could not be loaded");
+                    }
+                }
+            } else {
+                ctx.request_repaint_after(std::time::Duration::from_millis(200));
+            }
+        }
+        if self.s.spell_check && self.spell_dict.is_none() && self.spell_rx.is_none() && self.shot.is_none() {
+            self.load_dictionary();
+        }
+        self.key_test_tick(&ctx);
         // macros: capture typing while recording; replay a recorded macro
         self.macro_capture(&ctx);
         let mut pending = std::mem::take(&mut self.pending_events);
@@ -1408,6 +1735,14 @@ impl eframe::App for App {
             if args.iter().any(|a| a == "--syntax-popup") {
                 self.syntax_popup = true;
             }
+            if args.iter().any(|a| a == "--show-settings") {
+                self.settings_open = true;
+                self.settings_section = 0;
+            }
+            if args.iter().any(|a| a == "--show-keys") {
+                self.settings_open = true;
+                self.settings_section = 4;
+            }
         }
         // --demo-typing (screenshot runs only): type into a new file to test Enter / Tab
         if self.shot.is_some() && std::env::args().any(|a| a == "--demo-typing") {
@@ -1428,8 +1763,147 @@ impl eframe::App for App {
                 38 => self.pending_events.push(key(Key::Enter)),
                 42 => self.pending_events.push(egui::Event::Text("ab".into())),
                 46 => self.pending_events.push(key(Key::Tab)),
+                50 => self.pending_events.push(key(Key::Enter)),
+                54 => self.pending_events.push(egui::Event::Text("(".into())),
+                58 => self.pending_events.push(egui::Event::Text("[".into())),
+                62 => self.pending_events.push(egui::Event::Text("\"".into())),
+                66 => self.pending_events.push(egui::Event::Text("x".into())),
+                70 => self.pending_events.push(egui::Event::Text("\"".into())),
+                74 => self.pending_events.push(egui::Event::Text("]".into())),
+                78 => self.pending_events.push(egui::Event::Text(")".into())),
+                82 => self.pending_events.push(key(Key::Enter)),
+                86 => self.pending_events.push(egui::Event::Text("{".into())),
+                90 => self.pending_events.push(key(Key::Backspace)),
                 _ => {}
             }
+        }
+        if self.shot.is_some() && std::env::args().any(|a| a == "--demo-soft") {
+            // type "abcdef" one letter per frame, then Soft Undo twice: "abcd" must remain
+            if self.frame == 12 {
+                self.run("new");
+            }
+            if (20..26).contains(&self.frame) {
+                let ch = (b'a' + (self.frame - 20) as u8) as char;
+                self.pending_events.push(egui::Event::Text(ch.to_string()));
+            }
+            if self.frame == 34 || self.frame == 40 {
+                self.run("soft_undo");
+            }
+        }
+        // --click X,Y (any number): move the pointer there and click, one every 10 frames from frame 20;
+        // --hover X,Y does the same without the click. Used to take screenshots of open menus.
+        if self.shot.is_some() && self.frame >= 20 && (self.frame - 20) % 10 == 0 {
+            let args: Vec<String> = std::env::args().collect();
+            let steps: Vec<(bool, egui::Pos2)> = args
+                .windows(2)
+                .filter(|w| w[0] == "--click" || w[0] == "--hover")
+                .filter_map(|w| {
+                    let (x, y) = w[1].split_once(',')?;
+                    Some((w[0] == "--click", egui::pos2(x.parse().ok()?, y.parse().ok()?)))
+                })
+                .collect();
+            if let Some((click, pos)) = steps.get(((self.frame - 20) / 10) as usize) {
+                self.shot_pointer.push(egui::Event::PointerMoved(*pos));
+                if *click {
+                    for pressed in [true, false] {
+                        self.shot_pointer.push(egui::Event::PointerButton { pos: *pos, button: egui::PointerButton::Primary, pressed, modifiers: Modifiers::NONE });
+                    }
+                }
+            }
+        }
+        // --demo-fold: fold the nested block at the cursor, then (--demo-fold-all) fold level 1 as well
+        if self.shot.is_some() && std::env::args().any(|a| a.starts_with("--demo-fold")) {
+            if self.frame == 12 {
+                self.run("new");
+                if let Some(d) = self.docs.get_mut(self.active) {
+                    d.text = "fn a() {\n    if x {\n        y();\n        w();\n    }\n    q();\n}\n\nfn b() {\n    z();\n}\n".into();
+                    d.syntax_override = Some("Rust".into());
+                }
+            }
+            if self.frame == 18 {
+                self.select(26, 26);
+            }
+            if self.frame == 24 {
+                if std::env::args().any(|a| a == "--demo-fold-all") {
+                    self.run("fold_level:1");
+                } else {
+                    self.run("fold");
+                }
+            }
+        }
+        // --demo-scroll[-step|-page]: the three reference states (top of a long file; after one wheel notch; after one Page Down)
+        if self.shot.is_some() && std::env::args().any(|a| a.starts_with("--demo-scroll")) {
+            if self.frame == 12 {
+                self.run("new");
+                let mut t = String::from("display: grid;\ngrid-auto-flow: column - / row |\n\n");
+                for _ in 0..14 {
+                    t.push_str("grid-teplate-columns: 100px 1fr 2fr;  grid-template-columns: repeat (4,1fr);\ngrid-auto-rows: minmax(150px, auto);\ndisplay: grid;\ngrid-auto-flow: column - / row |\n\n");
+                }
+                if let Some(d) = self.docs.get_mut(self.active) {
+                    d.text = t;
+                }
+            }
+            if self.frame == 18 {
+                self.select(46, 46);
+            }
+            if self.frame == 26 && std::env::args().any(|a| a == "--demo-scroll-step") {
+                let pos = egui::pos2(600.0, 400.0);
+                self.shot_pointer.push(egui::Event::PointerMoved(pos));
+                self.shot_pointer.push(egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Line, delta: egui::vec2(0.0, -1.0), phase: egui::TouchPhase::Move, source: egui::MouseWheelSource::Unknown, modifiers: Modifiers::NONE });
+            }
+            if self.frame == 26 && std::env::args().any(|a| a == "--demo-scroll-page") {
+                self.pending_events.push(egui::Event::Key { key: Key::PageDown, physical_key: Some(Key::PageDown), pressed: true, repeat: false, modifiers: Modifiers::NONE });
+            }
+        }
+        if self.shot.is_some() && std::env::args().any(|a| a == "--demo-addline") {
+            // Alt+Shift+Down twice, then type X: three cursors in the same column
+            if self.frame == 12 {
+                self.run("new");
+                if let Some(d) = self.docs.get_mut(self.active) {
+                    d.text = "one\ntwo\nthree\nfour\n".into();
+                }
+            }
+            if self.frame == 18 {
+                self.select(2, 2);
+            }
+            if self.frame == 24 || self.frame == 30 {
+                self.pending_events.push(egui::Event::Key {
+                    key: Key::ArrowDown,
+                    physical_key: Some(Key::ArrowDown),
+                    pressed: true,
+                    repeat: false,
+                    modifiers: Modifiers::ALT | Modifiers::SHIFT,
+                });
+            }
+            if self.frame == 38 && std::env::args().any(|a| a == "--type-x") {
+                self.pending_events.push(egui::Event::Text("X".into()));
+            }
+        }
+        if self.shot.is_some() && std::env::args().any(|a| a == "--demo-multi") {
+            if self.frame == 12 {
+                self.run("new");
+                if let Some(d) = self.docs.get_mut(self.active) {
+                    d.text = "alpha\nbeta\ngamma\ndelta\nepsilon\n".into();
+                }
+            }
+            if self.frame == 18 {
+                self.select(0, 16);
+            }
+            if self.frame == 24 {
+                self.run("split_lines");
+            }
+            if self.frame == 32 && std::env::args().any(|a| a == "--type-x") {
+                self.pending_events.push(egui::Event::Text("# ".into()));
+            }
+        }
+        if self.shot.is_some() && self.frame == 12 && std::env::args().any(|a| a == "--demo-spell") {
+            self.run("new");
+            if let Some(d) = self.docs.get_mut(self.active) {
+                d.text = "This is a speling mistake, and some corect words. Hello wrld!\n// a comment with a typpo\nlet x = \"strng value\";\n".into();
+                d.syntax_override = Some("Rust".into());
+            }
+            self.s.spell_check = true;
+            self.load_dictionary();
         }
         if self.shot.is_some() && self.frame == 12 && std::env::args().any(|a| a == "--demo-find") {
             self.folder = std::env::current_dir().ok().map(|d| d.join("src"));
@@ -1460,8 +1934,10 @@ impl eframe::App for App {
                 .docs
                 .get(self.active)
                 .map(|d| {
+                    // like Sublime: "file • (folder) - Sublime Text"
                     let path = d.path.as_ref().map(|p| p.display().to_string()).unwrap_or(d.title.clone());
-                    format!("{}{} - {}", path, if d.dirty() { " •" } else { "" }, APP_NAME)
+                    let folder = self.all_folders().first().and_then(|f| f.file_name().map(|n| n.to_string_lossy().to_string()));
+                    format!("{}{}{} - {}", path, if d.dirty() { " •" } else { "" }, folder.map(|f| format!(" ({f})")).unwrap_or_default(), APP_NAME)
                 })
                 .unwrap_or(APP_NAME.to_string());
             ctx.send_viewport_cmd(egui::ViewportCommand::Title(t));
@@ -1469,12 +1945,12 @@ impl eframe::App for App {
 
         let p = self.pal;
         if self.s.show_menu {
-            egui::Panel::top("menubar").frame(egui::Frame::new().fill(p.status_bg).inner_margin(egui::Margin::symmetric(6, 3))).show(ui, |ui| {
+            egui::Panel::top("menubar").exact_size(22.0).frame(egui::Frame::new().fill(p.menu_bg).inner_margin(egui::Margin::symmetric(0, 0))).show(ui, |ui| {
                 self.menu_bar(ui);
             });
         }
         if self.s.show_status_bar {
-            egui::Panel::bottom("status").exact_size(26.0).frame(egui::Frame::new().fill(p.status_bg).inner_margin(egui::Margin::symmetric(12, 0))).show(ui, |ui| {
+            egui::Panel::bottom("status").exact_size(22.0).frame(egui::Frame::new().fill(p.status_bg).inner_margin(egui::Margin::symmetric(12, 0))).show(ui, |ui| {
                 self.status_bar(ui);
             });
         }
@@ -1484,13 +1960,16 @@ impl eframe::App for App {
             });
         }
         if self.s.show_sidebar {
-            egui::Panel::left("sidebar")
+            let side = if self.s.sidebar_on_right { egui::Panel::right("sidebar_v2") } else { egui::Panel::left("sidebar_v2") }
                 .resizable(true)
-                .default_size(220.0)
+                .default_size(self.s.sidebar_width.clamp(100.0, 600.0))
+                .size_range(100.0..=600.0)
                 .frame(egui::Frame::new().fill(p.sidebar_bg).inner_margin(egui::Margin { left: 10, right: 6, top: 0, bottom: 0 }))
                 .show(ui, |ui| {
                     self.sidebar(ui);
                 });
+            // remember the width the person dragged it to
+            self.s.sidebar_width = side.response.rect.width();
         }
         egui::CentralPanel::no_frame().show(ui, |ui| {
             if self.find.open {
@@ -1511,6 +1990,7 @@ impl eframe::App for App {
         });
 
         self.command_palette(&ctx);
+        self.suggest_popup(&ctx);
         self.syntax_chooser(&ctx);
         self.windows(&ctx);
 

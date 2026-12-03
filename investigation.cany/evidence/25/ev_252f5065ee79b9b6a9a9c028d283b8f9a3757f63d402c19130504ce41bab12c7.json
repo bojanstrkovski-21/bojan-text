@@ -1,0 +1,71 @@
+{
+  "id": "ev_252f5065ee79b9b6a9a9c028d283b8f9a3757f63d402c19130504ce41bab12c7",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "selections"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1406b696f",
+        "references": [
+          {
+            "from": "0x14039a791",
+            "function": "sub_14039985c"
+          }
+        ],
+        "section": ".rdata",
+        "text": "num_selections"
+      },
+      {
+        "address": "0x1406d2d5f",
+        "references": [
+          {
+            "from": "0x1400fc3f8",
+            "function": "sub_1400fc236"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Saving the session file took longer than expected. This may result in slowdowns and is usually caused by large unsaved files, large number of selections or misbehaving plugins. (build: "
+      },
+      {
+        "address": "0x14072cd30",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVduplicate_selections_command@@"
+      }
+    ],
+    "total": 3
+  },
+  "summary": "3 strings match \"selections\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [],
+  "links": []
+}

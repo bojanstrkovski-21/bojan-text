@@ -1,0 +1,45 @@
+{
+  "id": "ev_9266ac9c604e4dff37cdddaed20ab185ecf158146a4c6f56ed7ce169e4280274",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14016148e"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14016148e",
+    "function": "FUN_14016148e",
+    "pseudo_code": "\r\nvoid FUN_14016148e(undefined4 *param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4)\r\n\r\n{\r\n  undefined8 uVar1;\r\n  undefined4 local_38;\r\n  undefined4 uStack_34;\r\n  undefined4 uStack_30;\r\n  undefined4 uStack_2c;\r\n  \r\n  uVar1 = FUN_14051bbcc(0x68);\r\n  local_38 = *param_1;\r\n  uStack_34 = param_1[1];\r\n  uStack_30 = param_1[2];\r\n  uStack_2c = param_1[3];\r\n  FUN_1401614d6(uVar1,&local_38,param_2,param_3,param_4);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14016148e(undefined4 *param_1,undefined4 param_2,undefined8 param_3,undefined8 param_4);"
+  },
+  "summary": "Pseudo-C for FUN_14016148e from the Deep engine (19 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14016148e"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ev_be216761d89d5519d7345363658b2e6eaa08a693c007c25a43ab54a07ea69797",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_name_xrefs_list",
+  "params": {
+    "name": "select_lines_command::vftable"
+  },
+  "result": {
+    "found": false,
+    "name": "select_lines_command::vftable",
+    "reason": "name_not_found",
+    "references": []
+  },
+  "summary": "No function, symbol or import is named select_lines_command::vftable.",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "name_not_found",
+      "message": "check the spelling with native_named_addresses_list or native_functions_search"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 1,
+    "total": 1
+  },
+  "locations": [],
+  "links": []
+}

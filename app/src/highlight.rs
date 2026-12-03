@@ -471,7 +471,7 @@ pub fn scan_sublime_packages_cached(dirs: &[PathBuf]) -> ScanResult {
         h.finish()
     };
     let dir = std::env::var("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir()).join("BojanText");
-    let file = dir.join(format!("sublime-packages-{key:016x}.bin"));
+    let file = dir.join(format!("sublime-packages-v2-{key:016x}.bin"));
     if let Ok(cached) = syntect::dumps::from_dump_file::<(SyntaxSet, Vec<Scheme>, PackageReport, Extras), _>(&file) {
         let (set, schemes, report, extras) = cached;
         return ScanResult { set, schemes, report, extras };
@@ -519,6 +519,11 @@ pub fn scan_sublime_packages(dirs: &[PathBuf], include_sublime_syntaxes: bool) -
                 continue;
             }
             let name = p.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
+            // Color Highlighter is a Sublime plugin. The built-in colorizer already paints color codes, so this package is skipped.
+            let folded = name.to_ascii_lowercase().replace(' ', "");
+            if folded.contains("colorhighlighter") || folded == "colorhighlight" {
+                continue;
+            }
             let mut info = PackageInfo { name: name.clone(), location: p.display().to_string(), ..Default::default() };
             for f in collect_files(&p) {
                 let lower = f.name.to_ascii_lowercase();
@@ -535,7 +540,9 @@ pub fn scan_sublime_packages(dirs: &[PathBuf], include_sublime_syntaxes: bool) -
                 } else if lower.ends_with(".sublime-color-scheme") {
                     let text = String::from_utf8_lossy(&f.data);
                     let stem = short.trim_end_matches(".sublime-color-scheme");
-                    if let Some(s) = load_sublime_scheme(&text, stem, &format!("Sublime: {name}")) {
+                    if let Some(mut s) = load_sublime_scheme(&text, stem, &format!("Sublime: {name}")) {
+                        // Sublime lists schemes by file name; several files can share one inner "name"
+                        s.name = stem.to_string();
                         info.schemes.push(s.name.clone());
                         schemes.push(s);
                     }
@@ -1035,4 +1042,27 @@ mod tests {
             println!("  {ext}: syntax {:?} ok={} broken={} spans={}", syn.name, res.is_ok(), c.broken, c.spans.iter().map(|s| s.len()).sum::<usize>());
         }
     }
+}
+
+/// Misspelled words (byte ranges), checking only the text the original's default
+/// `spelling_selector` covers (comments, strings, markup.raw, plain text).
+pub fn misspellings(text: &str, syntax: &SyntaxReference, ss: &SyntaxSet, dict: &crate::spell::Dict) -> Vec<(usize, usize)> {
+    let mut out: Vec<(usize, usize)> = Vec::new();
+    walk_scopes(text, syntax, ss, |_, a, b, stack| {
+        if a < b {
+            let sc = scope_strings(stack);
+            if crate::spell::is_checked(&sc) {
+                let mut ws = Vec::new();
+                crate::spell::words(&text[a..b], a, &mut ws);
+                for (x, y) in ws {
+                    let w = text[x..y].trim_matches(|c| c == '\'' || c == '\u{2019}');
+                    if w.chars().count() >= 2 && !dict.ok(w) {
+                        out.push((x, y));
+                    }
+                }
+            }
+        }
+        out.len() < 5000
+    });
+    out
 }

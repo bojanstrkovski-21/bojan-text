@@ -1,0 +1,45 @@
+{
+  "id": "ev_82ac853ff309139901cc3aea53e2d5d8aafa5acbfa6e01c4ed0a3678f42910da",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1403522e9"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x1403522e9",
+    "function": "FUN_1403522e9",
+    "pseudo_code": "\r\nvoid FUN_1403522e9(longlong param_1,longlong *param_2,undefined8 param_3)\r\n\r\n{\r\n  uint uVar1;\r\n  longlong lVar2;\r\n  longlong lVar3;\r\n  longlong lVar4;\r\n  longlong lVar5;\r\n  longlong local_c8;\r\n  uint local_c0;\r\n  int local_b4;\r\n  longlong local_b0;\r\n  longlong local_a8;\r\n  undefined8 local_a0;\r\n  undefined1 local_98 [16];\r\n  longlong local_88;\r\n  longlong local_80;\r\n  longlong local_78;\r\n  longlong local_70;\r\n  longlong local_68;\r\n  undefined8 local_60;\r\n  \r\n  lVar5 = param_2[2];\r\n  lVar2 = FUN_140347cf0();\r\n  lVar3 = param_2[1];\r\n  if (param_2[1] < *param_2) {\r\n    lVar3 = *param_2;\r\n  }\r\n  if (lVar3 < lVar2) {\r\n    lVar2 = lVar3;\r\n  }\r\n  if (lVar3 < 0) {\r\n    lVar2 = 0;\r\n  }\r\n  lVar3 = FUN_140347cf0(param_1);\r\n  lVar4 = param_2[1];\r\n  if (*param_2 < param_2[1]) {\r\n    lVar4 = *param_2;\r\n  }\r\n  if (lVar4 < lVar3) {\r\n    lVar3 = lVar4;\r\n  }\r\n  if (lVar4 < 0) {\r\n    lVar3 = 0;\r\n  }\r\n  *param_2 = lVar3;\r\n  param_2[1] = lVar2;\r\n  param_2[2] = lVar5;\r\n  if (lVar3 == lVar2) {\r\n    local_78 = param_2[2];\r\n    local_88 = *param_2;\r\n    local_80 = param_2[1];\r\n  }\r\n  else {\r\n    if (lVar3 < lVar2) {\r\n      lVar2 = lVar3;\r\n    }\r\n    FUN_1402fc706(*(undefined8 *)(param_1 + 0x2f8),&local_c8,lVar2,&local_b4);\r\n    lVar3 = *(longlong *)(*(longlong *)(param_1 + 0x2f8) + 0x80);\r\n    uVar1 = *(uint *)(lVar3 + 0xf90);\r\n    lVar2 = *param_2;\r\n    local_68 = param_2[1];\r\n    lVar5 = local_68;\r\n    if (lVar2 < local_68) {\r\n      lVar5 = lVar2;\r\n    }\r\n    lVar4 = lVar5 - local_b4;\r\n    while( true ) {\r\n      if (local_68 < lVar2) {\r\n        local_68 = lVar2;\r\n      }\r\n      if ((local_c0 == uVar1 && local_c8 == lVar3) || (local_68 <= lVar4)) break;\r\n      lVar2 = *(longlong *)(local_c8 + 0x30 + (ulonglong)local_c0 * 8);\r\n      if (*(int *)(lVar2 + 0x10) == 10) {\r\n        local_a0 = 0xbff0000000000000;\r\n        local_b0 = lVar5;\r\n        local_a8 = lVar4;\r\n        FUN_1404aeb00(param_3,&local_b0);\r\n        lVar5 = lVar4 + 1;\r\n        lVar2 = *(longlong *)(local_c8 + 0x30 + (ulonglong)local_c0 * 8);\r\n      }\r\n      lVar4 = lVar4 + (ulonglong)*(byte *)(lVar2 + 0xd);\r\n      FUN_1402fbdfe(&local_c8,local_98);\r\n      lVar2 = *param_2;\r\n      local_68 = param_2[1];\r\n    }\r\n    if (local_68 <= lVar5) {\r\n      return;\r\n    }\r\n    local_60 = 0xbff0000000000000;\r\n    local_70 = lVar5;\r\n  }\r\n  FUN_1404aeb00(param_3);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_1403522e9(longlong param_1,longlong *param_2,undefined8 param_3);"
+  },
+  "summary": "Pseudo-C for FUN_1403522e9 from the Deep engine (97 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1403522e9"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

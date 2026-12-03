@@ -6,8 +6,69 @@ use super::*;
 
 type Cmd = Option<String>;
 
+/// Look of a pop-up menu in the original: 22 px rows, text 34 px from the left, shortcuts 20 px from the right.
+fn menu_look(ui: &mut egui::Ui) {
+    let sp = ui.spacing_mut();
+    sp.button_padding = egui::vec2(34.0, 0.0);
+    sp.item_spacing = egui::vec2(0.0, 0.0);
+    sp.interact_size.y = 22.0;
+    ui.visuals_mut().widgets.noninteractive.bg_stroke = egui::Stroke::new(1.0, Color32::from_gray(128));
+    // text of the original's pop-ups: white, 13.75 px (the widest label measures 157 px in reference/)
+    ui.visuals_mut().override_text_color = Some(Color32::WHITE);
+    ui.style_mut().text_styles.insert(egui::TextStyle::Button, egui::FontId::proportional(13.75));
+    ui.style_mut().text_styles.insert(egui::TextStyle::Body, egui::FontId::proportional(13.75));
+    ui.visuals_mut().widgets.hovered.corner_radius = egui::CornerRadius::ZERO;
+    ui.visuals_mut().widgets.active.corner_radius = egui::CornerRadius::ZERO;
+    ui.visuals_mut().widgets.open.corner_radius = egui::CornerRadius::ZERO;
+}
+
+/// One menu row: label, optional shortcut, optional check mark. Greyed when not enabled.
+fn row(ui: &mut egui::Ui, label: &str, sc: &str, enabled: bool, checked: bool) -> egui::Response {
+    let font = egui::TextStyle::Button.resolve(ui.style());
+    let strong = ui.visuals().text_color();
+    let col = if enabled { strong } else { Color32::from_gray(0x6d) };
+    let sc_col = if enabled { Color32::from_gray(0xe0) } else { Color32::from_gray(0x6d) };
+    let lg = ui.painter().layout_no_wrap(label.to_string(), font.clone(), col);
+    let sg = ui.painter().layout_no_wrap(sc.to_string(), font, sc_col);
+    // The pop-up is as wide as its widest label plus its widest shortcut (measured: 34 + 157 + 40 + 82 + 20 = 333
+    // for the Edit menu); every row learns the widths from the previous frame.
+    let wid = ui.id().with("menu_row_width");
+    let pass = ui.ctx().cumulative_pass_nr();
+    let (mut fr, mut cl, mut cs, mut ll, mut ls): (u64, f32, f32, f32, f32) = ui.data(|d| d.get_temp(wid)).unwrap_or((pass, 0.0, 0.0, 0.0, 0.0));
+    if fr != pass {
+        ll = cl;
+        ls = cs;
+        cl = 0.0;
+        cs = 0.0;
+        fr = pass;
+    }
+    cl = cl.max(lg.size().x);
+    cs = cs.max(sg.size().x);
+    ui.data_mut(|d| d.insert_temp(wid, (fr, cl, cs, ll, ls)));
+    let width_of = |l: f32, s: f32| 34.0 + l + if s > 0.0 { 40.0 + s } else { 0.0 } + 20.0;
+    if width_of(ll, ls) < width_of(cl, cs) {
+        ui.ctx().request_repaint();
+    }
+    let w = width_of(ll, ls).max(width_of(cl, cs));
+    ui.set_min_width(w);
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(w, 22.0), if enabled { egui::Sense::click() } else { egui::Sense::hover() });
+    if enabled && resp.hovered() {
+        ui.painter().rect_filled(rect, 0.0, ui.visuals().widgets.hovered.weak_bg_fill);
+    }
+    let cy = rect.center().y;
+    if checked {
+        let cg = ui.painter().layout_no_wrap("✔".to_string(), egui::TextStyle::Button.resolve(ui.style()), col);
+        ui.painter().galley(egui::pos2(rect.left() + 10.0, cy - cg.size().y / 2.0), cg, col);
+    }
+    ui.painter().galley(egui::pos2(rect.left() + 34.0, cy - lg.size().y / 2.0), lg, col);
+    if !sc.is_empty() {
+        ui.painter().galley(egui::pos2(rect.right() - 20.0 - sg.size().x, cy - sg.size().y / 2.0), sg, sc_col);
+    }
+    resp
+}
+
 fn item(ui: &mut egui::Ui, label: &str, sc: &str, id: &str, cmd: &mut Cmd) {
-    if ui.add(egui::Button::new(label).shortcut_text(sc)).clicked() {
+    if row(ui, label, sc, true, false).clicked() {
         *cmd = Some(id.to_string());
         ui.close();
     }
@@ -15,15 +76,75 @@ fn item(ui: &mut egui::Ui, label: &str, sc: &str, id: &str, cmd: &mut Cmd) {
 
 /// An item this version can't do yet: shown greyed with the reason on hover.
 fn off(ui: &mut egui::Ui, label: &str, sc: &str, why: &str) {
-    ui.add_enabled(false, egui::Button::new(label).shortcut_text(sc)).on_disabled_hover_text(why);
+    row(ui, label, sc, false, false).on_hover_text(why);
 }
 
 fn check(ui: &mut egui::Ui, label: &str, sc: &str, on: bool, id: &str, cmd: &mut Cmd) {
-    let text = format!("{}  {label}", if on { "✔" } else { "    " });
-    if ui.add(egui::Button::new(text).shortcut_text(sc)).clicked() {
+    if row(ui, label, sc, true, on).clicked() {
         *cmd = Some(id.to_string());
         ui.close();
     }
+}
+
+/// One row of View > Syntax: a syntax, or a package with several syntaxes as a sub-menu.
+enum SyntaxEntry {
+    One(String),
+    Group(String, Vec<String>),
+}
+
+/// Packages that have two visible syntaxes but are listed flat in the original (reference/05-view-06.png:
+/// "C" and "C++" and "DTD" are top-level entries).
+const FLAT_PACKAGES: [&str; 2] = ["C++", "XML"];
+
+fn syntax_entries(syntaxes: &[String], report: Option<&highlight::PackageReport>) -> Vec<SyntaxEntry> {
+    let mut grouped: Vec<(String, Vec<String>)> = Vec::new();
+    let mut taken: HashSet<String> = HashSet::new();
+    // once the packages are read, only their syntaxes are listed (not the editor's own extra ones)
+    let from_packages: HashSet<&String> = report.map(|r| r.packages.iter().flat_map(|p| p.syntaxes_loaded.iter()).collect()).unwrap_or_default();
+    let syntaxes: Vec<String> = if from_packages.is_empty() { syntaxes.to_vec() } else { syntaxes.iter().filter(|s| from_packages.contains(s)).cloned().collect() };
+    // helper syntaxes for code embedded in other languages are not offered (the original hides them)
+    let syntaxes: Vec<String> = syntaxes.into_iter().filter(|s| !(s.contains("(for ") || s.contains("Embedded") || s.contains(" inside "))).collect();
+    let syntaxes = &syntaxes[..];
+    if let Some(r) = report {
+        // a syntax name found in several packages (copies embedded in bigger packages) belongs to the smallest of them
+        let mut owner: HashMap<&String, (usize, &str)> = HashMap::new();
+        for pkg in &r.packages {
+            for n in &pkg.syntaxes_loaded {
+                let size = pkg.syntaxes_loaded.len();
+                // the package called like the syntax always owns it (C# in the package C#)
+                let size = if *n == pkg.name { 0 } else { size };
+                if owner.get(n).map(|(s, _)| size < *s).unwrap_or(true) {
+                    owner.insert(n, (size, pkg.name.as_str()));
+                }
+            }
+        }
+        for pkg in &r.packages {
+            if FLAT_PACKAGES.contains(&pkg.name.as_str()) {
+                continue;
+            }
+            let mut names: Vec<String> = pkg
+                .syntaxes_loaded
+                .iter()
+                .filter(|n| syntaxes.contains(n) && owner.get(n).map(|(_, o)| *o == pkg.name.as_str()).unwrap_or(false))
+                .cloned()
+                .collect();
+            names.sort_by_key(|s| s.to_lowercase());
+            names.dedup();
+            if names.len() >= 2 {
+                for n in &names {
+                    taken.insert(n.clone());
+                }
+                grouped.push((pkg.name.clone(), names));
+            }
+        }
+    }
+    let mut out: Vec<SyntaxEntry> = syntaxes.iter().filter(|s| !taken.contains(*s)).map(|s| SyntaxEntry::One(s.clone())).collect();
+    out.extend(grouped.into_iter().map(|(l, n)| SyntaxEntry::Group(l, n)));
+    let key = |e: &SyntaxEntry| match e {
+        SyntaxEntry::One(s) | SyntaxEntry::Group(s, _) => s.to_lowercase(),
+    };
+    out.sort_by_key(|e| key(e));
+    out
 }
 
 const MULTI: &str = "Needs multiple cursors, which this version doesn't have yet";
@@ -31,6 +152,7 @@ const PANES: &str = "Needs split panes, which this version doesn't have yet";
 
 impl App {
     pub(super) fn menu_bar(&mut self, ui: &mut egui::Ui) {
+        let _ = self.modified_range(self.active);
         let mut cmd: Cmd = None;
         let doc_le = self.docs.get(self.active).map(|d| d.line_ending);
         let doc_enc = self.docs.get(self.active).map(|d| d.encoding);
@@ -41,6 +163,7 @@ impl App {
         let mut syntaxes: Vec<String> = self.syntax_set.syntaxes().iter().filter(|s| !s.hidden).map(|s| s.name.clone()).collect();
         syntaxes.sort_by_key(|s| s.to_lowercase());
         syntaxes.dedup();
+        let syntax_entries = syntax_entries(&syntaxes, self.pkg_report.as_ref());
         let builds = self.build_systems();
         let matching_names: Vec<String> = self.build_systems_for_menu();
         let user_macros = Self::saved_macros();
@@ -64,15 +187,28 @@ impl App {
         let (groups, cols, max_cols) = (self.groups, self.cols, self.max_columns);
         let hist_empty = self.paste_history.is_empty();
         let yank_empty = self.yank.is_empty();
+        let has_misspellings = self.docs.get(self.active).map(|d| !d.spell.1.is_empty()).unwrap_or(false);
+        let spell_dicts: Vec<(String, String)> = spell::find_dictionaries(&highlight::default_package_dirs()).into_iter().map(|(l, _, s)| (l, s)).collect();
         let tab_titles: Vec<String> = self.docs.iter().take(10).map(|d| d.title.clone()).collect();
 
         egui::MenuBar::new().ui(ui, |ui| {
+            // the titles in the bar: 22 px high, hovered / open title #414141 (reference/ pictures)
+            ui.spacing_mut().button_padding = egui::vec2(8.0, 0.0);
+            ui.spacing_mut().item_spacing = egui::vec2(0.0, 0.0);
+            ui.spacing_mut().interact_size.y = 22.0;
+            ui.visuals_mut().widgets.open.weak_bg_fill = ui.visuals().widgets.hovered.weak_bg_fill;
+            ui.visuals_mut().widgets.hovered.corner_radius = egui::CornerRadius::ZERO;
+            ui.visuals_mut().widgets.open.corner_radius = egui::CornerRadius::ZERO;
             // ---------------------------------------------------------------- File
             ui.menu_button("File", |ui| {
+ menu_look(ui);
                 item(ui, "New File", "Ctrl+N", "new", &mut cmd);
                 item(ui, "Open File…", "Ctrl+O", "open", &mut cmd);
                 item(ui, "Open Folder…", "", "open_folder", &mut cmd);
                 ui.menu_button("Open Recent", |ui| {
+ menu_look(ui);
+                    item(ui, "Reopen Closed File", "Ctrl+Shift+T", "reopen_closed", &mut cmd);
+                    ui.separator();
                     if self.s.recent.is_empty() {
                         ui.weak("Nothing yet");
                     }
@@ -83,6 +219,7 @@ impl App {
                     item(ui, "Clear Items", "", "clear_recent", &mut cmd);
                 });
                 ui.menu_button("Reopen with Encoding", |ui| {
+ menu_look(ui);
                     for e in Encoding::ALL {
                         item(ui, e.label(), "", &format!("reopen_enc:{}", e.label()), &mut cmd);
                     }
@@ -91,6 +228,7 @@ impl App {
                 ui.separator();
                 item(ui, "Save", "Ctrl+S", "save", &mut cmd);
                 ui.menu_button("Save with Encoding", |ui| {
+ menu_look(ui);
                     for e in Encoding::ALL {
                         check(ui, e.label(), "", doc_enc == Some(e), &format!("save_enc:{}", e.label()), &mut cmd);
                     }
@@ -116,11 +254,13 @@ impl App {
 
             // ---------------------------------------------------------------- Edit
             ui.menu_button("Edit", |ui| {
+ menu_look(ui);
                 item(ui, "Undo", "Ctrl+Z", "undo", &mut cmd);
                 item(ui, "Redo", "Ctrl+Y", "redo", &mut cmd);
                 ui.menu_button("Undo Selection", |ui| {
-                    off(ui, "Soft Undo", "Ctrl+U", MULTI);
-                    off(ui, "Soft Redo", "Ctrl+Shift+U", MULTI);
+ menu_look(ui);
+                    item(ui, "Soft Undo", "Ctrl+U", "soft_undo", &mut cmd);
+                    item(ui, "Soft Redo", "Ctrl+Shift+U", "soft_redo", &mut cmd);
                 });
                 ui.separator();
                 item(ui, "Cut", "Ctrl+X", "cut", &mut cmd);
@@ -135,6 +275,7 @@ impl App {
                 }
                 ui.separator();
                 ui.menu_button("Line", |ui| {
+ menu_look(ui);
                     item(ui, "Indent", "Ctrl+]", "indent", &mut cmd);
                     item(ui, "Unindent", "Ctrl+[", "unindent", &mut cmd);
                     item(ui, "Reindent", "Ctrl+K, Ctrl+]", "reindent", &mut cmd);
@@ -145,10 +286,12 @@ impl App {
                     item(ui, "Join Lines", "Ctrl+Shift+J", "join_lines", &mut cmd);
                 });
                 ui.menu_button("Comment", |ui| {
+ menu_look(ui);
                     item(ui, "Toggle Comment", "Ctrl+/", "comment", &mut cmd);
                     item(ui, "Toggle Block Comment", "Ctrl+Shift+/", "block_comment", &mut cmd);
                 });
                 ui.menu_button("Text", |ui| {
+ menu_look(ui);
                     if doc_has_mod {
                         item(ui, "Revert Hunk", "Ctrl+K, Ctrl+Z", "revert_mod", &mut cmd);
                         item(ui, "Revert Modification", "Ctrl+K, Ctrl+Shift+Z", "revert_mod", &mut cmd);
@@ -156,7 +299,11 @@ impl App {
                         off(ui, "Revert Hunk", "Ctrl+K, Ctrl+Z", "No changes since the last save");
                         off(ui, "Revert Modification", "Ctrl+K, Ctrl+Shift+Z", "No changes since the last save");
                     }
-                    off(ui, "Toggle Diff Hunk", "Ctrl+K, Ctrl+/", "Inline diffs aren't available yet");
+                    if doc_has_mod {
+                        item(ui, "Toggle Diff Hunk", "Ctrl+K, Ctrl+/", "toggle_diff", &mut cmd);
+                    } else {
+                        off(ui, "Toggle Diff Hunk", "Ctrl+K, Ctrl+/", "No changes since the last save");
+                    }
                     ui.separator();
                     item(ui, "Insert Line Before", "Ctrl+Shift+Enter", "line_before", &mut cmd);
                     item(ui, "Insert Line After", "Ctrl+Enter", "line_after", &mut cmd);
@@ -170,11 +317,13 @@ impl App {
                     item(ui, "Transpose", "Ctrl+T", "transpose", &mut cmd);
                 });
                 ui.menu_button("Tag", |ui| {
+ menu_look(ui);
                     item(ui, "Close Tag", "Alt+.", "close_tag", &mut cmd);
                     item(ui, "Expand Selection to Tag", "Ctrl+Shift+A", "expand_tag", &mut cmd);
                     item(ui, "Wrap Selection With Tag", "Alt+Shift+W", "wrap_tag", &mut cmd);
                 });
                 ui.menu_button("Mark", |ui| {
+ menu_look(ui);
                     item(ui, "Set Mark", "Ctrl+K, Ctrl+Space", "set_mark", &mut cmd);
                     item(ui, "Select to Mark", "Ctrl+K, Ctrl+A", "select_to_mark", &mut cmd);
                     item(ui, "Delete to Mark", "Ctrl+K, Ctrl+W", "delete_to_mark", &mut cmd);
@@ -188,19 +337,28 @@ impl App {
                     }
                 });
                 ui.menu_button("Code Folding", |ui| {
-                    let why = "Folding isn't supported by this editor's text view yet";
-                    off(ui, "Fold", "Ctrl+Shift+[", why);
-                    off(ui, "Unfold", "Ctrl+Shift+]", why);
-                    off(ui, "Unfold All", "Ctrl+K, Ctrl+J", why);
+ menu_look(ui);
+                    let can_fold = self.has_foldable();
+                    let can_unfold = self.has_folds();
+                    let why = "Nothing to fold here";
+                    if can_fold { item(ui, "Fold", "Ctrl+Shift+[", "fold", &mut cmd) } else { off(ui, "Fold", "Ctrl+Shift+[", why) }
+                    if can_unfold { item(ui, "Unfold", "Ctrl+Shift+]", "unfold", &mut cmd) } else { off(ui, "Unfold", "Ctrl+Shift+]", "No folded lines") }
+                    if can_unfold { item(ui, "Unfold All", "Ctrl+K, Ctrl+J", "unfold_all", &mut cmd) } else { off(ui, "Unfold All", "Ctrl+K, Ctrl+J", "No folded lines") }
                     ui.separator();
-                    off(ui, "Fold All", "Ctrl+K, Ctrl+1", why);
+                    if can_fold { item(ui, "Fold All", "Ctrl+K, Ctrl+1", "fold_level:1", &mut cmd) } else { off(ui, "Fold All", "Ctrl+K, Ctrl+1", why) }
                     for n in 2..=9 {
-                        off(ui, &format!("Fold Level {n}"), &format!("Ctrl+K, Ctrl+{n}"), why);
+                        let sc = format!("Ctrl+K, Ctrl+{n}");
+                        if can_fold { item(ui, &format!("Fold Level {n}"), &sc, &format!("fold_level:{n}"), &mut cmd) } else { off(ui, &format!("Fold Level {n}"), &sc, why) }
                     }
                     ui.separator();
-                    off(ui, "Fold Tag Attributes", "Ctrl+K, Ctrl+T", why);
+                    if self.tag_attrs_here() {
+                        item(ui, "Fold Tag Attributes", "Ctrl+K, Ctrl+T", "fold_tag", &mut cmd);
+                    } else {
+                        off(ui, "Fold Tag Attributes", "Ctrl+K, Ctrl+T", "The cursor is not inside a tag");
+                    }
                 });
                 ui.menu_button("Convert Case", |ui| {
+ menu_look(ui);
                     item(ui, "Title Case", "", "title_case", &mut cmd);
                     item(ui, "Upper Case", "Ctrl+K, Ctrl+U", "upper", &mut cmd);
                     item(ui, "Lower Case", "Ctrl+K, Ctrl+L", "lower", &mut cmd);
@@ -211,6 +369,7 @@ impl App {
                     item(ui, "kebab-case", "", "kebab", &mut cmd);
                 });
                 ui.menu_button("Wrap", |ui| {
+ menu_look(ui);
                     item(ui, "Wrap Paragraph", "Alt+Q", "wrap_at:0", &mut cmd);
                     for w in [70, 72, 78, 80, 100, 120] {
                         item(ui, &format!("Wrap paragraph at {w} characters"), "", &format!("wrap_at:{w}"), &mut cmd);
@@ -221,20 +380,23 @@ impl App {
                 item(ui, "Sort Lines", "F9", "sort_lines", &mut cmd);
                 item(ui, "Sort Lines (Case Sensitive)", "Ctrl+F9", "sort_case", &mut cmd);
                 ui.menu_button("Permute Lines", |ui| {
+ menu_look(ui);
                     item(ui, "Reverse", "", "reverse_lines", &mut cmd);
                     item(ui, "Unique", "", "unique_lines", &mut cmd);
                     item(ui, "Shuffle", "", "shuffle_lines", &mut cmd);
                 });
                 ui.menu_button("Permute Selections", |ui| {
-                    for l in ["Sort", "Sort (Case Sensitive)", "Reverse", "Unique", "Shuffle"] {
-                        off(ui, l, "", MULTI);
+ menu_look(ui);
+                    for (l, k) in [("Sort", "sort"), ("Sort (Case Sensitive)", "sort_case"), ("Reverse", "reverse"), ("Unique", "unique"), ("Shuffle", "shuffle")] {
+                        item(ui, l, "", &format!("perm_sel:{k}"), &mut cmd);
                     }
                 });
             });
 
             // ---------------------------------------------------------------- Selection
             ui.menu_button("Selection", |ui| {
-                off(ui, "Split into Lines", "Ctrl+Shift+L", MULTI);
+ menu_look(ui);
+                item(ui, "Split into Lines", "Ctrl+Shift+L", "split_lines", &mut cmd);
                 item(ui, "Single Selection", "Escape", "single_selection", &mut cmd);
                 ui.separator();
                 item(ui, "Select All", "Ctrl+A", "select_all", &mut cmd);
@@ -248,28 +410,37 @@ impl App {
                 item(ui, "Expand Selection to Brackets", "Ctrl+Shift+M", "expand_brackets", &mut cmd);
                 item(ui, "Expand Selection to Indentation", "", "expand_indent", &mut cmd);
                 ui.separator();
-                off(ui, "Add Previous Line", "Alt+Shift+Up", MULTI);
-                off(ui, "Add Next Line", "Alt+Shift+Down", MULTI);
+                {
+                    let l = self.key_label("add_line_prev", "Alt+Shift+Up");
+                    item(ui, "Add Previous Line", &l, "add_line_prev", &mut cmd);
+                }
+                {
+                    let l = self.key_label("add_line_next", "Alt+Shift+Down");
+                    item(ui, "Add Next Line", &l, "add_line_next", &mut cmd);
+                }
                 ui.separator();
                 ui.menu_button("Tab Selection", |ui| {
-                    let why = "Selecting several tabs at once isn't available yet";
-                    off(ui, "Unselect Others", "Ctrl+J, Ctrl+Up", why);
-                    off(ui, "Unselect to Left", "Ctrl+J, Ctrl+Left", why);
-                    off(ui, "Unselect to Right", "Ctrl+J, Ctrl+Right", why);
-                    off(ui, "Unselect Current", "", why);
+ menu_look(ui);
+                    let multi = self.tab_sel.len() > 1;
+                    let why = "No extra tabs are selected";
+                    if multi { item(ui, "Unselect Others", "Ctrl+J, Ctrl+Up", "tabs_unselect_others", &mut cmd) } else { off(ui, "Unselect Others", "Ctrl+J, Ctrl+Up", why) }
+                    if multi { item(ui, "Unselect to Left", "Ctrl+J, Ctrl+Left", "tabs_unselect_left", &mut cmd) } else { off(ui, "Unselect to Left", "Ctrl+J, Ctrl+Left", why) }
+                    if multi { item(ui, "Unselect to Right", "Ctrl+J, Ctrl+Right", "tabs_unselect_right", &mut cmd) } else { off(ui, "Unselect to Right", "Ctrl+J, Ctrl+Right", why) }
+                    if multi { item(ui, "Unselect Current", "", "tabs_unselect_current", &mut cmd) } else { off(ui, "Unselect Current", "", why) }
                     ui.separator();
-                    off(ui, "Select to Left", "Ctrl+J, Ctrl+Shift+Left", why);
-                    off(ui, "Select to Right", "Ctrl+J, Ctrl+Shift+Right", why);
+                    item(ui, "Select to Left", "Ctrl+J, Ctrl+Shift+Left", "tabs_select_left", &mut cmd);
+                    item(ui, "Select to Right", "Ctrl+J, Ctrl+Shift+Right", "tabs_select_right", &mut cmd);
                     ui.separator();
                     item(ui, "Focus to Left", "Ctrl+J, Ctrl+Pageup", "focus_left", &mut cmd);
                     item(ui, "Focus to Right", "Ctrl+J, Ctrl+Pagedown", "focus_right", &mut cmd);
                 });
                 ui.separator();
-                item(ui, "Edit Color at Cursor…", "Alt+C", "color_at_cursor", &mut cmd);
+                item(ui, "Edit Color at Cursor…", "", "color_at_cursor", &mut cmd);
             });
 
             // ---------------------------------------------------------------- Find
             ui.menu_button("Find", |ui| {
+ menu_look(ui);
                 item(ui, "Find…", "Ctrl+F", "find", &mut cmd);
                 item(ui, "Find Next", "F3", "find_next", &mut cmd);
                 item(ui, "Find Previous", "Shift+F3", "find_prev", &mut cmd);
@@ -279,15 +450,16 @@ impl App {
                 item(ui, "Replace Next", "Ctrl+Shift+H", "replace_next", &mut cmd);
                 ui.separator();
                 item(ui, "Quick Find", "Ctrl+F3", "quick_find", &mut cmd);
-                off(ui, "Quick Find All", "Alt+F3", MULTI);
+                item(ui, "Quick Find All", "Alt+F3", "find_all_under", &mut cmd);
                 item(ui, "Quick Add Next", "Ctrl+D", "quick_add_next", &mut cmd);
-                item(ui, "Quick Skip Next", "Ctrl+K, Ctrl+D", "quick_add_next", &mut cmd);
+                item(ui, "Quick Skip Next", "Ctrl+K, Ctrl+D", "quick_skip_next", &mut cmd);
                 ui.separator();
                 item(ui, "Use Selection for Find", "Ctrl+E", "use_sel_find", &mut cmd);
                 item(ui, "Use Selection for Replace", "Ctrl+Shift+E", "use_sel_replace", &mut cmd);
                 ui.separator();
                 item(ui, "Find in Files…", "Ctrl+Shift+F", "find_in_files", &mut cmd);
                 ui.menu_button("Find Results", |ui| {
+ menu_look(ui);
                     item(ui, "Show Results Panel", "", "show_results", &mut cmd);
                     if has_results {
                         item(ui, "Next Result", "F4", "next_result", &mut cmd);
@@ -306,7 +478,9 @@ impl App {
 
             // ---------------------------------------------------------------- View
             ui.menu_button("View", |ui| {
+ menu_look(ui);
                 ui.menu_button("Side Bar", |ui| {
+ menu_look(ui);
                     item(ui, if self.s.show_sidebar { "Hide Side Bar" } else { "Show Side Bar" }, "Ctrl+K, Ctrl+B", "toggle_sidebar", &mut cmd);
                     item(ui, if self.s.show_open_files { "Hide Open Files" } else { "Show Open Files" }, "", "toggle_open_files", &mut cmd);
                 });
@@ -320,6 +494,7 @@ impl App {
                 item(ui, if self.distraction.is_some() { "Exit Distraction Free Mode" } else { "Enter Distraction Free Mode" }, "Shift+F11", "distraction_free", &mut cmd);
                 ui.separator();
                 ui.menu_button("Layout", |ui| {
+ menu_look(ui);
                     for (label, g, c, sc) in [
                         ("Single", 1, 1, "Alt+Shift+1"),
                         ("Columns: 2", 2, 2, "Alt+Shift+2"),
@@ -333,6 +508,7 @@ impl App {
                     }
                 });
                 ui.menu_button("Groups", |ui| {
+ menu_look(ui);
                     item(ui, "Move File to New Group", "Ctrl+K, Ctrl+Up", "move_new_group", &mut cmd);
                     item(ui, "New Group", "Ctrl+K, Ctrl+Shift+Up", "new_group", &mut cmd);
                     if groups > 1 {
@@ -346,6 +522,7 @@ impl App {
                     }
                 });
                 ui.menu_button("Focus Group", |ui| {
+ menu_look(ui);
                     if groups > 1 {
                         item(ui, "Next", "Ctrl+K, Ctrl+Right", "focus_group_next", &mut cmd);
                         item(ui, "Previous", "Ctrl+K, Ctrl+Left", "focus_group_prev", &mut cmd);
@@ -359,6 +536,7 @@ impl App {
                     }
                 });
                 ui.menu_button("Move File to Group", |ui| {
+ menu_look(ui);
                     if groups > 1 {
                         item(ui, "Next", "Ctrl+K, Ctrl+Shift+Right", "move_group_next", &mut cmd);
                         item(ui, "Previous", "Ctrl+K, Ctrl+Shift+Left", "move_group_prev", &mut cmd);
@@ -373,13 +551,34 @@ impl App {
                 });
                 ui.separator();
                 ui.menu_button("Syntax", |ui| {
-                    egui::ScrollArea::vertical().max_height(520.0).show(ui, |ui| {
-                        for s in &syntaxes {
-                            check(ui, s, "", *s == cur_syntax, &format!("syntax:{s}"), &mut cmd);
+                    menu_look(ui);
+                    egui::ScrollArea::vertical().max_height(ui.ctx().content_rect().height() - 40.0).show(ui, |ui| {
+                        ui.menu_button("Open all with current extension as…", |ui| {
+                            menu_look(ui);
+                            egui::ScrollArea::vertical().max_height(ui.ctx().content_rect().height() - 40.0).show(ui, |ui| {
+                                for s in &syntaxes {
+                                    item(ui, s, "", &format!("assign_syntax:{s}"), &mut cmd);
+                                }
+                            });
+                        });
+                        ui.separator();
+                        for entry in &syntax_entries {
+                            match entry {
+                                SyntaxEntry::One(s) => check(ui, s, "", *s == cur_syntax, &format!("syntax:{s}"), &mut cmd),
+                                SyntaxEntry::Group(label, names) => {
+                                    ui.menu_button(label.as_str(), |ui| {
+                                        menu_look(ui);
+                                        for s in names {
+                                            check(ui, s, "", *s == cur_syntax, &format!("syntax:{s}"), &mut cmd);
+                                        }
+                                    });
+                                }
+                            }
                         }
                     });
                 });
                 ui.menu_button("Indentation", |ui| {
+ menu_look(ui);
                     check(ui, "Indent Using Spaces", "", self.s.translate_tabs, "toggle_spaces", &mut cmd);
                     ui.separator();
                     for w in 1..=8 {
@@ -392,40 +591,54 @@ impl App {
                     item(ui, "Convert Indentation to Tabs", "", "to_tabs", &mut cmd);
                 });
                 ui.menu_button("Line Endings", |ui| {
+ menu_look(ui);
                     check(ui, "Windows", "", doc_le == Some(LineEnding::Windows), "line_ending:windows", &mut cmd);
                     check(ui, "Unix", "", doc_le == Some(LineEnding::Unix), "line_ending:unix", &mut cmd);
                     check(ui, "Mac OS 9", "", doc_le == Some(LineEnding::Mac), "line_ending:mac", &mut cmd);
                 });
                 ui.separator();
-                check(ui, "Word Wrap", "Alt+Z", self.s.word_wrap, "toggle_wrap", &mut cmd);
+                check(ui, "Word Wrap", "", self.s.word_wrap, "toggle_wrap", &mut cmd);
                 ui.menu_button("Word Wrap Column", |ui| {
+ menu_look(ui);
                     check(ui, "Automatic", "", self.s.wrap_column == 0, "wrap_col:0", &mut cmd);
                     for w in [70, 72, 78, 80, 100, 120] {
                         check(ui, &w.to_string(), "", self.s.wrap_column == w, &format!("wrap_col:{w}"), &mut cmd);
                     }
                 });
                 ui.menu_button("Ruler", |ui| {
+ menu_look(ui);
                     check(ui, "None", "", self.s.rulers.is_empty(), "ruler:0", &mut cmd);
                     for w in [70, 72, 78, 80, 100, 120] {
                         check(ui, &w.to_string(), "", self.s.rulers.contains(&w), &format!("ruler:{w}"), &mut cmd);
                     }
                 });
                 ui.separator();
-                let nospell = "No spelling dictionaries in this version yet";
-                off(ui, "Spell Check", "F6", nospell);
-                off(ui, "Next Misspelling", "Ctrl+F6", nospell);
-                off(ui, "Prev Misspelling", "Ctrl+Shift+F6", nospell);
+                check(ui, "Spell Check", "F6", self.s.spell_check, "toggle_spell", &mut cmd);
+                if self.s.spell_check && has_misspellings {
+                    item(ui, "Next Misspelling", "Ctrl+F6", "next_misspelling", &mut cmd);
+                    item(ui, "Prev Misspelling", "Ctrl+Shift+F6", "prev_misspelling", &mut cmd);
+                } else {
+                    off(ui, "Next Misspelling", "Ctrl+F6", "Turn Spell Check on first (F6); nothing is misspelled yet");
+                    off(ui, "Prev Misspelling", "Ctrl+Shift+F6", "Turn Spell Check on first (F6); nothing is misspelled yet");
+                }
                 ui.menu_button("Dictionary", |ui| {
-                    off(ui, "English (American)", "", nospell);
+ menu_look(ui);
+                    if spell_dicts.is_empty() {
+                        off(ui, "English (American)", "", "The Language - English package was not found");
+                    }
+                    for (label, stem) in &spell_dicts {
+                        check(ui, label, "", self.s.dictionary == *stem, &format!("dict:{stem}"), &mut cmd);
+                    }
                 });
                 ui.separator();
                 check(ui, "Line Numbers", "", self.s.line_numbers, "toggle_line_numbers", &mut cmd);
                 check(ui, "Highlight Current Line", "", self.s.highlight_line, "toggle_highlight_line", &mut cmd);
                 check(ui, "Problems Panel", "", self.panel == Some(BottomPanel::Problems), "toggle_problems", &mut cmd);
                 ui.menu_button("Markdown Preview", |ui| {
-                    item(ui, "Split", "Alt+M", "md_split", &mut cmd);
+ menu_look(ui);
+                    item(ui, "Split", "", "md_split", &mut cmd);
                     item(ui, "Preview Only", "", "md_preview", &mut cmd);
-                    item(ui, "Open in Browser (live)", "Alt+B", "md_browser", &mut cmd);
+                    item(ui, "Open in Browser (live)", "", "md_browser", &mut cmd);
                     check(ui, "Sync Scrolling", "", self.s.md_sync_scroll, "toggle_md_sync", &mut cmd);
                     check(ui, "Open Markdown Files with Preview", "", self.s.md_auto_split, "toggle_md_auto", &mut cmd);
                 });
@@ -433,6 +646,7 @@ impl App {
 
             // ---------------------------------------------------------------- Goto
             ui.menu_button("Goto", |ui| {
+ menu_look(ui);
                 item(ui, "Goto Anything…", "Ctrl+P", "goto_anything", &mut cmd);
                 ui.separator();
                 item(ui, "Goto Symbol…", "Ctrl+R", "goto_symbol", &mut cmd);
@@ -453,6 +667,7 @@ impl App {
                 item(ui, "Jump Forward", "Alt+Shift+-", "jump_forward", &mut cmd);
                 ui.separator();
                 ui.menu_button("Switch File", |ui| {
+ menu_look(ui);
                     item(ui, "Next File", "Ctrl+Pagedown", "next_tab", &mut cmd);
                     item(ui, "Previous File", "Ctrl+Pageup", "prev_tab", &mut cmd);
                     ui.separator();
@@ -463,21 +678,23 @@ impl App {
                     ui.separator();
                     for (k, name) in tab_titles.iter().enumerate() {
                         let n = k + 1;
-                        let sc = if n == 10 { "Alt+0".to_string() } else { format!("Alt+{n}") };
+                        let sc = if n <= 8 { format!("Alt+{n}") } else if n == 9 { String::new() } else { String::new() };
                         item(ui, name, &sc, &format!("tab:{n}"), &mut cmd);
                     }
                 });
                 ui.menu_button("Scroll", |ui| {
+ menu_look(ui);
                     item(ui, "Scroll to Selection", "Ctrl+K, Ctrl+C", "scroll_to_sel", &mut cmd);
                     item(ui, "Line Up", "Ctrl+Up", "scroll_up", &mut cmd);
                     item(ui, "Line Down", "Ctrl+Down", "scroll_down", &mut cmd);
                 });
                 ui.menu_button("Bookmarks", |ui| {
+ menu_look(ui);
                     item(ui, "Toggle Bookmark", "Ctrl+F2", "toggle_bookmark", &mut cmd);
                     item(ui, "Next Bookmark", "F2", "next_bookmark", &mut cmd);
                     item(ui, "Prev Bookmark", "Shift+F2", "prev_bookmark", &mut cmd);
                     item(ui, "Clear Bookmarks", "Ctrl+Shift+F2", "clear_bookmarks", &mut cmd);
-                    off(ui, "Select All Bookmarks", "Alt+F2", MULTI);
+                    item(ui, "Select All Bookmarks", "Alt+F2", "select_all_bookmarks", &mut cmd);
                     ui.separator();
                     if bookmarks.is_empty() {
                         off(ui, "(No Bookmarks)", "", "Toggle a bookmark with Ctrl+F2");
@@ -492,10 +709,12 @@ impl App {
 
             // ---------------------------------------------------------------- Tools
             ui.menu_button("Tools", |ui| {
+ menu_look(ui);
                 item(ui, "Command Palette…", "Ctrl+Shift+P", "palette_cmd", &mut cmd);
                 item(ui, "Snippets…", "", "snippets", &mut cmd);
                 ui.separator();
                 ui.menu_button("Build System", |ui| {
+ menu_look(ui);
                     check(ui, "Automatic", "", self.build.choice.is_none(), "build_auto", &mut cmd);
                     ui.separator();
                     egui::ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
@@ -516,6 +735,7 @@ impl App {
                     off(ui, "Cancel Build", "Ctrl+Break", "No build is running");
                 }
                 ui.menu_button("Build Results", |ui| {
+ menu_look(ui);
                     if has_build_output {
                         item(ui, "Show Build Results", "Shift+Escape", "show_build", &mut cmd);
                         item(ui, "Next Result", "F4", "next_result_build", &mut cmd);
@@ -537,8 +757,10 @@ impl App {
                     item(ui, "Save Macro…", "", "save_macro", &mut cmd);
                 }
                 ui.menu_button("Macros", |ui| {
+ menu_look(ui);
                     for (pkg, names) in &pkg_macros {
                         ui.menu_button(pkg, |ui| {
+ menu_look(ui);
                             egui::ScrollArea::vertical().max_height(480.0).show(ui, |ui| {
                                 for n in names {
                                     item(ui, n, "", &format!("pkg_macro:{pkg}|{n}"), &mut cmd);
@@ -548,6 +770,7 @@ impl App {
                     }
                     if !user_macros.is_empty() {
                         ui.menu_button("User", |ui| {
+ menu_look(ui);
                             for m in &user_macros {
                                 let n = m.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
                                 item(ui, &n, "", &format!("macro_file:{}", m.display()), &mut cmd);
@@ -560,6 +783,7 @@ impl App {
                 });
                 ui.separator();
                 ui.menu_button("Developer", |ui| {
+ menu_look(ui);
                     off(ui, "New Plugin…", "", "Python plugins need Sublime Text's own plugin host");
                     item(ui, "New Snippet…", "", "new_snippet", &mut cmd);
                     item(ui, "New Syntax…", "", "new_syntax", &mut cmd);
@@ -581,10 +805,12 @@ impl App {
 
             // ---------------------------------------------------------------- Project
             ui.menu_button("Project", |ui| {
+ menu_look(ui);
                 item(ui, "Open Project…", "", "open_project", &mut cmd);
                 item(ui, "Switch Project…", "", "switch_project", &mut cmd);
                 item(ui, "Quick Switch Project…", "Alt+Shift+P", "switch_project", &mut cmd);
                 ui.menu_button("Open Recent", |ui| {
+ menu_look(ui);
                     for p in self.s.recent_projects.clone() {
                         item(ui, &p, "", &format!("project:{p}"), &mut cmd);
                     }
@@ -619,7 +845,7 @@ impl App {
 
             // ---------------------------------------------------------------- Preferences
             ui.menu_button("Preferences", |ui| {
-                item(ui, "Browse Packages…", "", "browse_packages", &mut cmd);
+ menu_look(ui);
                 ui.separator();
                 item(ui, "Settings", "", "settings", &mut cmd);
                 off(ui, "Settings – Syntax Specific", "", "One set of settings for all languages in this version");
@@ -627,22 +853,24 @@ impl App {
                 item(ui, "Key Bindings", "", "key_bindings", &mut cmd);
                 item(ui, "Mouse Bindings", "", "mouse_bindings", &mut cmd);
                 ui.separator();
-                item(ui, "Select Color Scheme…", "", "pick_scheme", &mut cmd);
+                item(ui, "Select Color Scheme (changes the whole window)…", "", "pick_scheme", &mut cmd);
                 item(ui, "Customize Color Scheme", "", "customize_scheme", &mut cmd);
-                item(ui, "Select Theme…", "", "theme", &mut cmd);
-                item(ui, "Customize Theme", "", "theme", &mut cmd);
+                                item(ui, "Appearance Options…", "", "theme", &mut cmd);
                 ui.separator();
                 ui.menu_button("Font", |ui| {
+ menu_look(ui);
                     item(ui, "Choose…", "", "choose_font", &mut cmd);
                     item(ui, "Larger", "Ctrl+=", "zoom_in", &mut cmd);
                     item(ui, "Smaller", "Ctrl+-", "zoom_out", &mut cmd);
-                    item(ui, "Reset Size", "Ctrl+0", "font_reset", &mut cmd);
+                    item(ui, "Reset Size", "", "font_reset", &mut cmd);
                 });
             });
 
             // ---------------------------------------------------------------- Help
             ui.menu_button("Help", |ui| {
+ menu_look(ui);
                 item(ui, "Documentation", "", "help", &mut cmd);
+                item(ui, "Welcome Samples", "", "welcome_samples", &mut cmd);
                 item(ui, "Changelog…", "", "changelog", &mut cmd);
                 item(ui, "Licenses and Attribution…", "", "licenses", &mut cmd);
                 ui.separator();
@@ -672,10 +900,15 @@ impl App {
 
     /// Run a menu / palette / shortcut command id.
     pub(super) fn dispatch(&mut self, c: &str, ctx: &egui::Context) {
+        if self.key_dry {
+            self.key_log.push(c.to_string());
+            return;
+        }
         match c {
             "exit" => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             "palette_cmd" => self.open_palette(PaletteMode::Commands),
             "noop" => {}
+            _ if c.starts_with("na:") => self.log(format!("{} isn't available in Bojan Text yet", &c[3..])),
             "toggle_line_numbers" => self.s.line_numbers = !self.s.line_numbers,
             "toggle_highlight_line" => self.s.highlight_line = !self.s.highlight_line,
             "toggle_md_sync" => self.s.md_sync_scroll = !self.s.md_sync_scroll,
@@ -697,6 +930,22 @@ impl App {
                 let p = c["open_recent:".len()..].to_string();
                 self.open_path(Path::new(&p));
             }
+            _ if c.starts_with("assign_syntax:") => {
+                // every open file with the same extension as the current one
+                let name = c["assign_syntax:".len()..].to_string();
+                let ext = self.docs.get(self.active).and_then(|d| d.path.as_ref().and_then(|p| p.extension().map(|e| e.to_string_lossy().to_string())));
+                if let Some(ext) = ext {
+                    for d in self.docs.iter_mut() {
+                        if d.path.as_ref().and_then(|p| p.extension().map(|e| e.to_string_lossy() == ext)).unwrap_or(false) {
+                            d.syntax_override = Some(name.clone());
+                            d.view.hl.invalidate();
+                        }
+                    }
+                } else if let Some(d) = self.docs.get_mut(self.active) {
+                    d.syntax_override = Some(name);
+                    d.view.hl.invalidate();
+                }
+            }
             _ if c.starts_with("syntax:") => {
                 if let Some(d) = self.docs.get_mut(self.active) {
                     d.syntax_override = Some(c[7..].to_string());
@@ -713,7 +962,7 @@ impl App {
                 if reopen {
                     if let Some(p) = self.docs.get(self.active).and_then(|d| d.path.clone()) {
                         if let Ok(bytes) = std::fs::read(&p) {
-                            let (t, _) = features::decode(&bytes, Some(enc));
+                            let (t, _) = features::decode(&bytes, Some(enc), Encoding::Win1252);
                             let t = t.replace("\r\n", "\n");
                             let d = &mut self.docs[self.active];
                             d.text = t.clone();
@@ -776,12 +1025,10 @@ pub fn key_bindings_doc() -> String {
         ("Side bar", "Ctrl+K, Ctrl+B"),
         ("Console", "Ctrl+`"),
         ("Full screen / distraction free", "F11 / Shift+F11"),
-        ("Word wrap", "Alt+Z"),
         ("Build / build with / cancel", "Ctrl+B / Ctrl+Shift+B / Ctrl+Break"),
         ("Record / play macro", "Ctrl+Q / Ctrl+Shift+Q"),
         ("Show scope name", "Ctrl+Alt+Shift+P"),
-        ("Markdown preview split / browser", "Alt+M / Alt+B"),
-        ("Edit color at cursor", "Alt+C (or Alt+Click a color)"),
+        ("Edit color at cursor", "Alt+Click a color"),
         ("Font larger / smaller / reset", "Ctrl+= / Ctrl+- / Ctrl+0"),
     ];
     let mut s = String::from("# Key Bindings\n\nThese follow the original editor's Windows key bindings.\n\n| Action | Keys |\n|---|---|\n");
@@ -796,7 +1043,7 @@ pub fn mouse_bindings_doc() -> String {
 }
 
 pub fn help_doc() -> String {
-    "# Bojan Text Help\n\n## Getting around\n- **Ctrl+Shift+P** opens the command palette: every menu command is in it.\n- **Ctrl+P** jumps to any open file or file in your folders; **Ctrl+R** to a function or heading; **Ctrl+G** to a line.\n- **Alt+-** jumps back to where you were.\n\n## Colors\nAny color code (`#ff8800`, `rgb(…)`, `hsl(…)`, `oklch(…)`, `0xFF8800`, `Color32::from_rgb(…)`, named colors in style files) is shown in its own color. **Alt+Click** one to change it with a picker.\n\n## Markdown\n**Alt+M** shows the preview next to the text, **Alt+B** opens it in your browser and keeps it up to date while you type.\n\n## Sublime Text packages\nLanguages, color schemes, snippets and build systems are read from your Sublime Text install (Tools ▸ Sublime Packages). Python plugins are listed but can't run here.\n\n## Language servers\nInstall a language server (rust-analyzer, pyright, typescript-language-server, clangd…) and open a saved file: errors appear underlined and in the Problems panel, F12 goes to a definition, Shift+F12 finds references.\n\n## Building\n**Ctrl+B** runs the build system that fits the file (Tools ▸ Build System). Click a result line or press F4 to jump to it.\n\n## Settings\nPreferences ▸ Settings opens the settings file; save it to apply. Preferences ▸ Customize Color Scheme makes an editable copy of the current colors.\n".into()
+    "# Bojan Text Help\n\n## Getting around\n- **Ctrl+Shift+P** opens the command palette: every menu command is in it.\n- **Ctrl+P** jumps to any open file or file in your folders; **Ctrl+R** to a function or heading; **Ctrl+G** to a line.\n- **Alt+-** jumps back to where you were.\n\n## Colors\nAny color code (`#ff8800`, `rgb(…)`, `hsl(…)`, `oklch(…)`, `0xFF8800`, `Color32::from_rgb(…)`, named colors in style files) is shown in its own color. **Alt+Click** one to change it with a picker.\n\n## Markdown\nView ▸ Markdown ▸ Split shows the preview next to the text, and Open in Browser opens it in your browser and keeps it up to date while you type.\n\n## Sublime Text packages\nLanguages, color schemes, snippets and build systems are read from your Sublime Text install (Tools ▸ Sublime Packages). Python plugins are listed but can't run here.\n\n## Language servers\nInstall a language server (rust-analyzer, pyright, typescript-language-server, clangd…) and open a saved file: errors appear underlined and in the Problems panel, F12 goes to a definition, Shift+F12 finds references.\n\n## Building\n**Ctrl+B** runs the build system that fits the file (Tools ▸ Build System). Click a result line or press F4 to jump to it.\n\n## Can Sublime plugins and packages be used here?\nWhat was tested on this PC (Tools ▸ Sublime Packages shows the live numbers):\n\n| Part of a Sublime package | Works here? |\n|---|---|\n| Languages (`.sublime-syntax`, including ones that extend another) | **Yes.** 208 of 209 load; only ActionScript fails (too many scopes). |\n| Color schemes (`.sublime-color-scheme`, `.tmTheme`) | **Yes.** All 43 found are in Preferences ▸ Select Color Scheme. |\n| Snippets (`.sublime-snippet`) | **Yes.** Tools ▸ Snippets, and Tab after a trigger word. |\n| Build systems (`.sublime-build`) | **Yes.** Tools ▸ Build System / Build (Ctrl+B). |\n| Macros (`.sublime-macro`) | **Listed**, the common Default ones run; the rest need Sublime's macro engine. |\n| LSP settings (`LSP.sublime-settings`) | **Yes.** The servers you set up for Sublime's LSP package are started by the built-in language-server client. |\n| Python plugins (`.py`, 361 files found: Package Control, MarkdownPreview, Color Highlighter, …) | **No.** They run inside Sublime Text's own plugin host and call its private `sublime` / `sublime_plugin` interface; that host only talks to `sublime_text.exe`, so it can't be borrowed. |\n| Package Control (installing packages) | **No**, for the same reason. Copy a `.sublime-package` file into your Sublime Packages folder, then Tools ▸ Sublime Packages ▸ Rescan. |\n\nThings your Python packages did are built in instead: Color Highlighter / ColorHints → the colorizer (more formats, picker on Alt+Click); MarkdownPreview → the live preview and browser preview (View ▸ Markdown).\n\nLanguage servers: the original has no language-server code of its own (it is the Python LSP package). Bojan Text has its own client: hover, errors, go to definition, find references. It needs the server program (rust-analyzer, pyright, typescript-language-server, clangd…) installed; none were found on this PC.\n\n## Settings\nPreferences ▸ Settings opens the settings file; save it to apply. Preferences ▸ Customize Color Scheme makes an editable copy of the current colors.\n".into()
 }
 
 pub fn changelog_doc() -> String {

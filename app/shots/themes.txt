@@ -1,0 +1,56 @@
+scheme | source | bg | line-no contrast | current-no contrast | text contrast | verdict
+Bojan Night | Built in | #1b2230 | 3.3 | 9.6 | 11.8 | ok
+Bojan Day | Built in | #fbfaf7 | 3.4 | 10.4 | 12.0 | ok
+Ember | Built in | #1f1a17 | 3.5 | 10.8 | 13.1 | ok
+Aurora | Built in | #10141c | 3.3 | 10.8 | 12.8 | ok
+InspiredGitHub | Built in (classic) | #ffffff | 3.2 | 11.2 | 12.8 | ok
+Solarized (dark) | Built in (classic) | #002b36 | 3.4 | 6.3 | 4.7 | ok
+Solarized (light) | Built in (classic) | #fdf6e3 | 3.5 | 6.5 | 4.1 | ok
+base16-eighties.dark | Built in (classic) | #2d2d2d | 3.3 | 7.4 | 8.9 | ok
+base16-mocha.dark | Built in (classic) | #3b3228 | 3.5 | 6.4 | 7.6 | ok
+base16-ocean.dark | Built in (classic) | #2b303b | 3.5 | 6.4 | 7.6 | ok
+base16-ocean.light | Built in (classic) | #eff1f5 | 3.3 | 6.3 | 6.1 | ok
+Breakers | Sublime: Color Scheme - Default | #fcfdfd | 3.4 | 10.8 | 12.4 | ok
+Celeste | Sublime: Color Scheme - Default | #ffffff | 3.3 | 17.6 | 21.0 | ok
+Mariana | Sublime: Color Scheme - Default | #303841 | 3.3 | 7.2 | 8.8 | ok
+Monokai | Sublime: Color Scheme - Default | #282923 | 3.3 | 10.8 | 13.8 | ok
+Sixteen | Sublime: Color Scheme - Default | #ffffff | 3.5 | 6.7 | 7.6 | ok
+All Hallow's Eve | Sublime: Color Scheme - Legacy | #000000 | 3.4 | 18.4 | 21.0 | ok
+Amy | Sublime: Color Scheme - Legacy | #200020 | 3.6 | 11.4 | 13.1 | ok
+Blackboard | Sublime: Color Scheme - Legacy | #0c1021 | 3.5 | 14.7 | 17.8 | ok
+Cobalt | Sublime: Color Scheme - Legacy | #002240 | 3.4 | 12.9 | 16.1 | ok
+Dawn | Sublime: Color Scheme - Legacy | #f9f9f9 | 3.6 | 16.0 | 19.0 | ok
+Eiffel | Sublime: Color Scheme - Legacy | #ffffff | 3.3 | 17.6 | 21.0 | ok
+Espresso Libre | Sublime: Color Scheme - Legacy | #2a211c | 3.5 | 6.3 | 7.3 | ok
+IDLE | Sublime: Color Scheme - Legacy | #ffffff | 3.3 | 17.6 | 21.0 | ok
+LAZY | Sublime: Color Scheme - Legacy | #ffffff | 3.3 | 17.6 | 21.0 | ok
+Mac Classic | Sublime: Color Scheme - Legacy | #ffffff | 3.3 | 17.6 | 21.0 | ok
+MagicWB (Amiga) | Sublime: Color Scheme - Legacy | #969696 | 3.2 | 6.1 | 7.1 | ok
+Monokai Bright | Sublime: Color Scheme - Legacy | #272822 | 3.3 | 10.9 | 13.9 | ok
+Pastels on Dark | Sublime: Color Scheme - Legacy | #211e1e | 3.4 | 9.8 | 11.8 | ok
+Slush & Poppies | Sublime: Color Scheme - Legacy | #f1f1f1 | 3.3 | 15.6 | 18.6 | ok
+Solarized (dark) | Sublime: Color Scheme - Legacy | #042029 | 3.6 | 6.3 | 5.3 | ok
+Solarized (light) | Sublime: Color Scheme - Legacy | #fdf6e3 | 3.7 | 6.2 | 5.0 | ok
+SpaceCadet | Sublime: Color Scheme - Legacy | #0d0d0d | 3.5 | 12.9 | 15.1 | ok
+Sunburst | Sublime: Color Scheme - Legacy | #000000 | 3.3 | 17.3 | 19.8 | ok
+Twilight | Sublime: Color Scheme - Legacy | #141414 | 3.5 | 14.2 | 17.3 | ok
+Zenburnesque | Sublime: Color Scheme - Legacy | #404040 | 3.3 | 6.3 | 7.7 | ok
+iPlastic | Sublime: Color Scheme - Legacy | #dbdbdb | 3.5 | 12.7 | 15.2 | ok
+Catppuccin Frappe | Sublime: Catppuccin color schemes | #303446 | 4.5 | 6.7 | 8.1 | ok
+Catppuccin Latte | Sublime: Catppuccin color schemes | #eff1f5 | 3.5 | 6.3 | 7.1 | ok
+Catppuccin Macchiato | Sublime: Catppuccin color schemes | #24273a | 5.3 | 8.1 | 9.9 | ok
+Catppuccin Mocha | Sublime: Catppuccin color schemes | #1e1e2e | 5.8 | 9.4 | 11.3 | ok
+Mariana | Sublime: MarkdownEditing | #1b2230 | 3.4 | 9.6 | 11.8 | ok
+MarkdownEditor-ArcDark | Sublime: MarkdownEditing | #383c4a | 3.3 | 8.6 | 11.0 | ok
+MarkdownEditor-Dark | Sublime: MarkdownEditing | #131313 | 3.6 | 7.1 | 8.0 | ok
+MarkdownEditor-Focus | Sublime: MarkdownEditing | #cccccc | 3.2 | 6.2 | 3.6 | ok
+MarkdownEditor-Yellow | Sublime: MarkdownEditing | #efe9b7 | 3.2 | 6.3 | 5.6 | ok
+MarkdownEditor | Sublime: MarkdownEditing | #ececec | 3.3 | 6.0 | 6.3 | ok
+Monokai | Sublime: MarkdownEditing | #1b2230 | 3.4 | 9.6 | 11.8 | ok
+Nord | Sublime: Nord | #2e3440 | 3.6 | 7.5 | 9.2 | ok
+ISE Nostalgia | Sublime: PowerShell | #ffffff | 3.3 | 12.5 | 14.5 | ok
+Mariana | Sublime: Color Scheme - Default | #303841 | 3.3 | 7.2 | 8.8 | ok
+rsms-bright | Sublime: sublime-theme-rsms | #fdfdfc | 3.6 | 17.3 | 20.6 | ok
+rsms-dark-mono | Sublime: sublime-theme-rsms | #141414 | 3.5 | 9.8 | 11.5 | ok
+rsms-dark | Sublime: sublime-theme-rsms | #121212 | 3.5 | 10.0 | 11.7 | ok
+54 schemes, 0 low

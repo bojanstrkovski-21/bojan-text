@@ -1,0 +1,73 @@
+{
+  "id": "ev_05ec31557757e0e0c63ed6915bc48b073b7cb709a8cde805a87630c17e643a7f",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14035a1de"
+  },
+  "result": {
+    "calls": [
+      "sub_140035790",
+      "sub_14004cc10",
+      "sub_1403556c7",
+      "sub_140359452",
+      "sub_140359f2c",
+      "sub_1404aeb00"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x14035a1de",
+    "function": "sub_14035a1de",
+    "gotos": 0,
+    "inline_asm": 9,
+    "pseudo_code": "int64_t sub_14035a1de(int64_t rcx)\n{\n    __asm(\"movaps [rsp+0x60], xmm6\");\n    rsi = rcx;\n    rax = *(uint64_t*)(rcx);\n    r12 = *(uint64_t*)(rax + 0x720);\n    rcx = *(uint64_t*)(r12 + 0x20);\n    rax = *(uint64_t*)(r12 + 0x28);\n    if (rcx != rax) {\n        ebx = edx;\n        edi = r8d;\n        __asm(\"xorps xmm0, xmm0\");\n        rdx = &stack_40;\n        __asm(\"movups [rdx+0xc], xmm0\");\n        __asm(\"movaps [rdx], xmm0\");\n        r13d = 16;\n        ebp = 0;\n        r15 = &stack_28;\n        while (true) {\n            rax -= rcx;\n            __asm(\"cqo\");\n            r8d = 0x18;\n            __asm(\"idiv r8\");\n            if (rbp >= rax /* unsigned */) {\n                break;\n            } else {\n                r14 = *(uint64_t*)(rcx + r13 - 16);\n                __asm(\"movsd xmm6, [rcx+r13]\");\n                rax = sub_140359f2c(rsi, *(uint64_t*)(rcx + r13 - 8), ebx, 0x14c1);\n                r14 = rax;\n                stack_28 = r14;\n                stack_30 = rax;\n                __asm(\"movsd [rsp+0x38], xmm6\");\n                sub_1404aeb00(&stack_40, r15);\n                rbp++;\n                rcx = *(uint64_t*)(r12 + 0x20);\n                rax = *(uint64_t*)(r12 + 0x28);\n                r13 += 0x18;\n                continue;\n            }\n            break;\n        }\n        rdi = &stack_40;\n        sub_1403556c7(rsi, rdi, 4);\n        rax = *(uint64_t*)(rsi);\n        rcx = *(uint64_t*)(rax + 0x720);\n        rax = *(uint64_t*)(rcx + 0x18);\n        *(uint8_t*)(rax + 0x4dc) = 0;\n        rcx += 0x20;\n        sub_14004cc10(rcx, rdi);\n        sub_140359452(rsi);\n        sub_140035790(rdi);\n    }\n    __asm(\"movaps xmm6, [rsp+0x60]\");\n    return rax;\n}\n",
+    "signature": "int64_t sub_14035a1de(int64_t rcx)",
+    "strings": [],
+    "structured": true
+  },
+  "summary": "Pseudo-C for sub_14035a1de (56 lines).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "inline_asm",
+      "message": "9 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14035a1de"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

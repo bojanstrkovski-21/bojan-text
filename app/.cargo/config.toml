@@ -4,6 +4,12 @@
 #   "dlltool" when named llvm-dlltool; a copy lives in tools/.
 # - Linking: the bundled GNU ld mis-links those import tables (the program
 #   crashed before main), so Rust's bundled LLD linker is used instead.
+#   Do not remove the two lines below: without them the program starts and
+#   crashes at once (access violation).
+#   The linker is given by name ("rust-lld", found in the toolchain itself) and
+#   not by a full path: a full path outside the active rustup folder makes
+#   rustc leave out its C library folder, and every link then fails with
+#   "unable to find library -lkernel32".
 [target.x86_64-pc-windows-gnu]
-linker = "C:/Users/User/.rustup/toolchains/stable-x86_64-pc-windows-gnu/lib/rustlib/x86_64-pc-windows-gnu/bin/rust-lld.exe"
+linker = "rust-lld"
 rustflags = ["-C", "dlltool=D:/My Backups/Bojan/craft-text/app/tools/llvm-dlltool.exe", "-C", "linker-flavor=ld.lld"]

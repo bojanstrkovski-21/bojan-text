@@ -62,6 +62,38 @@ mod tests {
     }
 }
 
+/// One row of the folder tree (kind: 0 file, 1 closed folder, 2 open folder), drawn edge to edge like the original's.
+fn tree_row(ui: &mut egui::Ui, id: egui::Id, depth: usize, name: &str, kind: u8, active: bool, ufs: f32) -> egui::Response {
+    let (lay, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 20.0), egui::Sense::hover());
+    let rect = egui::Rect::from_min_max(egui::pos2(lay.left() - 10.0, lay.top()), egui::pos2(lay.right() + 6.0, lay.bottom()));
+    let resp = ui.interact(rect, id, egui::Sense::click());
+    if active {
+        ui.painter().rect_filled(rect, 0.0, theme::hsl(215.0, 0.10, 0.25));
+    } else if resp.hovered() {
+        ui.painter().rect_filled(rect, 0.0, theme::hsl(215.0, 0.10, 0.19));
+    }
+    let cy = rect.center().y;
+    let x0 = rect.left() + 21.0 + depth as f32 * 12.0;
+    let grey = Color32::from_rgb(0x64, 0x67, 0x6a);
+    if kind > 0 {
+        let pts = if kind == 2 {
+            vec![egui::pos2(x0 - 3.5, cy - 2.0), egui::pos2(x0 + 3.5, cy - 2.0), egui::pos2(x0, cy + 3.0)]
+        } else {
+            vec![egui::pos2(x0 - 2.0, cy - 3.5), egui::pos2(x0 + 3.0, cy), egui::pos2(x0 - 2.0, cy + 3.5)]
+        };
+        ui.painter().add(egui::Shape::convex_polygon(pts, grey, egui::Stroke::NONE));
+        // folder icon: 15 x 11 px with a small tab (measured in attachments/picture-2.png)
+        ui.painter().rect_filled(egui::Rect::from_min_max(egui::pos2(x0 + 9.0, cy - 5.0), egui::pos2(x0 + 24.0, cy + 5.0)), 1.0, grey);
+        ui.painter().rect_filled(egui::Rect::from_min_max(egui::pos2(x0 + 9.0, cy - 7.0), egui::pos2(x0 + 14.0, cy - 5.0)), 1.0, grey);
+        if kind == 2 {
+            ui.painter().rect_filled(egui::Rect::from_min_max(egui::pos2(x0 + 11.0, cy - 3.0), egui::pos2(x0 + 22.0, cy + 3.0)), 0.0, theme::hsl(215.0, 0.10, 0.15));
+        }
+    }
+    let col = if active { Color32::from_gray(0xe6) } else { Color32::from_gray(0xcc) };
+    ui.painter().with_clip_rect(rect).text(egui::pos2(x0 + 31.0, cy), egui::Align2::LEFT_CENTER, name, FontId::proportional(ufs), col);
+    resp
+}
+
 impl App {
     pub(super) fn status_bar(&mut self, ui: &mut egui::Ui) {
         let p = self.pal;
@@ -73,6 +105,18 @@ impl App {
         let small = |t: String| RichText::new(t).size(fsz).color(mix(p.fg, p.status_bg, 0.25));
         ui.horizontal_centered(|ui| {
             ui.spacing_mut().item_spacing.x = 16.0;
+            if self.s.theme.sublime_chrome {
+                // the original's status bar starts with a small empty square (reference/Capture.PNG)
+                let (r, resp) = ui.allocate_exact_size(egui::vec2(13.0, 13.0), egui::Sense::click());
+                let col = mix(p.fg, p.status_bg, 0.45);
+                ui.painter().rect_stroke(r, 1.0, egui::Stroke::new(1.0, col), egui::StrokeKind::Outside);
+                if self.panel.is_some() {
+                    ui.painter().rect_filled(r.shrink(3.0), 0.0, col);
+                }
+                if resp.on_hover_text("Show or hide the panel").clicked() {
+                    self.panel = if self.panel.is_some() { None } else { Some(BottomPanel::Console) };
+                }
+            }
             let Some(d) = self.docs.get(self.active) else { return };
             let (a, b) = d.view.cursor.unwrap_or((0, 0));
             let desc = selection_description(&d.text, a, b, self.s.tab_size.max(1));
@@ -98,18 +142,33 @@ impl App {
                 }
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                let syn = self.syntax_name_for(d);
-                let r = ui.add(egui::Label::new(small(syn)).sense(egui::Sense::click()));
-                if r.hovered() {
-                    ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                if self.s.show_syntax {
+                    let syn = self.syntax_name_for(d);
+                    let r = ui.add(egui::Label::new(small(syn)).sense(egui::Sense::click()));
+                    if r.hovered() {
+                        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                    }
+                    anchor = r.rect;
+                    if r.on_hover_text("Set syntax").clicked() {
+                        open_syntax = true;
+                    }
                 }
-                anchor = r.rect;
-                if r.on_hover_text("Set syntax").clicked() {
-                    open_syntax = true;
+                if self.s.show_indentation {
+                    // original: "Spaces: %d" / "Tab Size: %d" (sub_1400eb0e2)
+                    let ind = if self.s.translate_tabs { format!("Spaces: {}", self.s.tab_size) } else { format!("Tab Size: {}", self.s.tab_size) };
+                    ui.label(small(ind));
                 }
-                // original: "Spaces: %d" / "Tab Size: %d" (sub_1400eb0e2)
-                let ind = if self.s.translate_tabs { format!("Spaces: {}", self.s.tab_size) } else { format!("Tab Size: {}", self.s.tab_size) };
-                ui.label(small(ind));
+                if self.s.show_line_endings {
+                    let le = match d.line_ending {
+                        LineEnding::Windows => "Windows",
+                        LineEnding::Unix => "Unix",
+                        LineEnding::Mac => "Mac",
+                    };
+                    ui.label(small(le.to_string()));
+                }
+                if self.s.show_encoding {
+                    ui.label(small(d.encoding.label().to_string()));
+                }
                 if self.s.colorizer {
                     let n = d.view.colors.list.len();
                     if n > 0 {
@@ -242,21 +301,70 @@ impl App {
     pub(super) fn sidebar(&mut self, ui: &mut egui::Ui) {
         let p = self.pal;
         let hs = self.s.theme.ui_font_size * 0.8;
-        let head = |t: &str| RichText::new(t).size(hs).strong().color(mix(p.fg, p.sidebar_bg, 0.45));
+        let chrome = self.s.theme.sublime_chrome && p.dark;
+        let head = |t: &str| {
+            if chrome {
+                RichText::new(t).size(13.0).strong().color(Color32::from_gray(0xe6))
+            } else {
+                RichText::new(t).size(hs).strong().color(mix(p.fg, p.sidebar_bg, 0.45))
+            }
+        };
+        if chrome {
+            theme::scroll_look(ui, Color32::from_rgb(0x37, 0x3b, 0x3e), Color32::from_rgb(0x5f, 0x62, 0x64));
+        }
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             ui.add_space(10.0);
             let show_open = self.s.show_open_files;
             if show_open {
-                ui.label(head("OPEN FILES"));
+                ui.horizontal(|ui| {
+                    ui.add_space(if chrome { 6.0 } else { 0.0 });
+                    ui.label(head("OPEN FILES"));
+                });
                 ui.add_space(2.0);
             }
             let mut activate = None;
             let mut close = None;
             for (i, d) in self.docs.iter().enumerate().filter(|_| show_open) {
                 let sel = i == self.active;
+                if chrome {
+                    // the original's OPEN FILES row: 20 px, selected row hsl(215,10%,25%), close x or green dot at 20 px
+                    let (lay, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 20.0), egui::Sense::hover());
+                    // the row runs over the panel's side margins, edge to edge like in the original
+                    let rect = egui::Rect::from_min_max(egui::pos2(lay.left() - 10.0, lay.top()), egui::pos2(lay.right() + 6.0, lay.bottom()));
+                    let resp = ui.interact(rect, egui::Id::new(("side_row", d.id)), egui::Sense::click());
+                    if sel {
+                        ui.painter().rect_filled(rect, 0.0, theme::hsl(215.0, 0.10, 0.25));
+                    } else if resp.hovered() {
+                        ui.painter().rect_filled(rect, 0.0, theme::hsl(215.0, 0.10, 0.19));
+                    }
+                    let cy = rect.center().y;
+                    let cb = egui::Rect::from_center_size(egui::pos2(rect.left() + 20.0, cy), egui::vec2(14.0, 16.0));
+                    let cresp = ui.interact(cb, egui::Id::new(("side_close", d.id)), egui::Sense::click());
+                    if d.dirty() && !cresp.hovered() {
+                        ui.painter().circle_filled(cb.center(), 3.0, Color32::from_rgb(0x3b, 0xbe, 0x80));
+                    } else {
+                        ui.painter().text(cb.center(), egui::Align2::CENTER_CENTER, "×", FontId::proportional(13.0), Color32::from_gray(if cresp.hovered() { 0xe6 } else { 0x80 }));
+                    }
+                    let col = if sel { Color32::from_gray(0xe6) } else { Color32::from_gray(0xcc) };
+                    ui.painter().with_clip_rect(rect).text(egui::pos2(rect.left() + 29.0, cy), egui::Align2::LEFT_CENTER, &d.title, FontId::proportional(self.s.theme.ui_font_size), col);
+                    if self.focus_sidebar && i == self.active {
+                        resp.request_focus();
+                        self.focus_sidebar = false;
+                    }
+                    if cresp.clicked() || resp.middle_clicked() {
+                        close = Some(i);
+                    } else if resp.clicked() {
+                        activate = Some(i);
+                    }
+                    continue;
+                }
                 let label = format!("{}{}", if d.dirty() { "● " } else { "" }, d.title);
                 let col = if sel { p.fg } else { mix(p.fg, p.sidebar_bg, 0.25) };
                 let resp = ui.add(egui::Button::selectable(sel, RichText::new(label).color(col)).frame_when_inactive(false));
+                if self.focus_sidebar && i == self.active {
+                    resp.request_focus();
+                    self.focus_sidebar = false;
+                }
                 if resp.clicked() {
                     activate = Some(i);
                 }
@@ -299,6 +407,33 @@ impl App {
     fn tree(&mut self, ui: &mut egui::Ui, dir: &Path, name: &str, depth: usize, open: &mut Option<PathBuf>) {
         let p = self.pal;
         let expanded = depth == 0 || self.expanded.contains(dir);
+        if self.s.theme.sublime_chrome && p.dark {
+            let ufs = self.s.theme.ui_font_size;
+            let resp = tree_row(ui, egui::Id::new(("tree_dir", dir)), depth, name, if expanded { 2 } else { 1 }, false, ufs);
+            if resp.clicked() && depth > 0 {
+                if expanded {
+                    self.expanded.remove(dir);
+                } else {
+                    self.expanded.insert(dir.to_path_buf());
+                }
+            }
+            if !expanded {
+                return;
+            }
+            let entries = self.dir_cache.entry(dir.to_path_buf()).or_insert_with(|| read_dir_sorted(dir)).clone();
+            for (path, is_dir) in entries {
+                let n = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                if is_dir {
+                    self.tree(ui, &path, &n, depth + 1, open);
+                } else {
+                    let active = self.docs.get(self.active).and_then(|d| d.path.as_ref()) == Some(&path);
+                    if tree_row(ui, egui::Id::new(("tree_file", &path)), depth + 1, &n, 0, active, ufs).clicked() {
+                        *open = Some(path.clone());
+                    }
+                }
+            }
+            return;
+        }
         let arrow = if expanded { "▾" } else { "▸" };
         let resp = ui.add(egui::Button::new(RichText::new(format!("{}{} {}", "   ".repeat(depth), arrow, name)).color(p.fg)).frame(false));
         if resp.clicked() && depth > 0 {
@@ -347,10 +482,10 @@ impl App {
                         let font = FontId::proportional(ufs);
                         let galley = ui.painter().layout_no_wrap(d.title.clone(), font.clone(), p.fg);
                         let w = (galley.size().x + 52.0).clamp(48.0, 180.0);
-                        let (rect, resp) = ui.allocate_exact_size(egui::vec2(w, 35.0), egui::Sense::click());
+                        let (rect, resp) = ui.allocate_exact_size(egui::vec2(w, 32.0), egui::Sense::click());
                         let hovered = resp.hovered();
                         let fill = if sel { p.tab_active } else if hovered { p.tab_hover } else { p.tab_inactive };
-                        let r = rect.with_min_y(rect.top() + 5.0);
+                        let r = rect.with_min_y(rect.top() + if style == TabStyle::Square { 0.0 } else { 3.0 });
                         let rr = (radius + 2.0).clamp(0.0, 30.0) as u8;
                         let cr = match style {
                             TabStyle::Rounded => egui::CornerRadius { nw: rr, ne: rr, sw: 0, se: 0 },
@@ -361,7 +496,8 @@ impl App {
                         } else if sel || hovered {
                             ui.painter().rect_filled(r, cr, p.tab_hover);
                         }
-                        if sel {
+                        // the original's square tabs have no coloured top line (reference/ pictures)
+                        if sel && !(self.s.theme.sublime_chrome && style == TabStyle::Square) {
                             let bar = if style == TabStyle::Underline {
                                 egui::Rect::from_min_max(egui::pos2(r.left(), r.bottom() - 2.0), r.right_bottom())
                             } else {
@@ -369,15 +505,24 @@ impl App {
                             };
                             ui.painter().rect_filled(bar, cr, p.accent);
                         }
-                        let txt_col = if sel { p.fg } else { mix(p.fg, p.tab_inactive, 0.35) };
+                        let chrome = self.s.theme.sublime_chrome && p.dark;
+                        let txt_col = if chrome {
+                            if sel { Color32::WHITE } else { Color32::from_gray(0xd2) }
+                        } else if sel {
+                            p.fg
+                        } else {
+                            mix(p.fg, p.tab_inactive, 0.35)
+                        };
                         ui.painter().with_clip_rect(egui::Rect::from_min_max(r.left_top(), egui::pos2(r.right() - 30.0, r.bottom()))).text(egui::pos2(r.left() + 14.0, r.center().y), egui::Align2::LEFT_CENTER, &d.title, font, txt_col);
                         let cb = egui::Rect::from_center_size(egui::pos2(r.right() - 16.0, r.center().y), egui::vec2(16.0, 16.0));
                         let cresp = ui.interact(cb, egui::Id::new(("tabclose", d.id)), egui::Sense::click());
                         if cresp.hovered() {
                             ui.painter().rect_filled(cb, 4.0, mix(fill, p.fg, 0.15));
                         }
-                        if d.dirty() && !cresp.hovered() {
-                            ui.painter().circle_filled(cb.center(), 4.0, mix(p.fg, fill, 0.2));
+                        if d.dirty() && self.s.highlight_modified_tabs && !cresp.hovered() {
+                            // unsaved changes: a green dot (#34c77e in the original's pictures)
+                            let dot = if chrome { Color32::from_rgb(0x34, 0xc7, 0x7e) } else { mix(p.fg, fill, 0.2) };
+                            ui.painter().circle_filled(cb.center(), 4.0, dot);
                         } else if sel || hovered || cresp.hovered() {
                             ui.painter().text(cb.center(), egui::Align2::CENTER_CENTER, "×", FontId::proportional(15.0), txt_col);
                         }
@@ -386,20 +531,19 @@ impl App {
                         } else if resp.clicked() {
                             activate = Some(i);
                         }
+                        let picked = self.tab_sel.len() > 1 && self.tab_sel.contains(&d.id) && !sel;
+                        if picked {
+                            ui.painter().rect_filled(egui::Rect::from_min_max(r.left_top(), egui::pos2(r.left() + 3.0, r.bottom())), 0.0, p.accent);
+                        }
                         resp.on_hover_text(d.path.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "Not saved yet".into()));
-                    }
-                    if ui.add(egui::Button::new(RichText::new("+").size(16.0).color(p.muted)).frame(false)).on_hover_text("New File").clicked() {
-                        activate = Some(usize::MAX);
                     }
                 });
             });
         if let Some(i) = close {
             self.close_doc(i);
-        } else if activate == Some(usize::MAX) {
-            self.focus_group = group;
-            self.run("new");
         } else if let Some(i) = activate {
             self.active = i;
+            self.tab_sel.clear();
             if let Some(d) = self.docs.get_mut(i) {
                 d.view.focus = true;
             }
@@ -441,6 +585,75 @@ impl App {
         self.groups = groups.max(1);
         self.cols = cols.clamp(1, self.groups);
         self.sync_groups();
+    }
+
+    /// Selection ▸ Tab Selection. Returns false when `id` is not one of those commands.
+    pub(super) fn run_tabs(&mut self, id: &str) -> bool {
+        let g = self.docs.get(self.active).map(|d| d.group).unwrap_or(0);
+        let ids: Vec<u64> = self.docs.iter().filter(|d| d.group == g).map(|d| d.id).collect();
+        let Some(cur) = self.docs.get(self.active).map(|d| d.id) else { return true };
+        let pos = ids.iter().position(|x| *x == cur).unwrap_or(0);
+        let live: HashSet<u64> = self.docs.iter().map(|d| d.id).collect();
+        self.tab_sel.retain(|x| live.contains(x));
+        if self.tab_sel.is_empty() {
+            self.tab_sel.push(cur);
+        }
+        match id {
+            "tabs_unselect_others" => self.tab_sel = vec![cur],
+            "tabs_unselect_left" => {
+                let left: HashSet<u64> = ids[..pos].iter().copied().collect();
+                self.tab_sel.retain(|x| !left.contains(x));
+                if !self.tab_sel.contains(&cur) {
+                    self.tab_sel.push(cur);
+                }
+            }
+            "tabs_unselect_right" => {
+                let right: HashSet<u64> = ids.get(pos + 1..).unwrap_or(&[]).iter().copied().collect();
+                self.tab_sel.retain(|x| !right.contains(x));
+                if !self.tab_sel.contains(&cur) {
+                    self.tab_sel.push(cur);
+                }
+            }
+            "tabs_unselect_current" => {
+                self.tab_sel.retain(|x| *x != cur);
+                if let Some(&id) = self.tab_sel.first() {
+                    if let Some(i) = self.docs.iter().position(|d| d.id == id) {
+                        self.active = i;
+                        self.docs[i].view.focus = true;
+                    }
+                } else {
+                    self.tab_sel.push(cur);
+                    self.flash("Only this tab is selected".into());
+                }
+            }
+            "tabs_select_left" => {
+                if pos == 0 {
+                    self.flash("No tab to the left".into());
+                } else {
+                    for id in &ids[..=pos] {
+                        if !self.tab_sel.contains(id) {
+                            self.tab_sel.push(*id);
+                        }
+                    }
+                }
+            }
+            "tabs_select_right" => {
+                if pos + 1 >= ids.len() {
+                    self.flash("No tab to the right".into());
+                } else {
+                    for id in &ids[pos..] {
+                        if !self.tab_sel.contains(id) {
+                            self.tab_sel.push(*id);
+                        }
+                    }
+                }
+            }
+            _ => return false,
+        }
+        if self.tab_sel.len() <= 1 {
+            self.tab_sel.clear();
+        }
+        true
     }
 
     pub(super) fn focus_group_to(&mut self, g: usize) {
@@ -591,6 +804,7 @@ impl App {
                     PaletteMode::PackageFiles => "View package file…",
                     PaletteMode::Projects => "Switch project…",
                     PaletteMode::Fonts => "Choose the editor font…",
+                    PaletteMode::TextSearch => "Search text in this file…",
                 };
                 if mode == PaletteMode::ProjectSymbols {
                     if let Some(rx) = &self.project_symbols_rx {
@@ -729,6 +943,8 @@ impl App {
 
     pub(super) fn windows(&mut self, ctx: &egui::Context) {
         let p = self.pal;
+        self.settings_window(ctx);
+        self.tab_list_popup(ctx);
         // Theme & appearance
         let mut open = self.win_theme;
         let mut pick = None;
@@ -1099,6 +1315,302 @@ impl App {
         }
     }
 
+    /// The file list opened by the arrow at the right of the tab bar.
+    fn tab_list_popup(&mut self, ctx: &egui::Context) {
+        let Some(g) = self.tab_list else { return };
+        let p = self.pal;
+        let files: Vec<(usize, String, bool)> = self
+            .docs
+            .iter()
+            .enumerate()
+            .filter(|(_, d)| d.group == g)
+            .map(|(i, d)| (i, d.title.clone(), d.dirty()))
+            .collect();
+        let mut pick = None;
+        let mut close = false;
+        let area = ctx.content_rect();
+        let resp = egui::Area::new(egui::Id::new(("tab_list", g)))
+            .order(egui::Order::Foreground)
+            .fixed_pos(egui::pos2(area.right() - 220.0, area.top() + 30.0))
+            .show(ctx, |ui| {
+                egui::Frame::popup(ui.style()).fill(p.menu_bg).corner_radius(0.0).inner_margin(egui::Margin::symmetric(0, 4)).show(ui, |ui| {
+                    ui.set_min_width(200.0);
+                    if files.is_empty() {
+                        ui.label(RichText::new("No open files").color(p.muted));
+                    }
+                    for (i, title, dirty) in &files {
+                        let (rect, r) = ui.allocate_exact_size(egui::vec2(200.0, 22.0), egui::Sense::click());
+                        if r.hovered() {
+                            ui.painter().rect_filled(rect, 0.0, p.hover_bg);
+                        }
+                        let mark = if *dirty { "● " } else { "   " };
+                        ui.painter().text(egui::pos2(rect.left() + 10.0, rect.center().y), egui::Align2::LEFT_CENTER, format!("{mark}{title}"), FontId::proportional(13.0), if *dirty { Color32::from_rgb(0x34, 0xc7, 0x7e) } else { Color32::WHITE });
+                        if r.clicked() {
+                            pick = Some(*i);
+                        }
+                    }
+                });
+            });
+        if let Some(i) = pick {
+            self.active = i;
+            if let Some(d) = self.docs.get_mut(i) {
+                d.view.focus = true;
+                self.focus_group = d.group;
+            }
+            close = true;
+        }
+        let outside = ctx.input(|i| i.pointer.any_pressed()) && ctx.input(|i| i.pointer.interact_pos()).map(|pp| !resp.response.rect.contains(pp)).unwrap_or(false);
+        // the click that opened the list is still "pressed" this frame, and it lands outside the list
+        if close || ctx.input(|i| i.key_pressed(Key::Escape)) || (outside && self.frame != self.tab_list_frame) {
+            self.tab_list = None;
+        }
+    }
+
+    /// One window for settings. Key Bindings opens it already on that section.
+    fn settings_window(&mut self, ctx: &egui::Context) {
+        if !self.settings_open {
+            return;
+        }
+        let p = self.pal;
+        let mut open = true;
+        let mut open_file = false;
+        let mut open_doc = false;
+        let sections = ["Appearance", "Editor", "Colorizer", "Markdown", "Key bindings"];
+        egui::Window::new("Settings")
+            .open(&mut open)
+            .default_size([720.0, 480.0])
+            .resizable(true)
+            .show(ctx, |ui| {
+                ui.horizontal(|ui| {
+                    ui.label(RichText::new("Search").color(p.muted));
+                    ui.add(egui::TextEdit::singleline(&mut self.settings_query).desired_width(220.0).hint_text("filter"));
+                });
+                ui.add_space(6.0);
+                ui.horizontal_top(|ui| {
+                    ui.vertical(|ui| {
+                        ui.set_width(150.0);
+                        for (i, name) in sections.iter().enumerate() {
+                            let on = self.settings_section == i;
+                            if ui.selectable_label(on, *name).clicked() {
+                                self.settings_section = i;
+                            }
+                        }
+                    });
+                    ui.separator();
+                    ui.vertical(|ui| {
+                        let q = self.settings_query.to_lowercase();
+                        let show = |label: &str| q.is_empty() || label.to_lowercase().contains(&q);
+                        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                            ui.set_min_width(500.0);
+                            match self.settings_section {
+                                0 => {
+                                    ui.label(RichText::new("The window follows the color scheme. Changes apply at once.").color(p.muted));
+                                    ui.add_space(6.0);
+                                    if show("color scheme") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Color scheme");
+                                            if ui.button("Choose…").clicked() {
+                                                self.palette = Some(PaletteMode::Scheme);
+                                                self.pal_focus = true;
+                                            }
+                                            ui.label(RichText::new(&self.schemes[self.scheme_idx].name).color(p.accent));
+                                        });
+                                    }
+                                    if show("tabs") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Tabs");
+                                            ui.selectable_value(&mut self.s.theme.tab_style, TabStyle::Square, "Square");
+                                            ui.selectable_value(&mut self.s.theme.tab_style, TabStyle::Rounded, "Rounded");
+                                            ui.selectable_value(&mut self.s.theme.tab_style, TabStyle::Underline, "Underline");
+                                        });
+                                    }
+                                    if show("editor font size") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Editor font size");
+                                            ui.add(egui::Slider::new(&mut self.s.theme.editor_font_size, 8.0..=32.0));
+                                        });
+                                    }
+                                    if show("interface font") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Interface font size");
+                                            ui.add(egui::Slider::new(&mut self.s.theme.ui_font_size, 10.0..=20.0));
+                                        });
+                                    }
+                                    if show("line spacing") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Line spacing");
+                                            ui.add(egui::Slider::new(&mut self.s.theme.line_padding, 0.0..=10.0));
+                                        });
+                                    }
+                                    if show("roundness") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Corner roundness");
+                                            ui.add(egui::Slider::new(&mut self.s.theme.radius, 0.0..=14.0));
+                                        });
+                                    }
+                                }
+                                1 => {
+                                    if show("word wrap") {
+                                        ui.checkbox(&mut self.s.word_wrap, "Word wrap");
+                                    }
+                                    if show("highlight line") {
+                                        ui.checkbox(&mut self.s.highlight_line, "Highlight the current line");
+                                    }
+                                    if show("line numbers") {
+                                        ui.checkbox(&mut self.s.line_numbers, "Line numbers");
+                                    }
+                                    if show("tab size") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Tab size");
+                                            ui.add(egui::Slider::new(&mut self.s.tab_size, 1..=8));
+                                        });
+                                    }
+                                    if show("spaces") {
+                                        ui.checkbox(&mut self.s.translate_tabs, "Insert spaces instead of tabs");
+                                    }
+                                    if show("fold") {
+                                        ui.checkbox(&mut self.s.fold_buttons, "Fold buttons in the gutter");
+                                    }
+                                    if show("side bar") {
+                                        ui.checkbox(&mut self.s.show_sidebar, "Side bar");
+                                    }
+                                    if show("minimap") {
+                                        ui.checkbox(&mut self.s.show_minimap, "Minimap");
+                                    }
+                                    if show("spell") {
+                                        ui.checkbox(&mut self.s.spell_check, "Spell check");
+                                    }
+                                    if show("spaces") || show("white") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Show spaces");
+                                            ui.selectable_value(&mut self.s.draw_white_space, "none".into(), "Off");
+                                            ui.selectable_value(&mut self.s.draw_white_space, "selection".into(), "Selection");
+                                            ui.selectable_value(&mut self.s.draw_white_space, "all".into(), "All");
+                                        });
+                                    }
+                                    if show("indent") {
+                                        ui.checkbox(&mut self.s.draw_indent_guides, "Indent guides");
+                                    }
+                                    if show("bracket") {
+                                        ui.checkbox(&mut self.s.match_brackets, "Highlight matching brackets");
+                                    }
+                                    if show("trim") || show("save") {
+                                        ui.checkbox(&mut self.s.trim_trailing_white_space_on_save, "Trim trailing spaces on save");
+                                        ui.checkbox(&mut self.s.ensure_newline_at_eof_on_save, "End the file with a blank line on save");
+                                        ui.checkbox(&mut self.s.save_on_focus_lost, "Save when the window loses focus");
+                                        ui.checkbox(&mut self.s.reload_file_on_change, "Reload a file when it changes on disk");
+                                    }
+                                    if show("side") {
+                                        ui.checkbox(&mut self.s.sidebar_on_right, "Side bar on the right");
+                                    }
+                                    if show("tab") {
+                                        ui.checkbox(&mut self.s.hide_new_tab_button, "Hide the new-file button");
+                                        ui.checkbox(&mut self.s.highlight_modified_tabs, "Mark unsaved tabs");
+                                    }
+                                    if show("auto close") || show("brackets") {
+                                        ui.checkbox(&mut self.s.auto_match, "Auto-close brackets and quotes");
+                                    }
+                                }
+                                2 => {
+                                    ui.label(RichText::new("Color codes such as #ff8800, rgb(), hsl() and named colors are drawn in that color. Alt+Click one to edit it.").color(p.muted));
+                                    if show("colorizer") {
+                                        ui.checkbox(&mut self.s.colorizer, "Colorizer");
+                                    }
+                                    if show("style") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Style");
+                                            ui.selectable_value(&mut self.s.color_style, ColorStyle::Fill, "Fill");
+                                            ui.selectable_value(&mut self.s.color_style, ColorStyle::Underline, "Underline");
+                                            ui.selectable_value(&mut self.s.color_style, ColorStyle::Outline, "Outline");
+                                        });
+                                    }
+                                    if show("named") {
+                                        ui.horizontal(|ui| {
+                                            ui.label("Named colors");
+                                            ui.selectable_value(&mut self.s.named_colors, NamedMode::Off, "Off");
+                                            ui.selectable_value(&mut self.s.named_colors, NamedMode::StyleFiles, "Style files");
+                                            ui.selectable_value(&mut self.s.named_colors, NamedMode::Everywhere, "Everywhere");
+                                        });
+                                    }
+                                    if show("gutter") {
+                                        ui.checkbox(&mut self.s.gutter_swatches, "Swatches in the gutter");
+                                    }
+                                }
+                                3 => {
+                                    ui.label(RichText::new("Markdown can sit beside the text, or open in your browser and stay up to date as you type.").color(p.muted));
+                                    if show("split") {
+                                        ui.checkbox(&mut self.s.md_auto_split, "Open Markdown files already split");
+                                    }
+                                    if show("scroll") {
+                                        ui.checkbox(&mut self.s.md_sync_scroll, "Keep the preview scrolled with the text");
+                                    }
+                                }
+                                _ => {
+                                    ui.label(RichText::new("Click Change, then press the keys. Ctrl+K or Ctrl+J starts a two-step shortcut: press the second key after it. Escape cancels. A key already in use moves to this command. Reset puts the original keys back. These changes stay in Bojan Text.").color(p.muted));
+                                    if let Some(first) = &self.key_capture_first {
+                                        ui.label(RichText::new(format!("{first}, then the second key…")).color(p.accent));
+                                    } else if self.key_capture.is_some() {
+                                        ui.label(RichText::new("Press the new keys…").color(p.accent));
+                                    }
+                                    ui.horizontal(|ui| {
+                                        if ui.button("Reset all shortcuts").clicked() {
+                                            self.s.key_overrides.clear();
+                                            self.key_capture = None;
+                                            self.key_capture_first = None;
+                                        }
+                                        if ui.button("View the full list as text").clicked() {
+                                            open_doc = true;
+                                        }
+                                    });
+                                    ui.add_space(4.0);
+                                    let rows: Vec<(String, String, String)> = self.commands().into_iter().map(|(label, id, sc)| (label.to_string(), id.to_string(), self.key_label(id, sc))).collect();
+                                    for (label, id, keys) in rows {
+                                        if !q.is_empty() && !label.to_lowercase().contains(&q) && !keys.to_lowercase().contains(&q) {
+                                            continue;
+                                        }
+                                        ui.horizontal(|ui| {
+                                            ui.set_min_width(480.0);
+                                            ui.label(label);
+                                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                                if ui.small_button("Reset").clicked() {
+                                                    self.s.key_overrides.retain(|(_, c)| c != &id);
+                                                    if self.key_capture.as_deref() == Some(id.as_str()) {
+                                                        self.key_capture = None;
+                                                        self.key_capture_first = None;
+                                                    }
+                                                }
+                                                let capturing = self.key_capture.as_deref() == Some(id.as_str());
+                                                if ui.small_button(if capturing { "Listening…" } else { "Change" }).clicked() {
+                                                    self.key_capture = Some(id.clone());
+                                                }
+                                                let shown = if keys.is_empty() { "none".to_string() } else { keys };
+                                                ui.label(RichText::new(shown).monospace().color(p.muted));
+                                            });
+                                        });
+                                    }
+                                }
+                            }
+                            ui.add_space(8.0);
+                            if ui.button("Edit these settings as text").clicked() {
+                                open_file = true;
+                            }
+                        });
+                    });
+                });
+            });
+        self.settings_open = open;
+        if !open {
+            self.key_capture = None;
+            self.key_capture_first = None;
+        }
+        if open_file {
+            self.run("settings_file");
+        }
+        if open_doc {
+            self.run("key_bindings_doc");
+        }
+    }
+
     /// Draw all split panes: each has its own tab bar and shows its own file.
     pub(super) fn panes(&mut self, ui: &mut egui::Ui) {
         let p = self.pal;
@@ -1123,13 +1635,51 @@ impl App {
             let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
             child.set_clip_rect(rect);
             if self.s.show_tabs {
-                egui::Panel::top(("pane_tabs", g)).exact_size(35.0).frame(egui::Frame::new().fill(p.tabbar_bg)).show(&mut child, |ui| {
-                    ui.horizontal(|ui| {
-                        if g == 0 && !self.s.show_menu && ui.add(egui::Button::new(RichText::new("☰").size(16.0).color(p.muted)).frame(false)).on_hover_text("Show the menu again").clicked() {
-                            self.s.show_menu = true;
+                egui::Panel::top(("pane_tabs", g)).exact_size(32.0).frame(egui::Frame::new().fill(p.tabbar_bg)).show(&mut child, |ui| {
+                    // + and the file-list arrow are pinned to the right edge (reference/Capture.PNG).
+                    // A horizontal row would pack them against the last tab, so they are placed by hand.
+                    let bar = ui.available_rect_before_wrap();
+                    let chrome = self.s.theme.sublime_chrome;
+                    let show_plus = !self.s.hide_new_tab_button;
+                    let right_w = if chrome && show_plus { 56.0 } else if chrome || show_plus { 28.0 } else { 0.0 };
+                    let plus = egui::Rect::from_min_size(egui::pos2(bar.right() - right_w, bar.top()), egui::vec2(26.0, bar.height()));
+                    let drop = egui::Rect::from_min_size(egui::pos2(bar.right() - 28.0, bar.top()), egui::vec2(26.0, bar.height()));
+                    if show_plus {
+                        let plus_r = ui.interact(plus, egui::Id::new(("tab_plus", g)), egui::Sense::click());
+                        ui.painter().text(plus.center(), egui::Align2::CENTER_CENTER, "+", FontId::proportional(16.0), Color32::from_rgb(0x7a, 0x7a, 0x7a));
+                        if plus_r.on_hover_text("New File").clicked() {
+                            self.focus_group = g;
+                            self.run("new");
                         }
-                        self.tab_bar(ui, g);
+                    }
+                    if chrome {
+                        let open_list = self.tab_list == Some(g);
+                        let drop_r = ui.interact(drop, egui::Id::new(("tab_drop", g)), egui::Sense::click());
+                        ui.painter().text(drop.center(), egui::Align2::CENTER_CENTER, if open_list { "▴" } else { "▾" }, FontId::proportional(11.0), Color32::from_gray(0xb3));
+                        if drop_r.on_hover_text("Open files").clicked() {
+                            self.tab_list = if open_list { None } else { Some(g) };
+                            self.tab_list_frame = self.frame;
+                        }
+                    }
+                    let left = bar.with_max_x(bar.right() - right_w);
+                    ui.scope_builder(egui::UiBuilder::new().max_rect(left), |ui| {
+                        ui.horizontal(|ui| {
+                            if g == 0 && !self.s.show_menu && ui.add(egui::Button::new(RichText::new("☰").size(16.0).color(p.muted)).frame(false)).on_hover_text("Show the menu again").clicked() {
+                                self.s.show_menu = true;
+                            }
+                            if chrome {
+                                ui.add_space(4.0);
+                                for (glyph, cmd) in [("◀", "prev_tab"), ("▶", "next_tab")] {
+                                    if ui.add(egui::Button::new(RichText::new(glyph).size(10.0).color(Color32::from_gray(0xb3))).frame(false)).clicked() {
+                                        self.focus_group = g;
+                                        self.run(cmd);
+                                    }
+                                }
+                            }
+                            self.tab_bar(ui, g);
+                        });
                     });
+                    ui.allocate_rect(bar, egui::Sense::hover());
                 });
             }
             let id = self.group_active.get(g).copied().flatten();
@@ -1255,13 +1805,38 @@ impl App {
         let syntax = highlight::syntax_by_name(&self.syntax_set, &syntax_name).unwrap_or_else(|| self.syntax_set.find_syntax_plain_text());
         let spec = self.find_spec();
         let find_q = if self.find.open && self.find.highlight && !self.find.query.is_empty() && !self.fif.open { Some((spec.0.as_str(), spec.1, spec.2)) } else { None };
+        // misspelled words (View ▸ Spell Check): recomputed when the text changes
+        if self.s.spell_check {
+            if let Some(dict) = self.spell_dict.clone() {
+                let h = hash_text(&self.docs[idx].text);
+                if self.docs[idx].spell.0 != h && self.docs[idx].text.len() < 600_000 {
+                    let ranges = highlight::misspellings(&self.docs[idx].text, syntax, &self.syntax_set, &dict);
+                    self.docs[idx].spell = (h, ranges);
+                }
+            }
+        } else if !self.docs[idx].spell.1.is_empty() {
+            self.docs[idx].spell = (0, Vec::new());
+        }
+        let spell_ranges = if self.s.spell_check { self.docs[idx].spell.1.clone() } else { Vec::new() };
+        let diff_old = self.inline_diff_text(idx);
         let bookmarks = self.docs[idx].bookmarks.clone();
         let rulers = self.s.rulers.clone();
         let cfg = ViewCfg {
+            sublime_chrome: self.s.theme.sublime_chrome && self.pal.dark,
+            fold_buttons: self.s.fold_buttons,
+            draw_white_space: if self.s.draw_white_space == "all" { "all" } else if self.s.draw_white_space == "none" { "none" } else { "selection" },
+            indent_guides: self.s.draw_indent_guides,
+            match_brackets: self.s.match_brackets,
+            match_angle: self.s.match_brackets_angle,
+            match_tags: self.s.match_tags,
+            scroll_speed: self.s.scroll_speed,
+            block_caret: self.s.block_caret,
             rulers: &rulers,
+            spell: &spell_ranges,
             wrap_column: self.s.wrap_column,
             bookmarks: &bookmarks,
             modified: self.docs[idx].mod_cache.1,
+            diff_old: if self.docs[idx].view.inline_diff { diff_old.as_str() } else { "" },
             ss: &self.syntax_set,
             syntax,
             theme: &self.schemes[self.scheme_idx].theme,
@@ -1285,6 +1860,9 @@ impl App {
         let id = egui::Id::new(("doc", doc.id));
         let out = editor::editor_view(ui, id, &mut doc.text, &mut doc.view, &cfg);
         let doc_id = doc.id;
+        if idx == self.active && (out.changed || self.suggest.is_some()) {
+            self.refresh_suggest(out.caret_pos);
+        }
         if let Some(m) = out.color_edit {
             self.begin_color_edit(doc_id, m);
         }

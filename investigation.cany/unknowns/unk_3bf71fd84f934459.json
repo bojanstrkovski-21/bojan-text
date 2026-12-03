@@ -1,0 +1,16 @@
+{
+  "id": "unk_3bf71fd84f934459",
+  "revision": 2,
+  "question": "Can Sublime's Python plugins (Package Control, MarkdownPreview, Color Highlighter, LSP) run inside the rebuild?",
+  "severity": "medium",
+  "domain": "features",
+  "status": "resolved",
+  "probes": [
+    "list plugin_host files and Lib in the install folder",
+    "scan packages for .py files and what they import",
+    "look for a plugin API protocol in sublime_text.exe strings"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Not feasible in this version. The install folder has plugin_host-3.3.exe / plugin_host-3.14.exe plus Python 3.3 and 3.14 runtimes; the plugins (361 .py files across the packages) import the private `sublime` and `sublime_plugin` modules, which only the plugin host provides over a private link to sublime_text.exe. The rebuild instead reads everything that is data (syntaxes, schemes, snippets, build systems, macro lists, LSP settings) and replaces the popular Python packages with built-ins (colorizer, Markdown preview, LSP client). Summarised in Help ▸ Documentation."
+}

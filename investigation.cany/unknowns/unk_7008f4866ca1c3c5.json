@@ -1,0 +1,18 @@
+{
+  "id": "unk_7008f4866ca1c3c5",
+  "revision": 2,
+  "question": "Split Into Lines (0x14035fc1e): exact rule for where each new region starts and ends. The lifter shows (piece start, position) pairs built from a per-character flag word returned by 0x140359742; the built app puts one empty cursor at the end of every line of the selection.",
+  "severity": "low",
+  "domain": "editing",
+  "status": "resolved",
+  "probes": [
+    "Run the original on a 3-line selection and capture whether cursors or selected lines result",
+    "Read 0x140347a1a and the table 0x100000601 in 0x140359742 once Ghidra analysis works"
+  ],
+  "evidence_for": [
+    "ev_6c7fe67e4d4504773c8be0ac5aa0f7e1fd58787fbb2fba79b6c60e8de94afac7",
+    "ev_82ac853ff309139901cc3aea53e2d5d8aafa5acbfa6e01c4ed0a3678f42910da"
+  ],
+  "evidence_against": [],
+  "resolution": "Read with Ghidra: when any selection spans lines, each selection is cut at newlines by 0x1403522e9 into one selection per line holding the line's text (not bare cursors); when all selections sit inside one line, each is cut into words using the word begin/end flags of 0x140357d04. Built into multi::split_into_lines."
+}

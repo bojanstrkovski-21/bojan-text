@@ -1,0 +1,76 @@
+{
+  "id": "ev_39f25587fd2418c01dfa2d4d00726f54e3180a15b62d3cded0539f8b71317500",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140359742"
+  },
+  "result": {
+    "calls": [
+      "sub_1402f343a",
+      "sub_1402f344e",
+      "sub_140347a1a",
+      "sub_14034dcf4",
+      "sub_14036aed2"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x140359742",
+    "function": "sub_140359742",
+    "gotos": 5,
+    "inline_asm": 11,
+    "pseudo_code": "int32_t sub_140359742(int64_t rcx, int64_t rdx, int64_t r8, int64_t r9)\n{\n    rbx = r9;\n    r12 = r8;\n    r14 = rdx;\n    r15 = rcx;\n    rax = *(uint64_t*)(rcx);\n    eax = sub_140347a1a(*(uint64_t*)(rax + 0x6c8), r9 - 2);\n    stack_2c = eax;\n    rax = *(uint64_t*)(r15);\n    eax = sub_140347a1a(*(uint64_t*)(rax + 0x6c8), rbx - 1);\n    esi = eax;\n    rax = *(uint64_t*)(r15);\n    eax = sub_140347a1a(*(uint64_t*)(rax + 0x6c8), rbx);\n    edi = eax;\n    rax = *(uint64_t*)(r15);\n    stack_40 = rbx;\n    sub_140347a1a(*(uint64_t*)(rax + 0x6c8), rbx + 1);\n    __asm(\"setb [rsp+0x2a]\");\n    rbx = 0x100000601;\n    ecx = esi;\n    rbp >>= cl;\n    stack_34 = eax;\n    __asm(\"setb [rsp+0x2b]\");\n    ecx = edi;\n    rbx >>= cl;\n    eax = sub_1402f343a(r14, esi);\n    stack_48 = rax;\n    __asm(\"setne [rsp+0x29]\");\n    eax = sub_1402f343a(r14, edi);\n    r14 = rax;\n    __asm(\"setne r13b\");\n    eax = sub_1402f343a(r12, esi);\n    stack_58 = rax;\n    eax = sub_1402f343a(r12, edi);\n    r12 = rax;\n    eax = sub_1402f344e(esi);\n    stack_30 = eax;\n    eax = sub_1402f344e(stack_2c);\n    stack_2c = eax;\n    sub_1402f344e(edi);\n    __asm(\"sete cl\");\n    __asm(\"sete dl\");\n    dl |= cl;\n    ecx = dl;\n    ecx <<= 6;\n    stack_50 = r12;\n    if (edi == 10) {\nlabel_140359868:\n        ecx |= 0x80;\n    } else {\n        if (edi == 0) {\n            goto label_140359868;\n        }\n    }\n    edx = ecx;\n    edx = ~edx;\n    r12d = rcx + 0x100;\n    r12d = ecx;\n    rcx = *(uint64_t*)(r15);\n    if (*(uint8_t*)(rcx + 0x611) == 0) {\n        stack_38 = rcx;\n        r15l = stack_2a;\n        r15l &= bpl;\n        r9l = stack_2b;\n        r9l &= bl;\n        cl = stack_29;\n        cl |= r15l;\n        r13l |= r9l;\n        r8d = 0;\n        __asm(\"setne r8b\");\n        edx = r13l;\n        r13d = r9d;\n        r9d = rdx + rdx * 2;\n        r9d++;\n        r9d |= r12d;\n        r10d = r9d;\n        r10d = r12d;\n        r10d = r12d;\n        r9d = r10d;\n        r8d <<= 2;\n        r8d |= r10d;\n        r11 = stack_48;\n        r8d = r9d;\n        r9d = 8;\n        r10d = 2;\n        r10d = r9d;\n        r10d |= r8d;\n        r9d = r8d;\n        r9d = r10d;\n        r9d = r8d;\n        r8d = r10d;\n        r8d = r9d;\n        r9d = r8d;\n        r8d = r10d;\n        r8d = r9d;\n        r10d = r8d;\n        r10d |= 0x800;\n        r10d = r8d;\n        r10d = r9d;\n        r9d = r10d;\n        r9d |= 0x400;\n        r9d = r10d;\n        r9d = r10d;\n        __asm(\"sete r10b\");\n        r8d = r9d;\n        r8d |= 0x30;\n        __asm(\"sete r11b\");\n        ebx = r9d;\n        ebx = r8d;\n        r11l |= r10l;\n        ebx = r9d;\n        r8d = ebx;\n        r9d = rdi - 0x61;\n        r8d = ebx;\n        r8d = ebx;\n        r8d = ebx;\n        r9d = r8d;\n        r9d |= 0x30;\n        r9d = r8d;\n        r9d = r8d;\n        r9d = r8d;\n        r8d = r9d;\n        r8d |= 16;\n        r8d = r9d;\n        r10 = stack_50;\n        r8d = r9d;\n        rax = stack_58;\n        r8d = r9d;\n        r9d = r8d;\n        r9d |= 0x20;\n        r9d = r8d;\n        r9d = r8d;\n        r9d = r8d;\n        eax = r9d;\n        eax |= 0x200;\n        eax = r9d;\n        eax = r8d;\n        if (esi == 0x29) {\nlabel_140359a30:\n            eax |= 0x2000;\n        } else {\n            if (esi == 0x7d) {\n                goto label_140359a30;\n            } else {\n                if (esi == 0x5d) {\n                    goto label_140359a30;\n                }\n            }\n        }\n        if (edi == 0x28) {\nlabel_140359a44:\n            eax |= 0x1000;\n        } else {\n            if (edi == 0x7b) {\n                goto label_140359a44;\n            } else {\n                if (edi == 0x5b) {\n                    goto label_140359a44;\n                }\n            }\n        }\n        r12d = 0x1000;\n        edx = eax;\n        edx |= r12d;\n        edx = eax;\n        edx = eax;\n        eax = 0x2000;\n        r8d = edx;\n        r8d |= eax;\n        r8d = edx;\n        r8d = edx;\n        edx = r8d;\n        edx |= r12d;\n        edx = r8d;\n        edx = r8d;\n        r8d = edx;\n        r8d |= eax;\n        r8d = edx;\n        r8d = edx;\n        edx = r8d;\n        edx |= r12d;\n        edx = r8d;\n        edx = r8d;\n        eax |= edx;\n        r8d = edx;\n        r8d = eax;\n        r8d = edx;\n        eax = r8d;\n        eax = r8d;\n        eax = r8d;\n        r12d |= eax;\n        r12d = edx;\n        r12d = eax;\n        r12d = eax;\n        __asm(\"setne al\");\n        __asm(\"setne dl\");\n        if ((al & dl) == 0) {\n            rax = stack_38;\n            rcx = *(uint64_t*)(rax + 0x6c8);\n            r14 = rcx + 0x190;\n            r15 = &stack_60;\n            sub_14034dcf4(rcx, r15, stack_40);\n            eax = sub_14036aed2(r14, *(uint64_t*)(r15));\n            if (al != 0) {\n                eax = 0x2000;\n                ecx = r12d;\n                ecx |= eax;\n                ecx = r12d;\n                edx = ecx;\n                edx |= 0x1000;\n                r8d = ecx;\n                r8d = edx;\n                r8d = ecx;\n                r8d = edx;\n                eax |= r8d;\n                eax = r8d;\n                eax = r8d;\n                r12d = eax;\n            }\n        }\n    }\n    eax = r12d;\n    return eax;\n}\n",
+    "signature": "int32_t sub_140359742(int64_t rcx, int64_t rdx, int64_t r8, int64_t r9)",
+    "strings": [],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_140359742 (225 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "5 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "inline_asm",
+      "message": "11 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140359742"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

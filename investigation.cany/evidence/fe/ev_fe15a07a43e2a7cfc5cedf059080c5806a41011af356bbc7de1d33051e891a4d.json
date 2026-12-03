@@ -1,0 +1,45 @@
+{
+  "id": "ev_fe15a07a43e2a7cfc5cedf059080c5806a41011af356bbc7de1d33051e891a4d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14038c63e"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14038c63e",
+    "function": "FUN_14038c63e",
+    "pseudo_code": "\r\nvoid FUN_14038c63e(undefined8 param_1,undefined8 param_2,int *param_3)\r\n\r\n{\r\n  undefined1 local_21;\r\n  char *local_20;\r\n  char *local_18;\r\n  \r\n  if (*param_3 == 6) {\r\n    local_21 = 1;\r\n    local_20 = \"forward\";\r\n    local_18 = \"\";\r\n    FUN_14003693c(param_3,&local_20,&local_21);\r\n    FUN_14035afaa(param_2,local_21);\r\n  }\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14038c63e(undefined8 param_1,undefined8 param_2,int *param_3);"
+  },
+  "summary": "Pseudo-C for FUN_14038c63e from the Deep engine (18 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14038c63e"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

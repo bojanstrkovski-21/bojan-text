@@ -1,0 +1,45 @@
+{
+  "id": "ev_53a2a48ed1b8cc9f85e3ac42a0140826265346dcdf8ee50b6d6b0a8e7d2de897",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14038ae6e"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14038ae6e",
+    "function": "FUN_14038ae6e",
+    "pseudo_code": "\r\nvoid FUN_14038ae6e(longlong *param_1,undefined8 param_2)\r\n\r\n{\r\n  undefined8 uVar1;\r\n  undefined4 uVar2;\r\n  undefined4 uVar3;\r\n  undefined8 uVar4;\r\n  longlong local_70;\r\n  undefined1 local_68 [16];\r\n  undefined1 local_58 [32];\r\n  \r\n  local_70 = *(longlong *)(param_1[1] + 0x128);\r\n  LOCK();\r\n  *(int *)(local_70 + 8) = *(int *)(local_70 + 8) + 1;\r\n  UNLOCK();\r\n  uVar1 = *(undefined8 *)(local_70 + 0x6c8);\r\n  uVar4 = (**(code **)(*param_1 + 8))();\r\n  FUN_1403934e4(local_58,uVar4,param_2);\r\n  FUN_1401122b8(local_68,local_58);\r\n  FUN_140348636(uVar1,local_68);\r\n  FUN_14002e7ec(local_58);\r\n  (**(code **)(*param_1 + 0x58))(param_1,&local_70,param_2);\r\n  uVar1 = *(undefined8 *)(local_70 + 0x6c8);\r\n  uVar2 = (**(code **)(*param_1 + 0x60))(param_1);\r\n  uVar3 = (**(code **)(*param_1 + 0x68))(param_1);\r\n  FUN_140348a72(uVar1,local_70,uVar3,uVar2);\r\n  FUN_14013e48c(param_1[1]);\r\n  FUN_14003191a(&local_70);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14038ae6e(longlong *param_1,undefined8 param_2);"
+  },
+  "summary": "Pseudo-C for FUN_14038ae6e from the Deep engine (32 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14038ae6e"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

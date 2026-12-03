@@ -1,0 +1,137 @@
+{
+  "id": "ev_c931420ba9c852cc03af63d56b8f43374c79bfdf67581d6ff088329ee30ecc3d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14034676c"
+  },
+  "result": {
+    "calls": [
+      "sub_14002e47e",
+      "sub_14002e71c",
+      "sub_14002e7ec",
+      "sub_14002e81f",
+      "sub_14002e9b1",
+      "sub_14002f2b2",
+      "sub_140030733",
+      "sub_14003075a",
+      "sub_140031560",
+      "sub_14003191a",
+      "sub_140032302",
+      "sub_140032338",
+      "sub_140033076",
+      "sub_14003520a",
+      "sub_140035269",
+      "sub_14003af90",
+      "sub_140040806",
+      "sub_140041436",
+      "sub_140053fa5",
+      "sub_140065650",
+      "sub_14009955e",
+      "sub_1401021ca",
+      "sub_14010c480",
+      "sub_14010e378",
+      "sub_1401122b8",
+      "sub_1401153a2",
+      "sub_140189c8e",
+      "sub_1402fa79c",
+      "sub_1402fa9fe",
+      "sub_14032e2ca",
+      "sub_14033c1ea",
+      "sub_14034413c",
+      "sub_140347492",
+      "sub_14034ea4a",
+      "sub_14035467c",
+      "sub_1404bce50",
+      "sub_1404bd8f0"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x14034676c",
+    "function": "sub_14034676c",
+    "gotos": 5,
+    "inline_asm": 22,
+    "pseudo_code": "int64_t sub_14034676c(int64_t rcx)\n{\n    __asm(\"movaps [rsp+0x310], xmm6\");\n    r12 = rcx;\n    __asm(\"xorps xmm6, xmm6\");\n    rsi = &stack_130;\n    __asm(\"movaps [rsi], xmm6\");\n    rax = \"syntax\";\n    rdx = &stack_300;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b3d3a;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032302(*(uint64_t*)(rcx + 0x2b8), rdx, rsi);\n    rax = *(uint64_t*)(rsi + 8);\n    if (rax > *(uint64_t*)(rsi) /* unsigned */) {\n        if (*(uint8_t*)(r12 + 0x2b3) == 0) {\n            __asm(\"movaps xmm0, [rsp+0x130]\");\n            r8 = &stack_150;\n            __asm(\"movaps [r8], xmm0\");\n            rsi = &stack_70;\n            sub_14034413c(*(uint64_t*)(r12 + 0x258), rsi);\n            rcx = *(uint64_t*)(r12 + 0x2f8);\n            rax = *(uint64_t*)(rsi);\n            if (rax != *(uint64_t*)(rcx + 0x30)) {\n                stack_70 &= 0;\n                rdx = &stack_110;\n                *(uint64_t*)(rdx) = rax;\n                stack_a8 &= 0;\n                sub_1404bd8f0();\n                rax = *(uint64_t*)(r12 + 0x2c0);\n                rcx = *(uint64_t*)(r12 + 0x2c8);\n                while (true) {\n                    if (rax == rcx) {\n                        break;\n                    } else {\n                        rdx = *(uint64_t*)(rax);\n                        rdx = *(uint64_t*)(rdx + 0x6c0);\n                        r8 = *(uint64_t*)(rdx + 0x18);\n                        if (r8 != *(uint64_t*)(rdx + 0x20)) {\n                            *(uint64_t*)(rdx + 0x20) = r8;\n                        }\n                        rax += 8;\n                        continue;\n                    }\n                    break;\n                }\n                sub_140347492(r12);\n                sub_14009955e(&stack_a8);\n            }\n            sub_14009955e(&stack_70);\n        }\n    }\n    r8 = &stack_110;\n    *(uint64_t*)(r8 + 16) &= 0;\n    __asm(\"movaps [r8], xmm6\");\n    *(uint64_t*)(r8 + 0x18) = 15;\n    rax = \"fallback_encoding\";\n    rdx = &stack_2f0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bd91f;\n    *(uint64_t*)(rdx + 8) = rax;\n    rax = sub_140033076(*(uint64_t*)(r12 + 0x2b8));\n    if (al != 0) {\n        rsi = &stack_2e0;\n        sub_1401122b8(rsi, &stack_110);\n        rax = sub_1401153a2(rsi);\n        *(uint32_t*)(r12 + 0x2a0) = eax;\n    }\n    __asm(\"xorps xmm0, xmm0\");\n    r8 = &stack_70;\n    *(uint64_t*)(r8 + 16) &= 0;\n    __asm(\"movaps [r8], xmm0\");\n    *(uint64_t*)(r8 + 0x18) = 3;\n    rax = \"word_\";\n    rdx = &stack_2d0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b6456;\n    *(uint64_t*)(rdx + 8) = rax;\n    rax = sub_14034ea4a(*(uint64_t*)(r12 + 0x2b8));\n    if (al != 0) {\n        sub_140065650(r12 + 0x300, &stack_70);\n    }\n    rax = \"sub_\";\n    rdx = &stack_2c0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b6456;\n    *(uint64_t*)(rdx + 8) = rax;\n    rax = sub_14034ea4a(*(uint64_t*)(r12 + 0x2b8), rdx, &stack_70);\n    if (al != 0) {\n        sub_140065650(r12 + 0x320, &stack_70);\n    }\n    __asm(\"xorps xmm6, xmm6\");\n    r8 = &stack_f0;\n    *(uint64_t*)(r8 + 16) &= 0;\n    __asm(\"movaps [r8], xmm6\");\n    *(uint64_t*)(r8 + 0x18) = 15;\n    rax = \"spelling_selector\";\n    rdx = &stack_2b0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b7d6b;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140033076(*(uint64_t*)(r12 + 0x2b8));\n    rsi = &stack_27;\n    *(uint8_t*)(rsi) = 0;\n    rax = \"spell_check\";\n    rdx = &stack_2a0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bc76d;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, rsi);\n    if (*(uint8_t*)(rsi) != 1) {\nlabel_140346af9:\n        rsi = &stack_d0;\n        __asm(\"movaps [rsi], xmm6\");\n        *(uint64_t*)(rsi + 16) &= 0;\n        sub_1404bce50(*(uint64_t*)(r12 + 0x2f8), rsi, &stack_f0);\n        sub_14035467c(rsi);\n    } else {\n        if (*(uint64_t*)(r12 + 0x268) == 0) {\n            goto label_140346af9;\n        } else {\n            sub_14002e47e(&stack_d0, \"Packages/Language - English/en_US.dic\");\n            r8 = &stack_30;\n            *(uint64_t*)(r8 + 16) &= 0;\n            __asm(\"xorps xmm6, xmm6\");\n            __asm(\"movaps [r8], xmm6\");\n            rsi = \"dictionary\";\n            rdx = &stack_290;\n            *(uint64_t*)(rdx) = rsi;\n            rdi = &data_1406b31b8;\n            *(uint64_t*)(rdx + 8) = rdi;\n            rax = sub_1401021ca(*(uint64_t*)(r12 + 0x2b8));\n            if (al == 0) {\n                rdx = &stack_280;\n                *(uint64_t*)(rdx) = rsi;\n                *(uint64_t*)(rdx + 8) = rdi;\n                rsi = &stack_d0;\n                sub_140033076(*(uint64_t*)(r12 + 0x2b8), rdx, rsi);\n                rbx = &stack_b0;\n                sub_14002f2b2(rbx, rsi);\n                rdi = stack_30;\n                rax = stack_40;\n                rax -= rdi;\n                if (rax > 0x1f /* unsigned */) {\n                    r8 = stack_38;\n                    rsi = r8;\n                    rsi -= rdi;\n                    if (rsi == 0) {\n                        rsi >>= 5;\n                        while (true) {\n                            if (rdi == r8) {\n                                break;\n                            } else {\n                                sub_14002e71c(rdi, rbx);\n                                rdi += 0x20;\n                                rbx += 0x20;\n                                r8 = stack_38;\n                                continue;\n                            }\n                            break;\n                        }\n                        edx = 1;\n                        rdx -= rsi;\n                        r9 = &stack_30;\n                        rcx = rbx;\nlabel_140346ba7:\n                        rax = sub_140035269();\n                        rdi = rax;\n                    } else {\n                        esi = 0;\n                        while (true) {\n                            if (rsi == 0x20) {\n                                break;\n                            } else {\n                                rdx = rsp + rsi;\n                                rdx += 0xb0;\n                                sub_14002e71c(rdi + rsi);\n                                rsi += 0x20;\n                                continue;\n                            }\n                            break;\n                        }\n                        rdi += 0x20;\n                        r8 = &stack_30;\n                        sub_140030733(rdi, *(uint64_t*)(r8 + 8));\n                    }\n                } else {\n                    rsi = &stack_30;\n                    sub_14003520a(rsi, 1);\n                    r8 = *(uint64_t*)(rsi);\n                    rcx = &stack_b0;\n                    edx = 1;\n                    r9 = rsi;\n                    goto label_140346ba7;\n                }\n                stack_38 = rdi;\n                sub_14002e7ec(&stack_b0);\n            }\n            __asm(\"movaps [rsp+0x50], xmm6\");\n            stack_60 &= 0;\n            rdi = stack_30;\n            r14 = stack_38;\n            r15d = 0;\n            rbx = &stack_b0;\n            r13 = &stack_28;\n            stack_a0 = r12;\n            stack_98 = r14;\n            while (true) {\n                if (rdi == r14) {\n                    break;\n                } else {\n                    rsi = *(uint64_t*)(r12 + 0x268);\n                    sub_14010e378(rbx, rdi);\n                    sub_14032e2ca(rsi, r13, rbx);\n                    sub_14002e7ec(rbx);\n                    rax = stack_28;\n                    if (rax != 0) {\n                        if (r15 == stack_60) {\n                            r13 = stack_50;\n                            rax = rbp;\n                            rax >>= 3;\n                            r14 = rax + 1;\n                            r12 = rax;\n                            r12 >>= 1;\n                            rdx = 0x1fffffffffffffff;\n                            rcx = rdx;\n                            rcx -= r12;\n                            r12 += rax;\n                            r12 = r14;\n                            r12 = rdx;\n                            rax = sub_140031560(r12);\n                            rax = sub_14002e9b1(rax);\n                            rsi = rax;\n                            rax = stack_28;\n                            *(uint64_t*)(rsi + rbp) = rax;\n                            stack_28 &= 0;\n                            sub_14033c1ea(r13, r15, rsi);\n                            if (r13 != 0) {\n                                sub_140053fa5(r13, r15);\n                                sub_14002e81f(r13, rbp);\n                            }\n                            stack_50 = rsi;\n                            r15 = rsi + r14 * 8;\n                            stack_58 = r15;\n                            rax = rsi + r12 * 8;\n                            stack_60 = rax;\n                            r12 = stack_a0;\n                            r14 = stack_98;\n                            r13 = &stack_28;\n                        } else {\n                            *(uint64_t*)(r15) = rax;\n                            stack_28 &= 0;\n                            r15 = stack_58;\n                            r15 += 8;\n                            stack_58 = r15;\n                        }\n                    }\n                    sub_14003191a(r13);\n                    rdi += 0x20;\n                    continue;\n                }\n                break;\n            }\n            rsi = &stack_50;\n            sub_1404bce50(*(uint64_t*)(r12 + 0x2f8), rsi, &stack_f0);\n            sub_14035467c(rsi);\n            sub_14003075a(&stack_30);\n            sub_14002e7ec(&stack_d0);\n        }\n    }\n    rbx = &stack_50;\n    *(uint8_t*)(rbx) = 1;\n    ebp = 0;\n    r15 = &stack_28;\n    *(uint8_t*)(r15) = bpl;\n    r14 = &stack_26;\n    *(uint8_t*)(r14) = bpl;\n    rdi = &stack_25;\n    *(uint8_t*)(rdi) = bpl;\n    rax = \"match_brackets_parens\";\n    rdx = &stack_270;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b6aa7;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, rbx);\n    rax = \"match_brackets_\";\n    rdx = &stack_260;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bee4a;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r15);\n    rax = \"match_brackets_braces\";\n    rdx = &stack_250;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b76fd;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r14);\n    rax = \"match_brackets_angle\";\n    rdx = &stack_240;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406c0183;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, rdi);\n    eax = *(uint8_t*)(rbx);\n    ecx = *(uint8_t*)(r15);\n    eax = rax + rcx * 2;\n    ecx = *(uint8_t*)(r14);\n    eax = rax + rcx * 4;\n    ecx = *(uint8_t*)(rdi);\n    eax = rax + rcx * 8;\n    *(uint32_t*)(r12 + 0x81c) = eax;\n    rax = \"auto_indent\";\n    rdx = &stack_230;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b4f06;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x340);\n    rax = \"smart_indent\";\n    rdx = &stack_220;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b4efa;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x341);\n    rax = \"indent_to_bracket\";\n    rdx = &stack_210;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b56dd;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x342);\n    rax = \"trim_automatic_white_space\";\n    rdx = &stack_200;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406c1229;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x343);\n    rax = \"translate_tabs_to_spaces\";\n    rdx = &stack_1f0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b77a0;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x344);\n    rax = \"use_tab_\";\n    rdx = &stack_1e0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b67b9;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x345);\n    rax = \"tab_size\";\n    rdx = &stack_1d0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bdf8d;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140040806(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x34c);\n    eax = *(uint32_t*)(r12 + 0x34c);\n    ecx = 0x400;\n    ecx = eax;\n    eax = 1;\n    eax = ecx;\n    *(uint32_t*)(r12 + 0x34c) = eax;\n    __asm(\"xorps xmm6, xmm6\");\n    rsi = &stack_d0;\n    *(uint64_t*)(rsi + 16) &= 0;\n    __asm(\"movaps [rsi], xmm6\");\n    *(uint64_t*)(rsi + 0x18) = 15;\n    rax = \"default_line_ending\";\n    rdx = &stack_1c0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bda2a;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140033076(*(uint64_t*)(r12 + 0x2b8), rdx, rsi);\n    rdi = &stack_24;\n    *(uint8_t*)(rdi) = bpl;\n    rbx = &stack_1b0;\n    sub_1401122b8(rbx, rsi);\n    sub_14010c480(rbx, rdi);\n    rax = *(uint64_t*)(r12 + 0x2f8);\n    if (*(uint8_t*)(rax + 0x191) == 1) {\n        cl = stack_24;\n        *(uint8_t*)(rax + 0x190) = cl;\n    }\n    rsi = &stack_b0;\n    *(uint64_t*)(rsi + 16) &= 0;\n    __asm(\"movaps [rsi], xmm6\");\n    *(uint64_t*)(rsi + 0x18) = 15;\n    rax = \"default_encoding\";\n    rdx = &stack_1a0;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bd8e4;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140033076(*(uint64_t*)(r12 + 0x2b8), rdx, rsi);\n    rdi = &stack_190;\n    sub_1401122b8(rdi, rsi);\n    rax = sub_1401153a2(rdi);\n    rcx = *(uint64_t*)(r12 + 0x2f8);\n    *(uint32_t*)(rcx + 0x198) = eax;\n    *(uint8_t*)(r12 + 0x346) = 0;\n    rax = \"trim_trailing_white_space_on_save\";\n    rdx = &stack_30;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406be1be;\n    *(uint64_t*)(rdx + 8) = rax;\n    rax = sub_140189c8e(*(uint64_t*)(r12 + 0x2b8));\n    if (rax != 0) {\n        rdi = rax;\n        eax = *(uint32_t*)(rax);\n        if (eax == 4) {\n            rdi += 8;\n            rax = sub_14003af90(rdi, \"none\");\n            if (al == 0) {\n                rax = sub_14003af90(rdi, \"all\");\n                cl = 1;\n                if (al != 0) {\nlabel_140347157:\n                    *(uint8_t*)(r12 + 0x346) = cl;\n                } else {\n                    rax = sub_14003af90(rdi, \"not_on_caret\");\n                    cl = 2;\n                    if (al != 0) {\n                        goto label_140347157;\n                    }\n                }\n            } else {\n                ecx = 0;\n                goto label_140347157;\n            }\n        } else {\n            if (eax == 2) {\n                cl = *(uint8_t*)(rdi + 8);\n                goto label_140347157;\n            }\n        }\n    }\n    *(uint8_t*)(r12 + 0x347) = 1;\n    rax = \"trim_only_modified_white_space\";\n    rdx = &stack_180;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406c120e;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x347);\n    *(uint8_t*)(r12 + 0x348) = 0;\n    rax = \"ensure_newline_at_eof_on_save\";\n    rdx = &stack_170;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406be19c;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032338(*(uint64_t*)(r12 + 0x2b8), rdx, r12 + 0x348);\n    __asm(\"xorps xmm0, xmm0\");\n    rsi = &stack_30;\n    __asm(\"movaps [rsi], xmm0\");\n    rax = \"fold_style\";\n    rdx = &stack_160;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406bfc52;\n    *(uint64_t*)(rdx + 8) = rax;\n    sub_140032302(*(uint64_t*)(r12 + 0x2b8), rdx, rsi);\n    rdi = *(uint64_t*)(r12 + 0x250);\n    __asm(\"movaps xmm0, [rsi]\");\n    rcx = &stack_140;\n    __asm(\"movaps [rcx], xmm0\");\n    rax = sub_1402fa79c();\n    sub_1402fa9fe(rdi, eax);\n    sub_14002e7ec(&stack_b0);\n    sub_14002e7ec(&stack_d0);\n    sub_14002e7ec(&stack_f0);\n    sub_140041436(&stack_70);\n    sub_14002e7ec(&stack_110);\n    __asm(\"movaps xmm6, [rsp+0x310]\");\n    return rax;\n}\n",
+    "signature": "int64_t sub_14034676c(int64_t rcx)",
+    "strings": [
+      "syntax",
+      "fallback_encoding",
+      "word_",
+      "sub_",
+      "spelling_selector",
+      "spell_check",
+      "Packages/Language - English/en_US.dic",
+      "dictionary",
+      "match_brackets_parens",
+      "match_brackets_",
+      "match_brackets_braces",
+      "match_brackets_angle",
+      "auto_indent",
+      "smart_indent",
+      "indent_to_bracket",
+      "trim_automatic_white_space",
+      "translate_tabs_to_spaces",
+      "use_tab_",
+      "tab_size",
+      "default_line_ending",
+      "default_encoding",
+      "trim_trailing_white_space_on_save",
+      "none",
+      "all",
+      "not_on_caret",
+      "trim_only_modified_white_space",
+      "ensure_newline_at_eof_on_save",
+      "fold_style"
+    ],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_14034676c (469 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "5 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "inline_asm",
+      "message": "22 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14034676c"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ev_5865100d7c59793aa05a2a864b048b72d5771749b3bf4f1c26655d03a8f160dc",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14034b6b6"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14034b6b6",
+    "function": "FUN_14034b6b6",
+    "pseudo_code": "\r\nvoid FUN_14034b6b6(longlong param_1,undefined8 param_2)\r\n\r\n{\r\n  char cVar1;\r\n  int iVar2;\r\n  \r\n  if ((*(char *)(param_1 + 0x2b0) != '\\0') || ((*(byte *)(param_1 + 0x2a4) & 1) != 0)) {\r\n    return;\r\n  }\r\n  if (*(longlong *)(param_1 + 0x418) != *(longlong *)(param_1 + 0x420)) {\r\n    FUN_14034b564(param_1);\r\n  }\r\n  cVar1 = FUN_14034b8be(param_1,param_1 + 0x3f8,param_1 + 0x438,param_2);\r\n  iVar2 = (int)((ulonglong)(*(longlong *)(param_1 + 0x400) - *(longlong *)(param_1 + 0x3f8)) >> 3);\r\n  if (iVar2 < *(int *)(param_1 + 0x4f0)) {\r\n    *(undefined4 *)(param_1 + 0x4f0) = 0xffffffff;\r\n  }\r\n  if (iVar2 < *(int *)(param_1 + 0x4f4)) {\r\n    *(undefined4 *)(param_1 + 0x4f4) = 0xffffffff;\r\n  }\r\n  if (cVar1 == '\\0') goto LAB_14034b783;\r\n  if (*(longlong *)(param_1 + 0x290) == 0) {\r\n    param_2 = 0;\r\n    if ((*(char *)(param_1 + 0x2b4) != '\\x01') ||\r\n       (param_2 = 0, 0x100000 < *(ulonglong *)(param_1 + 0x488))) goto LAB_14034b783;\r\nLAB_14034b779:\r\n    FUN_140347492(param_1);\r\n  }\r\n  else if (*(ulonglong *)(param_1 + 0x488) < 0x100001) goto LAB_14034b779;\r\n  param_2 = 0;\r\nLAB_14034b783:\r\n  FUN_1403491f8(param_1,param_2);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14034b6b6(longlong param_1,undefined8 param_2);"
+  },
+  "summary": "Pseudo-C for FUN_14034b6b6 from the Deep engine (36 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14034b6b6"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

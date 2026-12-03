@@ -1,0 +1,97 @@
+{
+  "id": "ev_97913448ffd926d7232bef5c5141935e46a3fa8feb5c2df908b250a096536a7f",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14038b692"
+  },
+  "result": {
+    "calls": [
+      "*(uint64_t*)(rax + 0x208",
+      "sub_14003191a",
+      "sub_140032338",
+      "sub_140036761",
+      "sub_14003693c",
+      "sub_140112953",
+      "sub_1403596d7",
+      "sub_14035abd2",
+      "sub_1403a0534"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x14038b692",
+    "function": "sub_14038b692",
+    "gotos": 2,
+    "inline_asm": 2,
+    "pseudo_code": "int64_t sub_14038b692(int64_t rcx, int64_t rdx)\n{\n    rsi = rdx;\n    rdi = rcx;\n    __asm(\"xorps xmm0, xmm0\");\n    r8 = &stack_30;\n    __asm(\"movaps [r8], xmm0\");\n    rax = &data_1406b35d9;\n    rdx = &stack_138;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b35db;\n    *(uint64_t*)(rdx + 8) = rax;\n    rax = sub_140036761(rsi);\n    if (al == 0) {\nlabel_14038b842:\n        esi = 0;\n    } else {\n        rax = \"forward\";\n        rdx = &stack_128;\n        *(uint64_t*)(rdx) = rax;\n        rax = &data_1406c1539;\n        *(uint64_t*)(rdx + 8) = rax;\n        rax = sub_14003693c(rsi, rdx, &stack_2f);\n        if (al == 0) {\n            goto label_14038b842;\n        } else {\n            r8 = &stack_2e;\n            *(uint8_t*)(r8) = 0;\n            rax = *(uint64_t*)(rdi + 8);\n            rax = *(uint64_t*)(rax + 0x128);\n            rsi = &stack_48;\n            *(uint64_t*)(rsi) = rax;\n            *(uint32_t*)(rax + 8)++;\n            rax = *(uint64_t*)(rsi);\n            rax = \"is_widget\";\n            rdx = &stack_118;\n            *(uint64_t*)(rdx) = rax;\n            rax = &data_1406b57c5;\n            *(uint64_t*)(rdx + 8) = rax;\n            sub_140032338(*(uint64_t*)(rax + 0x6e8));\n            sub_14003191a(rsi);\n            rax = \"lines\";\n            *(uint64_t*)(rsi) = rax;\n            rax = &data_1406b7336;\n            *(uint64_t*)(rsi + 8) = rax;\n            rax = sub_140112953(&stack_30, &stack_48);\n            if (al == 0) {\n                rax = \"characters\";\n                rdx = &stack_48;\n                *(uint64_t*)(rdx) = rax;\n                rax = &data_1406b64df;\n                *(uint64_t*)(rdx + 8) = rax;\n                rax = sub_140112953(&stack_30);\n                if (al == 0) {\n                    rax = \"stops\";\n                    rdx = &stack_48;\n                    *(uint64_t*)(rdx) = rax;\n                    rax = &data_1406b67b9;\n                    *(uint64_t*)(rdx + 8) = rax;\n                    rax = sub_140112953(&stack_30);\n                    sil = 1;\n                    if (al == 0) {\n                        rax = \"words\";\n                        rdx = &stack_58;\n                        *(uint64_t*)(rdx) = rax;\n                        rax = &data_1406b7834;\n                        *(uint64_t*)(rdx + 8) = rax;\n                        rax = sub_140112953(&stack_30);\n                        if (al == 0) {\n                            rax = \"wordends\";\n                            rdx = &stack_f8;\n                            *(uint64_t*)(rdx) = rax;\n                            rax = &data_1406b7874;\n                            *(uint64_t*)(rdx + 8) = rax;\n                            rax = sub_140112953(&stack_30);\n                            if (al == 0) {\n                                rax = \"word_ends\";\n                                rdx = &stack_e8;\n                                *(uint64_t*)(rdx) = rax;\n                                rax = &data_1406b7881;\n                                *(uint64_t*)(rdx + 8) = rax;\n                                rax = sub_140112953(&stack_30);\n                                if (al == 0) {\n                                    rax = \"wordboundaries\";\n                                    rdx = &stack_d8;\n                                    *(uint64_t*)(rdx) = rax;\n                                    rax = &data_1406b75d8;\n                                    *(uint64_t*)(rdx + 8) = rax;\n                                    rax = sub_140112953(&stack_30);\n                                    if (al == 0) {\n                                        rax = \"word_boundaries\";\n                                        rdx = &stack_c8;\n                                        *(uint64_t*)(rdx) = rax;\n                                        rax = &data_1406b75fb;\n                                        *(uint64_t*)(rdx + 8) = rax;\n                                        rax = sub_140112953(&stack_30);\n                                        if (al == 0) {\n                                            rax = \"subwords\";\n                                            rdx = &stack_b8;\n                                            *(uint64_t*)(rdx) = rax;\n                                            rax = &data_1406b77e0;\n                                            *(uint64_t*)(rdx + 8) = rax;\n                                            rax = sub_140112953(&stack_30);\n                                            if (al == 0) {\n                                                rax = \"sub\";\n                                                rdx = &stack_a8;\n                                                *(uint64_t*)(rdx) = rax;\n                                                rax = &data_1406b7881;\n                                                *(uint64_t*)(rdx + 8) = rax;\n                                                rax = sub_140112953(&stack_30);\n                                                if (al == 0) {\n                                                    rax = \"sub\";\n                                                    rdx = &stack_98;\n                                                    *(uint64_t*)(rdx) = rax;\n                                                    rax = &data_1406b75fb;\n                                                    *(uint64_t*)(rdx + 8) = rax;\n                                                    rax = sub_140112953(&stack_30);\n                                                    if (al == 0) {\n                                                        rax = \"line_boundaries\";\n                                                        rdx = &stack_88;\n                                                        *(uint64_t*)(rdx) = rax;\n                                                        rax = &data_1406b75e8;\n                                                        *(uint64_t*)(rdx + 8) = rax;\n                                                        rax = sub_140112953(&stack_30);\n                                                        if (al == 0) {\n                                                            rax = \"wholelines\";\n                                                            rdx = &stack_78;\n                                                            *(uint64_t*)(rdx) = rax;\n                                                            rax = &data_1406b7288;\n                                                            *(uint64_t*)(rdx + 8) = rax;\n                                                            rax = sub_140112953(&stack_30);\n                                                            if (al == 0) {\n                                                                rax = \"pages\";\n                                                                rdx = &stack_68;\n                                                                *(uint64_t*)(rdx) = rax;\n                                                                rax = &data_1406b761d;\n                                                                *(uint64_t*)(rdx + 8) = rax;\n                                                                rax = sub_140112953(&stack_30);\n                                                                esi = eax;\n                                                            }\n                                                        }\n                                                    }\n                                                }\n                                            }\n                                        }\n                                    }\n                                }\n                            }\n                        }\n                    }\n                } else {\n                    sil = 1;\n                    if (stack_2e == 1) {\n                        dl = stack_2f;\n                        rax = *(uint64_t*)(rdi + 8);\n                        rax = *(uint64_t*)(rax + 0x128);\n                        stack_48 = rax;\n                        if (rax != 0) {\n                            *(uint32_t*)(rax + 8)++;\n                        }\n                        rdi = &stack_48;\n                        rax = sub_1403596d7(rdi);\n                        esi = eax;\n                        rcx = rdi;\nlabel_14038b8b1:\n                        sub_14003191a();\n                    }\n                }\n            } else {\n                r8 = &stack_58;\n                *(uint8_t*)(r8) = 0;\n                rax = *(uint64_t*)(rdi + 8);\n                rax = *(uint64_t*)(rax + 0x128);\n                rsi = &stack_48;\n                *(uint64_t*)(rsi) = rax;\n                *(uint32_t*)(rax + 8)++;\n                rax = *(uint64_t*)(rsi);\n                rax = \"move_to_limit_on_up_down\";\n                rdx = &stack_108;\n                *(uint64_t*)(rdx) = rax;\n                rax = &data_1406b9f47;\n                *(uint64_t*)(rdx + 8) = rax;\n                sub_140032338(*(uint64_t*)(rax + 0x6e8));\n                sub_14003191a(rsi);\n                sil = 1;\n                if (stack_2e == 1) {\n                    rax = sub_1403a0534(*(uint64_t*)(rdi + 16));\n                    if (al == 0) {\n                        r9l = stack_58;\n                        dl = stack_2f;\n                        rax = *(uint64_t*)(rdi + 8);\n                        rax = *(uint64_t*)(rax + 0x128);\n                        stack_48 = rax;\n                        if (rax != 0) {\n                            *(uint32_t*)(rax + 8)++;\n                        }\n                        esi = 0;\n                        rax = sub_14035abd2(&stack_48, rdx, 0);\n                        if (al != 0) {\n                            rcx = *(uint64_t*)(rdi + 16);\n                            rax = *(uint64_t*)(rcx);\n                            rax = (**(uint64_t*)(rax + 0x208))();\n                            esi = eax;\n                        }\n                        rcx = &stack_48;\n                        goto label_14038b8b1;\n                    }\n                }\n            }\n        }\n    }\n    eax = esi;\n    return rax;\n}\n",
+    "signature": "int64_t sub_14038b692(int64_t rcx, int64_t rdx)",
+    "strings": [
+      "forward",
+      "is_widget",
+      "lines",
+      "move_to_limit_on_up_down",
+      "characters",
+      "stops",
+      "words",
+      "wordends",
+      "word_ends",
+      "wordboundaries",
+      "word_boundaries",
+      "subwords",
+      "sub",
+      "line_boundaries",
+      "wholelines",
+      "pages"
+    ],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_14038b692 (214 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "2 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "inline_asm",
+      "message": "2 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14038b692"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

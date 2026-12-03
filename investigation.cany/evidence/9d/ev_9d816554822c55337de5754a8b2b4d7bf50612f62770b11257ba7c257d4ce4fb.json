@@ -1,0 +1,78 @@
+{
+  "id": "ev_9d816554822c55337de5754a8b2b4d7bf50612f62770b11257ba7c257d4ce4fb",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14035fc1e"
+  },
+  "result": {
+    "calls": [
+      "sub_140035790",
+      "sub_14004cc10",
+      "sub_140088d6e",
+      "sub_140088da8",
+      "sub_1403522e9",
+      "sub_14035590c",
+      "sub_140357d04",
+      "sub_140363e4a",
+      "sub_1404aeb00"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x14035fc1e",
+    "function": "sub_14035fc1e",
+    "gotos": 0,
+    "inline_asm": 9,
+    "pseudo_code": "int64_t sub_14035fc1e(int64_t rcx)\n{\n    rsi = rcx;\n    r8d = 0x6c8;\n    r8 += *(uint64_t*)(rcx);\n    rax = \"split_selection_into_lines\";\n    rdx = &stack_b8;\n    *(uint64_t*)(rdx) = rax;\n    rax = &data_1406b731e;\n    *(uint64_t*)(rdx + 8) = rax;\n    stack_20 = 0;\n    sub_140088d6e(&stack_a8, rdx, r8, 1);\n    __asm(\"xorps xmm0, xmm0\");\n    __asm(\"movups [rsp+0x3c], xmm0\");\n    __asm(\"movaps [rsp+0x30], xmm0\");\n    rax = *(uint64_t*)(rsi);\n    r13 = *(uint64_t*)(rax + 0x720);\n    rcx = *(uint64_t*)(r13 + 0x20);\n    r14d = 8;\n    r12 = -1;\n    ebx = 0x18;\n    while (true) {\n        rax = *(uint64_t*)(r13 + 0x28);\n        rax -= rcx;\n        __asm(\"cqo\");\n        __asm(\"idiv rbx\");\n        rdi = rax;\n        r12++;\n        if (r12 >= rax /* unsigned */) {\n            break;\n        } else {\n            r15 = r14 + 0x18;\n            rax = *(uint64_t*)(rcx + r14 - 8);\n            rdx = *(uint64_t*)(rcx + r14);\n            sub_14035590c(rsi, rax);\n            rcx = *(uint64_t*)(r13 + 0x20);\n            rdx = *(uint64_t*)(rcx + r14 - 8);\n            r8 = *(uint64_t*)(rcx + r14);\n            r8 = rdx;\n            r14 = r15;\n            if (r8 > rax) break;\n            continue;\n        }\n        break;\n    }\n    ebx = 0;\n    r14d = 0x18;\n    stack_58 = r13;\n    while (true) {\n        rax = *(uint64_t*)(r13 + 0x28);\n        rax -= rcx;\n        __asm(\"cqo\");\n        __asm(\"idiv r14\");\n        if (rbx >= rax /* unsigned */) {\n            break;\n        } else {\n            rax = rbx * 0x18;\n            rcx += rax;\n            if (r12 >= rdi /* unsigned */) {\n                rax = *(uint64_t*)(rcx);\n                r13 = *(uint64_t*)(rcx + 8);\n                rcx = r13;\n                r13 = rax;\n                rax = sub_140363e4a(rax, *(uint64_t*)(rsi));\n                r15 = rax;\n                rax = sub_140363e4a(r13, *(uint64_t*)(rsi));\n                r13 = rax;\n                r14d = 0;\n                while (true) {\n                    if (rbp > r13) {\n                        break;\n                    } else {\n                        rax = sub_140357d04(rsi, rbp);\n                        cl = 1;\n                        rdx = rbp;\n                        if ((al & 1) == 0) {\n                            if ((al & 2) != 0) {\n                                stack_60 = r15;\n                                stack_68 = rbp;\n                                rax = -0x4010000000000000;\n                                stack_70 = rax;\n                                sub_1404aeb00(&stack_30, &stack_60);\n                                ecx = 0;\n                            } else {\n                                ecx = r14d;\n                            }\n                            rdx = r15;\n                        }\n                        rbp++;\n                        r14d = ecx;\n                        r15 = rdx;\n                        continue;\n                    }\n                    break;\n                }\n                if ((r14l & 1) != 0) {\n                    stack_78 = r15;\n                    stack_80 = r13;\n                    rax = -0x4010000000000000;\n                    stack_88 = rax;\n                    sub_1404aeb00(&stack_30, &stack_78);\n                }\n                r13 = stack_58;\n                r14d = 0x18;\n            } else {\n                rax = *(uint64_t*)(rcx + 16);\n                stack_a0 = rax;\n                __asm(\"movups xmm0, [rcx]\");\n                __asm(\"movaps [rsp+0x90], xmm0\");\n                rax = *(uint64_t*)(rsi);\n                sub_1403522e9(*(uint64_t*)(rax + 0x6c8), &stack_90, &stack_30);\n            }\n            rbx++;\n            rcx = *(uint64_t*)(r13 + 0x20);\n            continue;\n        }\n        break;\n    }\n    rax = stack_30;\n    if (rax == stack_38) {\n        rax = *(uint64_t*)(rcx);\n        rcx = *(uint64_t*)(rcx + 8);\n        rcx = rax;\n        rdx = &stack_60;\n        *(uint64_t*)(rdx) = rcx;\n        *(uint64_t*)(rdx + 8) = rcx;\n        rax = -0x4010000000000000;\n        *(uint64_t*)(rdx + 16) = rax;\n        sub_1404aeb00(&stack_30);\n    }\n    rax = *(uint64_t*)(rsi);\n    rcx = *(uint64_t*)(rax + 0x720);\n    rax = *(uint64_t*)(rcx + 0x18);\n    *(uint8_t*)(rax + 0x4dc) = 0;\n    rcx += 0x20;\n    rsi = &stack_30;\n    sub_14004cc10(rcx, rsi);\n    sub_140035790(rsi);\n    sub_140088da8(&stack_a8);\n    return rax;\n}\n",
+    "signature": "int64_t sub_14035fc1e(int64_t rcx)",
+    "strings": [
+      "split_selection_into_lines"
+    ],
+    "structured": true
+  },
+  "summary": "Pseudo-C for sub_14035fc1e (141 lines).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "inline_asm",
+      "message": "9 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14035fc1e"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

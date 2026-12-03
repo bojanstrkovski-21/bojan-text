@@ -1,0 +1,81 @@
+{
+  "id": "ev_557375009ac2a6d4e99da101fb8fa3082d8856c2898ebdf59235ebabcde4d69d",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 200,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "find_under_expand"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1406b9a03",
+        "references": [
+          {
+            "from": "0x140063264",
+            "function": "sub_140062f76"
+          },
+          {
+            "from": "0x14006feb0",
+            "function": "sub_14006fd7c"
+          },
+          {
+            "from": "0x1400f4240",
+            "function": "sub_1400f419d"
+          }
+        ],
+        "section": ".rdata",
+        "text": "find_under_expand_skip"
+      },
+      {
+        "address": "0x1406c18cd",
+        "references": [
+          {
+            "from": "0x14006320e",
+            "function": "sub_140062f76"
+          },
+          {
+            "from": "0x14006fe95",
+            "function": "sub_14006fd7c"
+          },
+          {
+            "from": "0x1400f422d",
+            "function": "sub_1400f419d"
+          }
+        ],
+        "section": ".rdata",
+        "text": "find_under_expand"
+      }
+    ],
+    "total": 2
+  },
+  "summary": "2 strings match \"find_under_expand\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 2,
+    "total": 2
+  },
+  "locations": [],
+  "links": []
+}

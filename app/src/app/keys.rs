@@ -5,6 +5,77 @@ use super::features::BottomPanel;
 use super::*;
 
 impl App {
+    /// Store a shortcut for `id`, taking it away from any other command that used it.
+    fn save_shortcut(&mut self, id: String, text: String) {
+        let clash: Vec<String> = self
+            .commands()
+            .into_iter()
+            .filter(|(_, cid, orig)| *cid != id && self.key_label(cid, orig) == text)
+            .map(|(_, cid, _)| cid.to_string())
+            .collect();
+        for cid in &clash {
+            self.s.key_overrides.retain(|(_, c)| c != cid);
+            self.s.key_overrides.push((String::new(), cid.clone()));
+        }
+        self.s.key_overrides.retain(|(_, c)| c != &id);
+        self.s.key_overrides.push((text.clone(), id));
+        self.key_capture = None;
+        self.key_capture_first = None;
+        let msg = if clash.is_empty() { format!("Shortcut set to {text}") } else { format!("{text} now runs this command. The other command has no shortcut.") };
+        self.status = Some((msg, Instant::now()));
+    }
+
+    /// Preferences is waiting for a new shortcut. Ctrl+K or Ctrl+J waits for a second
+    /// key and stores the pair ("Ctrl+K, Ctrl+U"). Escape cancels. Returns true when
+    /// ordinary shortcuts should not run this frame.
+    fn capture_shortcut(&mut self, ctx: &egui::Context) -> bool {
+        let Some(id) = self.key_capture.clone() else { return false };
+        let pressed = ctx.input(|i| {
+            i.events.iter().find_map(|e| match e {
+                egui::Event::Key { key, pressed: true, repeat: false, modifiers, .. } => Some((*key, *modifiers)),
+                _ => None,
+            })
+        });
+        let Some((key, modifiers)) = pressed else { return true };
+        if key == Key::Escape && modifiers == Modifiers::NONE {
+            self.key_capture = None;
+            self.key_capture_first = None;
+            ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. } | egui::Event::Text(_))));
+            return true;
+        }
+        let name = key.name();
+        if matches!(name, "Alt" | "Ctrl" | "Shift" | "Command" | "Super" | "Meta") {
+            return true;
+        }
+        let text = userkeys::label(&KeyboardShortcut::new(modifiers, key));
+        let starter = self.key_capture_first.is_none() && modifiers == Modifiers::COMMAND && (key == Key::K || key == Key::J);
+        if starter {
+            self.key_capture_first = Some(text);
+            self.status = Some(("Press the second key… Escape cancels.".into(), Instant::now()));
+            ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. } | egui::Event::Text(_))));
+            return true;
+        }
+        let full = match self.key_capture_first.take() {
+            Some(first) => format!("{first}, {text}"),
+            None => text,
+        };
+        self.save_shortcut(id, full);
+        ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. } | egui::Event::Text(_))));
+        true
+    }
+
+    /// Two-step shortcuts saved in Preferences: ("Ctrl+K", second key, command).
+    fn chord_overrides(&self) -> Vec<(KeyboardShortcut, KeyboardShortcut, String)> {
+        self.s
+            .key_overrides
+            .iter()
+            .filter_map(|(k, id)| {
+                let (a, b) = userkeys::parse_pair(k)?;
+                Some((a, b, id.clone()))
+            })
+            .collect()
+    }
+
     pub(super) fn shortcuts(&mut self, ctx: &egui::Context) {
         let sc = |m: Modifiers, k: Key| KeyboardShortcut::new(m, k);
         let n = Modifiers::NONE;
@@ -14,10 +85,79 @@ impl App {
         let cs = Modifiers::COMMAND | Modifiers::SHIFT;
         let as_ = Modifiers::ALT | Modifiers::SHIFT;
         let cas = Modifiers::COMMAND | Modifiers::ALT | Modifiers::SHIFT;
+        // With Shift held, Windows reports the shifted symbol as the key ("!" for Shift+1,
+        // "?" for Shift+/ …). The shortcuts are written the way the original's key map writes
+        // them (Alt+Shift+1, Ctrl+Shift+/), so turn those symbols back into the plain keys.
+        ctx.input_mut(|i| {
+            for e in i.events.iter_mut() {
+                if let egui::Event::Key { key, modifiers, .. } = e {
+                    if modifiers.shift {
+                        *key = match *key {
+                            Key::Exclamationmark => Key::Num1,
+                            Key::Questionmark => Key::Slash,
+                            Key::Plus => Key::Equals,
+                            Key::OpenCurlyBracket => Key::OpenBracket,
+                            Key::CloseCurlyBracket => Key::CloseBracket,
+                            Key::Colon => Key::Semicolon,
+                            Key::Pipe => Key::Backslash,
+                            other => other,
+                        };
+                    }
+                }
+            }
+        });
+        self.soft_track();
+        self.reload_user_keys();
+        self.reload_user_prefs();
+        if self.capture_shortcut(ctx) {
+            return;
+        }
         let editor_focused = self.editor_focus_id().map(|id| ctx.memory(|m| m.has_focus(id))).unwrap_or(false);
 
-        // second key of a Ctrl+K chord (most specific first; Ctrl may stay held or not)
         let mut hits: Vec<String> = Vec::new();
+        let chord_custom = self.chord_overrides();
+        let overridden: std::collections::HashSet<String> = self.s.key_overrides.iter().map(|(_, id)| id.clone()).collect();
+        // second key of a Ctrl+J chord (Selection ▸ Tab Selection: Focus to Left / Right)
+        if let Some(t) = self.chord_j {
+            self.chord_j = None;
+            if t.elapsed().as_secs_f32() <= 2.0 {
+                let first_j = sc(c, Key::J);
+                ctx.input_mut(|i| {
+                    for (a, b, id) in &chord_custom {
+                        if a != &first_j {
+                            continue;
+                        }
+                        let plain = Modifiers { command: false, ctrl: false, mac_cmd: false, ..b.modifiers };
+                        if i.consume_shortcut(b) || i.consume_shortcut(&sc(plain, b.logical_key)) {
+                            hits.push(id.clone());
+                            break;
+                        }
+                    }
+                    if hits.is_empty() {
+                        // Shift is checked first: egui treats extra Shift as a match for the plain key.
+                        for (m, k, id) in [
+                            (cs, Key::ArrowLeft, "tabs_select_left"),
+                            (cs, Key::ArrowRight, "tabs_select_right"),
+                            (c, Key::PageUp, "focus_left"),
+                            (c, Key::PageDown, "focus_right"),
+                            (c, Key::ArrowUp, "tabs_unselect_others"),
+                            (c, Key::ArrowLeft, "tabs_unselect_left"),
+                            (c, Key::ArrowRight, "tabs_unselect_right"),
+                        ] {
+                            if overridden.contains(id) {
+                                continue;
+                            }
+                            let plain = Modifiers { command: false, ctrl: false, mac_cmd: false, ..m };
+                            if i.consume_shortcut(&sc(m, k)) || i.consume_shortcut(&sc(plain, k)) {
+                                hits.push(id.to_string());
+                                break;
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        // second key of a Ctrl+K chord (most specific first; Ctrl may stay held or not)
         if let Some(t) = self.chord_k {
             if t.elapsed().as_secs_f32() > 2.0 {
                 self.chord_k = None;
@@ -32,7 +172,20 @@ impl App {
                     (c, Key::ArrowRight, "focus_group_next"),
                     (c, Key::ArrowLeft, "focus_group_prev"),
                     (c, Key::CloseBracket, "reindent"),
-                    (c, Key::Slash, "noop"),
+                    (c, Key::Slash, "toggle_diff"),
+                    (c, Key::Semicolon, "toggle_diff"),
+                    (c, Key::J, "unfold_all"),
+                    (c, Key::T, "fold_tag"),
+                    (c, Key::Num0, "unfold_all"),
+                    (c, Key::Num1, "fold_level:1"),
+                    (c, Key::Num2, "fold_level:2"),
+                    (c, Key::Num3, "fold_level:3"),
+                    (c, Key::Num4, "fold_level:4"),
+                    (c, Key::Num5, "fold_level:5"),
+                    (c, Key::Num6, "fold_level:6"),
+                    (c, Key::Num7, "fold_level:7"),
+                    (c, Key::Num8, "fold_level:8"),
+                    (c, Key::Num9, "fold_level:9"),
                     (c, Key::Backspace, "del_to_start"),
                     (c, Key::B, "toggle_sidebar"),
                     (c, Key::U, "upper"),
@@ -47,10 +200,25 @@ impl App {
                     (c, Key::C, "scroll_to_sel"),
                     (c, Key::Z, "revert_mod"),
                     (c, Key::V, "paste_history"),
-                    (c, Key::D, "quick_add_next"),
+                    (c, Key::D, "quick_skip_next"),
                 ];
+                let first_k = sc(c, Key::K);
                 ctx.input_mut(|i| {
+                    for (a, b, id) in &chord_custom {
+                        if a != &first_k || self.chord_k.is_none() {
+                            continue;
+                        }
+                        let plain = Modifiers { command: false, ctrl: false, mac_cmd: false, ..b.modifiers };
+                        if i.consume_shortcut(b) || i.consume_shortcut(&sc(plain, b.logical_key)) {
+                            hits.push(id.clone());
+                            self.chord_k = None;
+                            break;
+                        }
+                    }
                     for (m, k, id) in chord {
+                        if self.chord_k.is_none() || overridden.contains(*id) {
+                            continue;
+                        }
                         let plain = Modifiers { command: false, ctrl: false, mac_cmd: false, ..*m };
                         if i.consume_shortcut(&sc(*m, *k)) || i.consume_shortcut(&sc(plain, *k)) {
                             hits.push(id.to_string());
@@ -66,7 +234,14 @@ impl App {
             }
         }
 
-        let list: Vec<(KeyboardShortcut, &str)> = vec![
+        let user: Vec<(KeyboardShortcut, String)> = self.user_keys.clone();
+        let local: Vec<(Option<KeyboardShortcut>, String)> = self
+            .s
+            .key_overrides
+            .iter()
+            .map(|(k, id)| (if k.is_empty() { None } else { userkeys::parse_shortcut(k) }, id.clone()))
+            .collect();
+        let mut list: Vec<(KeyboardShortcut, &str)> = vec![
             // File
             (sc(cs, Key::P), "palette_cmd"),
             (sc(cs, Key::S), "save_as"),
@@ -98,14 +273,33 @@ impl App {
             (sc(a, Key::Q), "wrap_at:0"),
             (sc(c, Key::Space), "complete"),
             (sc(c, Key::F9), "sort_case"),
+            (sc(cs, Key::F6), "prev_misspelling"),
             (sc(n, Key::F9), "sort_lines"),
+            (sc(c, Key::F6), "next_misspelling"),
+            (sc(n, Key::F6), "toggle_spell"),
             // Selection
             (sc(cs, Key::Space), "expand_scope"),
             (sc(a, Key::L), "expand_line_up"),
             (sc(c, Key::L), "expand_line"),
             (sc(c, Key::D), "quick_add_next"),
             (sc(cs, Key::M), "expand_brackets"),
-            (sc(a, Key::C), "color_at_cursor"),
+            (sc(cs, Key::L), "split_lines"),
+            (sc(Modifiers::COMMAND | Modifiers::ALT, Key::ArrowUp), "add_line_prev"),
+            (sc(Modifiers::COMMAND | Modifiers::ALT, Key::ArrowDown), "add_line_next"),
+            // the person's own Sublime keymap (shift+alt+up / shift+alt+down → select_lines)
+            (sc(as_, Key::ArrowUp), "add_line_prev"),
+            (sc(as_, Key::ArrowDown), "add_line_next"),
+            (sc(a, Key::F3), "find_all_under"),
+            (sc(a, Key::F2), "select_all_bookmarks"),
+            (sc(cs, Key::T), "reopen_closed"),
+            (sc(n, Key::F7), "build"),
+            (sc(c, Key::F4), "close"),
+            (sc(as_, Key::O), "switch_header"),
+            (sc(cs, Key::Backspace), "del_to_start"),
+            (sc(cs, Key::Delete), "del_to_end"),
+            (sc(c, Key::Semicolon), "goto_words"),
+            (sc(cs, Key::I), "find"),
+            (sc(cs, Key::F3), "quick_find_prev"),
             // Find
             (sc(cs, Key::F), "find_in_files"),
             (sc(cs, Key::H), "replace_next"),
@@ -123,9 +317,6 @@ impl App {
             (sc(c, Key::Backtick), "console"),
             (sc(s, Key::F11), "distraction_free"),
             (sc(n, Key::F11), "fullscreen"),
-            (sc(a, Key::Z), "toggle_wrap"),
-            (sc(a, Key::M), "md_split"),
-            (sc(a, Key::B), "md_browser"),
             // Goto
             (sc(cs, Key::R), "goto_symbol_project"),
             (sc(c, Key::R), "goto_symbol"),
@@ -178,28 +369,139 @@ impl App {
             (sc(c, Key::Equals), "zoom_in"),
             (sc(c, Key::Plus), "zoom_in"),
             (sc(c, Key::Minus), "zoom_out"),
-            (sc(c, Key::Num0), "font_reset"),
+            (sc(c, Key::Num0), "focus_side_bar"),
+            (sc(c, Key::Num5), "focus_group:5"),
+            (sc(c, Key::Num6), "focus_group:6"),
+            (sc(c, Key::Num7), "focus_group:7"),
+            (sc(c, Key::Num8), "focus_group:8"),
+            (sc(c, Key::Num9), "focus_group:9"),
+            (sc(cs, Key::Num5), "move_group:5"),
+            (sc(cs, Key::Num6), "move_group:6"),
+            (sc(cs, Key::Num7), "move_group:7"),
+            (sc(cs, Key::Num8), "move_group:8"),
+            (sc(cs, Key::Num9), "move_group:9"),
+            (sc(c, Key::U), "soft_undo"),
+            (sc(cs, Key::U), "soft_redo"),
+            (sc(cs, Key::OpenBracket), "fold"),
+            (sc(cs, Key::CloseBracket), "unfold"),
+            (sc(n, Key::Insert), "na:Overwrite mode"),
         ];
-        let tabs_keys = [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8, Key::Num9, Key::Num0];
+        // the person's own Sublime key bindings win over the defaults
+        for (k, id) in &user {
+            list.retain(|(s, _)| s != k);
+            list.push((*k, id.as_str()));
+        }
+        // changes made in Preferences win over both
+        for (k, id) in &local {
+            list.retain(|(_, cmd)| *cmd != id.as_str());
+            if let Some(k) = k {
+                list.retain(|(s, _)| s != k);
+                list.push((*k, id.as_str()));
+            }
+        }
+        // egui ignores extra Shift / Alt when matching, so the most specific shortcut goes first
+        list.sort_by_key(|(k, _)| std::cmp::Reverse(k.modifiers.alt as u8 + k.modifiers.shift as u8 + k.modifiers.command as u8));
+        let tabs_keys = [Key::Num1, Key::Num2, Key::Num3, Key::Num4, Key::Num5, Key::Num6, Key::Num7, Key::Num8];
         let mut tab_hit = None;
+        let mut alt9 = false;
+        let find_focus = self.find.open && !editor_focused && self.palette.is_none();
         let mut start_chord = false;
         let mut escape = false;
         let mut tab_key: Option<bool> = None; // Some(shift)
         let mut enter_key = false;
-        let mut del_word_back = false;
-        ctx.input_mut(|i| {
-            if i.consume_shortcut(&sc(c, Key::K)) {
-                start_chord = true;
+        if editor_focused && self.has_multi() {
+            self.multi_keys(ctx);
+        }
+        // Auto-pair (auto_match_enabled): handled before the text box sees the characters
+        if editor_focused && self.s.auto_match {
+            let typed: Vec<String> = ctx.input(|i| i.events.iter().filter_map(|e| if let egui::Event::Text(t) = e { Some(t.clone()) } else { None }).collect());
+            for t in typed {
+                let mut it = t.chars();
+                let (Some(ch), None) = (it.next(), it.next()) else { continue };
+                if !"\"'()[]{}".contains(ch) {
+                    continue;
+                }
+                let (lo, hi) = self.sel();
+                let op = self.docs.get(self.active).and_then(|d| crate::textops::auto_pair(&d.text, lo, hi, ch));
+                if let Some(o) = op {
+                    ctx.input_mut(|i| {
+                        if let Some(pos) = i.events.iter().position(|e| matches!(e, egui::Event::Text(x) if *x == t)) {
+                            i.events.remove(pos);
+                        }
+                    });
+                    self.edit_active(move |_, _, _| Some(o));
+                    break;
+                }
             }
+        }
+        let pair_bs = if editor_focused && self.s.auto_match {
+            let (lo, hi) = self.sel();
+            self.docs.get(self.active).and_then(|d| crate::textops::pair_backspace(&d.text, lo, hi))
+        } else {
+            None
+        };
+        let mut pair_bs_hit = false;
+        let mut del_word_back = false;
+        let mut start_chord_j = false;
+        let mut suggest_move: Option<i32> = None;
+        let mut word_mv: Option<(bool, bool)> = None;
+        let mut page_mv: Option<(bool, bool)> = None;
+        ctx.input_mut(|i| {
             for (sh, id) in &list {
                 if i.consume_shortcut(sh) {
                     hits.push(id.to_string());
                 }
             }
-            // Alt+1…Alt+0 (after the Alt+Shift layout keys, which must win)
+            if i.consume_shortcut(&sc(c, Key::K)) {
+                start_chord = true;
+            }
+            if i.consume_shortcut(&sc(c, Key::J)) {
+                start_chord_j = true;
+            }
+            if i.consume_shortcut(&sc(a, Key::Num9)) {
+                alt9 = true;
+            }
+            // find panel: Alt+C / R / W toggles, Alt+Enter finds all
+            if find_focus {
+                if i.consume_shortcut(&sc(Modifiers::COMMAND | Modifiers::ALT, Key::Enter)) {
+                    hits.push("replace_all_panel".into());
+                }
+                if i.consume_shortcut(&sc(a, Key::Enter)) {
+                    hits.push("find_all".into());
+                }
+                if i.consume_shortcut(&sc(a, Key::C)) {
+                    hits.push("toggle_case".into());
+                }
+                if i.consume_shortcut(&sc(a, Key::R)) {
+                    hits.push("toggle_regex".into());
+                }
+                if i.consume_shortcut(&sc(a, Key::W)) {
+                    hits.push("toggle_whole".into());
+                }
+            }
+            // Alt+1…Alt+8 (after the Alt+Shift layout keys, which must win)
             for (k, key) in tabs_keys.iter().enumerate() {
                 if i.consume_shortcut(&sc(a, *key)) {
                     tab_hit = Some(k + 1);
+                }
+            }
+            if pair_bs.is_some() && i.consume_key(n, Key::Backspace) {
+                pair_bs_hit = true;
+            }
+            if editor_focused && self.suggest.is_some() {
+                if i.consume_key(n, Key::ArrowDown) {
+                    suggest_move = Some(1);
+                } else if i.consume_key(n, Key::ArrowUp) {
+                    suggest_move = Some(-1);
+                }
+            }
+            if editor_focused && !self.has_multi() {
+                for (key, fwd) in [(Key::ArrowLeft, false), (Key::ArrowRight, true)] {
+                    if i.consume_shortcut(&sc(cs, key)) {
+                        word_mv = Some((fwd, true));
+                    } else if i.consume_shortcut(&sc(c, key)) {
+                        word_mv = Some((fwd, false));
+                    }
                 }
             }
             if editor_focused {
@@ -208,6 +510,13 @@ impl App {
                 }
                 if i.consume_shortcut(&sc(n, Key::Enter)) || i.consume_shortcut(&sc(s, Key::Enter)) {
                     enter_key = true;
+                }
+                for (key, down) in [(Key::PageDown, true), (Key::PageUp, false)] {
+                    if i.consume_shortcut(&sc(s, key)) {
+                        page_mv = Some((down, true));
+                    } else if i.consume_key(n, key) {
+                        page_mv = Some((down, false));
+                    }
                 }
                 if i.consume_shortcut(&sc(s, Key::Tab)) {
                     tab_key = Some(true);
@@ -219,6 +528,9 @@ impl App {
                 escape = true;
             }
         });
+        if start_chord_j {
+            self.chord_j = Some(Instant::now());
+        }
         if start_chord {
             self.chord_k = Some(Instant::now());
             self.log("Ctrl+K was pressed, waiting for the second key…");
@@ -226,18 +538,43 @@ impl App {
         if let Some(t) = tab_hit {
             hits.push(format!("tab:{t}"));
         }
+        if alt9 {
+            hits.push("tab_last".into());
+        }
         if del_word_back {
             hits.push("del_word_back".into());
         }
-        if enter_key {
+        if let Some((down, ext)) = page_mv {
+            self.page_move(down, ext);
+        }
+        if let Some((fwd, ext)) = word_mv {
+            self.word_move(if fwd { crate::multi::Move::WordRight } else { crate::multi::Move::WordLeft }, ext);
+        }
+        if pair_bs_hit {
+            if let Some(o) = pair_bs {
+                self.edit_active(move |_, _, _| Some(o));
+            }
+        }
+        if let Some(dir) = suggest_move {
+            self.move_suggest(dir);
+        }
+        if enter_key && self.suggest.is_some() {
+            self.accept_suggest();
+        } else if enter_key {
             let unit = if self.s.translate_tabs { " ".repeat(self.s.tab_size.max(1)) } else { "\t".to_string() };
             self.edit_active(|t, lo, hi| Some(crate::textops::newline(t, lo, hi, &unit, true)));
         }
         if let Some(shift) = tab_key {
-            self.tab_key(shift);
+            if !shift && self.suggest.is_some() {
+                self.accept_suggest();
+            } else {
+                self.tab_key(shift);
+            }
         }
         if escape {
-            if self.palette.is_some() {
+            if self.suggest.is_some() {
+                self.suggest = None;
+            } else if self.palette.is_some() {
                 self.palette = None;
             } else if self.color_edit.is_some() {
                 self.color_edit = None;

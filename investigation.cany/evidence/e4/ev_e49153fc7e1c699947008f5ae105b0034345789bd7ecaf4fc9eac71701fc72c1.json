@@ -1,0 +1,45 @@
+{
+  "id": "ev_e49153fc7e1c699947008f5ae105b0034345789bd7ecaf4fc9eac71701fc72c1",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x140101e2c"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x140101e2c",
+    "function": "FUN_140101e2c",
+    "pseudo_code": "\r\nvoid FUN_140101e2c(longlong param_1,undefined4 *param_2)\r\n\r\n{\r\n  longlong lVar1;\r\n  undefined8 *puVar2;\r\n  char cVar3;\r\n  undefined8 uVar4;\r\n  undefined8 *puVar5;\r\n  undefined8 *local_398;\r\n  longlong local_390;\r\n  undefined8 local_378;\r\n  undefined8 uStack_370;\r\n  undefined4 local_368;\r\n  undefined4 uStack_364;\r\n  undefined4 uStack_360;\r\n  undefined4 uStack_35c;\r\n  undefined4 local_358;\r\n  undefined4 uStack_354;\r\n  undefined4 uStack_350;\r\n  undefined4 uStack_34c;\r\n  undefined4 local_348;\r\n  undefined4 uStack_344;\r\n  undefined4 uStack_340;\r\n  undefined4 uStack_33c;\r\n  undefined4 local_338;\r\n  undefined4 uStack_334;\r\n  undefined4 uStack_330;\r\n  undefined4 uStack_32c;\r\n  undefined4 local_328;\r\n  undefined4 uStack_324;\r\n  undefined4 uStack_320;\r\n  undefined4 uStack_31c;\r\n  undefined4 local_318;\r\n  undefined4 uStack_314;\r\n  undefined4 uStack_310;\r\n  undefined4 uStack_30c;\r\n  undefined4 local_308;\r\n  undefined4 uStack_304;\r\n  undefined4 uStack_300;\r\n  undefined4 uStack_2fc;\r\n  undefined4 local_2f8;\r\n  undefined4 uStack_2f4;\r\n  undefined4 uStack_2f0;\r\n  undefined4 uStack_2ec;\r\n  undefined1 local_2e0 [16];\r\n  char *local_2d0;\r\n  char *local_2c8;\r\n  undefined1 local_2c0 [16];\r\n  char *local_2b0;\r\n  char *local_2a8;\r\n  undefined *local_2a0;\r\n  undefined *local_298;\r\n  undefined *local_290;\r\n  undefined *local_288;\r\n  char *local_280;\r\n  char *local_278;\r\n  char *local_270;\r\n  char *local_268;\r\n  char *local_260;\r\n  char *local_258;\r\n  undefined8 local_250;\r\n  undefined8 local_248;\r\n  undefined1 *local_240;\r\n  undefined1 local_238 [512];\r\n  \r\n  if (*(int *)(param_1 + 0xe8) == 0) {\r\n    local_2f8 = *param_2;\r\n    uStack_2f4 = param_2[1];\r\n    uStack_2f0 = param_2[2];\r\n    uStack_2ec = param_2[3];\r\n    local_260 = \"*.sublime-keymap\";\r\n    local_258 = \"\";\r\n    cVar3 = FUN_140116a7f(&local_260,0);\r\n    if (cVar3 != '\\0') {\r\n      *(undefined1 *)(param_1 + 0x2a8) = 1;\r\n    }\r\n    local_308 = *param_2;\r\n    uStack_304 = param_2[1];\r\n    uStack_300 = param_2[2];\r\n    uStack_2fc = param_2[3];\r\n    local_270 = \"*.sublime-mousemap\";\r\n    local_268 = \"\";\r\n    cVar3 = FUN_140116a7f(&local_270,0);\r\n    if (cVar3 != '\\0') {\r\n      *(undefined1 *)(param_1 + 0x2a9) = 1;\r\n    }\r\n    local_318 = *param_2;\r\n    uStack_314 = param_2[1];\r\n    uStack_310 = param_2[2];\r\n    uStack_30c = param_2[3];\r\n    local_280 = \"*/Main.sublime-menu\";\r\n    local_278 = \"\";\r\n    cVar3 = FUN_140116a7f(&local_280,0);\r\n    if (cVar3 != '\\0') {\r\n      *(undefined1 *)(param_1 + 0x2aa) = 1;\r\n    }\r\n    local_328 = *param_2;\r\n    uStack_324 = param_2[1];\r\n    uStack_320 = param_2[2];\r\n    uStack_31c = param_2[3];\r\n    local_290 = &DAT_1406bd4f6;\r\n    local_288 = &DAT_1406bd4fb;\r\n    cVar3 = FUN_140116a7f(&local_290,0);\r\n    if (cVar3 != '\\0') {\r\n      local_240 = local_238;\r\n      local_250 = 0;\r\n      local_248 = 0x200;\r\n      local_2a0 = &DAT_1406ccbbb;\r\n      local_298 = &DAT_1406ccbc1;\r\n      FUN_140030fd0(&local_250);\r\n      local_338 = *param_2;\r\n      uStack_334 = param_2[1];\r\n      uStack_330 = param_2[2];\r\n      uStack_32c = param_2[3];\r\n      FUN_140030fd0(&local_250);\r\n      uVar4 = FUN_140030fea(&local_250);\r\n      FUN_1401e3fa0(uVar4,FUN_140102173,0);\r\n      FUN_140112064(&local_250);\r\n    }\r\n    local_378 = 0;\r\n    uStack_370 = 0;\r\n    local_2b0 = \"Default.sublime-theme\";\r\n    local_2a8 = \"\";\r\n    FUN_14017b444(*(undefined8 *)(param_1 + 0x128),&local_378);\r\n    local_348 = *param_2;\r\n    uStack_344 = param_2[1];\r\n    uStack_340 = param_2[2];\r\n    uStack_33c = param_2[3];\r\n    FUN_1401122e2(&local_378,&local_398);\r\n    FUN_14004f52a(&local_250,&DAT_1406ccc54,&local_398);\r\n    FUN_1401122b8(local_2c0,&local_250);\r\n    cVar3 = FUN_140116a7f(local_2c0,0,&local_348);\r\n    FUN_14002e7ec(&local_250);\r\n    FUN_14002e7ec(&local_398);\r\n    if (cVar3 != '\\0') {\r\n      *(undefined1 *)(param_1 + 0x2ab) = 1;\r\n    }\r\n    local_2d0 = \"sublime-file-icons\";\r\n    local_2c8 = \"\";\r\n    local_358 = (undefined4)local_378;\r\n    uStack_354 = local_378._4_4_;\r\n    uStack_350 = (undefined4)uStack_370;\r\n    uStack_34c = uStack_370._4_4_;\r\n    FUN_14010dc44(&local_250);\r\n    local_368 = *param_2;\r\n    uStack_364 = param_2[1];\r\n    uStack_360 = param_2[2];\r\n    uStack_35c = param_2[3];\r\n    FUN_14003d180(&local_398,&DAT_1406ccc54,&local_250);\r\n    FUN_1401122b8(local_2e0,&local_398);\r\n    cVar3 = FUN_140116a7f(local_2e0,0,&local_368);\r\n    FUN_14002e7ec(&local_398);\r\n    if (cVar3 != '\\0') {\r\n      *(undefined1 *)(param_1 + 0x2ab) = 1;\r\n    }\r\n    lVar1 = *(longlong *)(param_1 + 0x158);\r\n    if (lVar1 != 0) {\r\n      puVar5 = *(undefined8 **)(lVar1 + 0x78);\r\n      puVar2 = *(undefined8 **)(lVar1 + 0x80);\r\n      do {\r\n        if (puVar5 == puVar2) goto LAB_140102153;\r\n        local_398 = puVar5;\r\n        if (0xf < (ulonglong)puVar5[3]) {\r\n          local_398 = (undefined8 *)*puVar5;\r\n        }\r\n        local_390 = (longlong)local_398 + puVar5[2];\r\n        cVar3 = FUN_140112953(&local_398,param_2);\r\n        puVar5 = puVar5 + 4;\r\n      } while (cVar3 == '\\0');\r\n      *(undefined1 *)(param_1 + 0x2ab) = 1;\r\n    }\r\nLAB_140102153:\r\n    FUN_14002e7ec(&local_250);\r\n  }\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_140101e2c(longlong param_1,undefined4 *param_2);"
+  },
+  "summary": "Pseudo-C for FUN_140101e2c from the Deep engine (178 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140101e2c"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

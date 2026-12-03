@@ -2,7 +2,7 @@
 
 sublime_text.exe is a program for Windows, built for x86_64 (64-bit). Its internal names were removed (stripped), so most functions will have generated names.
 
-Evidence ev_f1fb9073c7bf8fa7bc354c787a3c3844325bea266a60f2db5a560b44e678da4c.
+Evidence ev_22d63b8c00a2b49e48fb69303bd22f5b81db9faaa78239d51830e4142055b703.
 
 ```json
 {
@@ -70,4 +70,4 @@ Evidence ev_f1fb9073c7bf8fa7bc354c787a3c3844325bea266a60f2db5a560b44e678da4c.
 
 ## Ghidra
 
-Deep mode: Ghidra has analysed C:\Program Files\Sublime Text\sublime_text.exe (8 min), so decompiling it is quick.
+Deep mode: Ghidra has analysed C:\Program Files\Sublime Text\sublime_text.exe (0 min), so decompiling it is quick.

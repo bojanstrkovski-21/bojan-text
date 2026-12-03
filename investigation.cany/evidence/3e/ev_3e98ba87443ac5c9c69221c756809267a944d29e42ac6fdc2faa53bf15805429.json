@@ -1,0 +1,122 @@
+{
+  "id": "ev_3e98ba87443ac5c9c69221c756809267a944d29e42ac6fdc2faa53bf15805429",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1400f1752"
+  },
+  "result": {
+    "calls": [
+      "*(uint64_t*)(rax + 0x38",
+      "*(uint64_t*)(rax + 8",
+      "sub_14002e47e",
+      "sub_14002e7ec",
+      "sub_14003191a",
+      "sub_140032302",
+      "sub_140032d24",
+      "sub_140032d40",
+      "sub_140032d68",
+      "sub_140032d8a",
+      "sub_140038f54",
+      "sub_140038fc0",
+      "sub_14003bc34",
+      "sub_14003bc7c",
+      "sub_14003c516",
+      "sub_140056285",
+      "sub_140056363",
+      "sub_140056400",
+      "sub_140057914",
+      "sub_14005d8b6",
+      "sub_14005d8ec",
+      "sub_1400f225a",
+      "sub_1400f241c",
+      "sub_1400f245a",
+      "sub_14010e0c9",
+      "sub_140112995",
+      "sub_1401898fc",
+      "sub_14018a25a",
+      "sub_1401ab478",
+      "sub_1401ab5b2",
+      "sub_14034586c",
+      "sub_1403479d4",
+      "sub_140347cf0",
+      "sub_14034f5f0",
+      "sub_140368792",
+      "sub_14051bbcc",
+      "sub_140528188"
+    ],
+    "engine": "clean-room lifter",
+    "entry": "0x1400f1752",
+    "function": "sub_1400f1752",
+    "gotos": 10,
+    "inline_asm": 32,
+    "pseudo_code": "int32_t sub_1400f1752(int64_t rcx, int64_t rdx, int64_t r8, int64_t r9)\n{\n    r15 = r9;\n    rsi = r8;\n    r14 = rdx;\n    rdi = rcx;\n    rax = *(uint64_t*)(rcx + 0x108);\n    rax = *(uint64_t*)(rax + 0x128);\n    stack_c0 = rax;\n    if (rax == 0) {\n        eax = 0;\n    } else {\n        *(uint32_t*)(rax + 8)++;\n        rax = stack_c0;\n    }\n    bl = stack_1e0;\n    stack_68 = rax;\n    r13 = *(uint64_t*)(rax + 0x6c8);\n    stack_60 = r13;\n    r12 = *(uint64_t*)(r13 + 0x290);\n    if (r12 == 0) {\n        r12d = 0;\n    } else {\n        rax = *(uint64_t*)(r12);\n        eax = (**(uint64_t*)(rax + 8))(r12);\n        rax = *(uint64_t*)(rax + 16);\n        r12 = rax;\n    }\n    eax = sub_140347cf0(r13);\n    __asm(\"setl bpl\");\n    bpl &= bl;\n    __asm(\"setne bl\");\n    bl |= bpl;\n    if (bl == 1) {\n        stack_b8 = r12;\n        stack_2f = bl;\n        stack_b0 = rsi;\n        rsi = &stack_70;\n        sub_140032d40(rsi, \"text\");\n        r12 = &stack_40;\n        sub_14002e47e(r12, \"type\");\n        eax = sub_140032d68(r14, r12);\n        sub_1401ab5b2(rax, rsi);\n        sub_14002e7ec(r12);\n        sub_1401ab478(rsi);\n        rsi = &stack_d0;\n        sub_140368792(stack_68, rsi, 0);\n        r12 = &stack_70;\n        sub_140038f54(r12, rsi);\n        rbx = &stack_40;\n        sub_14002e47e(rbx, \"settings\");\n        stack_c8 = r14;\n        eax = sub_140032d68(r14, rbx);\n        sub_1401ab5b2(rax, r12);\n        rbx = stack_1e8;\n        sub_14002e7ec(rbx);\n        sub_1401ab478(r12);\n        sub_140032d8a(rsi);\n        rsi = &stack_70;\n        sub_140057914(rbx, rsi, &stack_60);\n        rax = *(uint64_t*)(rsi + 16);\n        if (*(uint8_t*)(rax + 0x19) != 0) {\nlabel_1400f1906:\n            esi = *(uint32_t*)(rbx + 8);\n            eax = sub_1400f225a(rbx, &stack_60);\n            *(uint32_t*)(rax) = esi;\n            rsi = &stack_40;\n            sub_140032d24(rsi);\n            rbx = &stack_70;\n            sub_140038f54(rbx, rsi);\n            sub_14003c516(r15, rbx);\n            sub_1401ab478(rbx);\n            sub_140032d8a(rsi);\n            r14 = *(uint64_t*)(r15 + 8);\n            r14 += -0x20;\n            rcx = stack_b8;\n            if (rcx != 0) {\n                rax = *(uint64_t*)(rcx);\n                eax = (**(uint64_t*)(rax + 8))();\n                rcx = rax;\n                rdx = stack_b0;\n                if (*(uint64_t*)(rax + 0x18) >= 16 /* unsigned */) {\n                    rcx = *(uint64_t*)(rax);\n                }\n                r8 = &stack_158;\n                *(uint64_t*)(r8) = rcx;\n                rcx += *(uint64_t*)(rax + 16);\n                *(uint64_t*)(r8 + 8) = rcx;\n                __asm(\"movdqu xmm0, [rdx]\");\n                rdx = &stack_100;\n                __asm(\"movdqa [rdx], xmm0\");\n                rsi = &stack_168;\n                sub_14010e0c9(rsi);\n                rbx = &stack_70;\n                sub_14003bc7c(rbx, rsi);\n                rsi = &stack_40;\n                sub_14002e47e(rsi, \"file\");\n                eax = sub_140032d68(r14, rsi);\n                sub_1401ab5b2(rax, rbx);\n                sub_14002e7ec(rsi);\n                sub_1401ab478(rbx);\n            }\n            if (bpl != 0) {\n                rax = *(uint64_t*)(rdi);\n                eax = (**(uint64_t*)(rax + 0x38))(rdi);\n                if (eax != 0) {\nlabel_1400f1a25:\n                    if (*(uint8_t*)(r13 + 0x2a4) != 1) {\n                        rsi = &stack_40;\n                        sub_1403479d4(r13, rsi);\n                        rax = -0xfffffffc;\n                        rdi = &stack_70;\n                        *(uint64_t*)(rdi) = rax;\n                        __asm(\"movdqu xmm0, [rsi]\");\n                        __asm(\"movdqu xmm1, [rsi+0x10]\");\n                        *(uint64_t*)(rsi + 16) &= 0;\n                        __asm(\"movdqu [rdi+8], xmm0\");\n                        __asm(\"movdqu [rdi+0x18], xmm1\");\n                        *(uint64_t*)(rsi + 0x18) = 15;\n                        *(uint8_t*)(rsi) = 0;\n                        rbx = &stack_d0;\n                        sub_14002e47e(rbx, \"contents\");\n                        eax = sub_140032d68(r14, rbx);\n                        sub_1401ab5b2(rax, rdi);\n                        sub_14002e7ec(rbx);\n                        sub_1401ab478(rdi);\n                        sub_14002e7ec(rsi);\n                    } else {\n                        stack_20 &= 0;\n                        eax = sub_140528188(*(uint64_t*)(r13 + 0x290), 0, &data_1406fa830, &data_1406fa800);\n                        if (rax != 0) {\n                            rdx = *(uint64_t*)(rax + 0x58);\n                            rdx = rax;\n                            rdx += 0xd0;\n                            rsi = &stack_70;\n                            sub_14003bc34(rsi);\n                            rdi = &stack_40;\n                            sub_14002e47e(rdi, \"contents\");\n                            eax = sub_140032d68(r14, rdi);\n                            sub_1401ab5b2(rax, rsi);\n                            sub_14002e7ec(rdi);\n                            sub_1401ab478(rsi);\n                            r13 = stack_60;\n                        }\n                    }\n                } else {\n                    if (*(uint8_t*)(r13 + 0x2b1) == 1) {\n                        goto label_1400f1a25;\n                    }\n                }\n            }\n            rcx = *(uint64_t*)(r13 + 0x290);\n            if (rcx != 0) {\n                rax = *(uint64_t*)(rcx);\n                eax = (**(uint64_t*)(rax + 8))();\n                if (*(uint64_t*)(rax + 16) != 0) {\n                    rax = stack_68;\n                    rax = *(uint64_t*)(rax + 0x6c8);\n                    rax = *(uint64_t*)(rax + 0x290);\n                    __asm(\"movdqu xmm0, [rax+0x68]\");\n                    __asm(\"movdqu xmm1, [rax+0x78]\");\n                    __asm(\"movdqu xmm2, [rax+0x88]\");\n                    __asm(\"movups xmm3, [rax+0x98]\");\n                    rsi = &stack_80;\n                    __asm(\"movaps [rsi+0x20], xmm3\");\n                    __asm(\"movdqa [rsi+0x10], xmm2\");\n                    __asm(\"movdqa [rsi], xmm1\");\n                    __asm(\"movdqa [rsi-0x10], xmm0\");\n                    rdi = &stack_40;\n                    sub_14002e47e(rdi, \"file_size\");\n                    sub_1400f241c(r14, rdi, rsi);\n                    sub_14002e7ec(rdi);\n                    rsi = &stack_88;\n                    rdi = &stack_40;\n                    sub_14002e47e(rdi, \"file_write_time\");\n                    sub_1400f241c(r14, rdi, rsi);\n                    sub_14002e7ec(rdi);\n                }\n            }\n            rax = \"checked\";\n            rsi = &stack_148;\n            *(uint64_t*)(rsi) = rax;\n            rax = &data_1406c245a;\n            *(uint64_t*)(rsi + 8) = rax;\n            rax = \"remember_undo_history\";\n            rdx = &stack_138;\n            *(uint64_t*)(rdx) = rax;\n            rax = &data_1406b2fac;\n            *(uint64_t*)(rdx + 8) = rax;\n            sub_140032302(*(uint64_t*)(r13 + 0x2b8), rdx, rsi);\n            rax = \"disabled\";\n            rdx = &stack_70;\n            *(uint64_t*)(rdx) = rax;\n            rax = &data_1406c23d8;\n            *(uint64_t*)(rdx + 8) = rax;\n            eax = sub_140112995(rsi);\n            if (al != 0) {\n                rax = *(uint64_t*)(r13 + 0x3f8);\n                if (rax != *(uint64_t*)(r13 + 0x400)) {\nlabel_1400f1ca4:\n                    stack_68 = r14;\n                    rax = &data_1405e05c0;\n                    rcx = &stack_30;\n                    *(uint64_t*)(rcx) = rax;\n                    *(uint64_t*)(rcx + 8) &= 0;\n                    ebx = 0;\n                    while (true) {\n                        esi = ebx;\n                        r14 = *(uint64_t*)(r13 + 0x2d8);\n                        rax = *(uint64_t*)(r13 + 0x2e0);\n                        rax -= r14;\n                        rax >>= 3;\n                        if (rax == rsi) {\n                            break;\n                        } else {\n                            eax = sub_140056400(*(uint64_t*)(r14 + rsi * 8));\n                            r12 = rax;\n                            edx = stack_3c;\n                            rcx = stack_30;\n                            r8 = rcx - 16;\n                            rdi = rax;\n                            rdi >>= 0x39;\n                            __asm(\"movd xmm0, edi\");\n                            __asm(\"punpcklbw xmm0, xmm0\");\n                            __asm(\"pshuflw xmm0, xmm0, 0\");\n                            __asm(\"pshufd xmm0, xmm0, 0\");\n                            r15 = *(uint64_t*)(r14 + rsi * 8);\n                            r9d = 0;\n                            while (true) {\nlabel_1400f1d18:\n                                eax &= edx;\n                                __asm(\"movdqu xmm1, [rcx+rax]\");\n                                __asm(\"movdqa xmm2, xmm1\");\n                                __asm(\"pcmpeqb xmm2, xmm0\");\n                                __asm(\"pmovmskb r10d, xmm2\");\n                            }\nlabel_1400f1d74:\n                            if (rdx == 0) {\nlabel_1400f1da3:\n                                sub_140056363(&stack_70, 16, 16);\n                                rsi = stack_78;\n                                stack_40 = rsi;\n                                stack_48 &= 0;\nlabel_1400f1dcc:\n                                stack_4c = ebp;\n                                if (stack_38 == 0) {\n                                    r14d = 0;\n                                    eax = stack_3c;\n                                } else {\n                                    sub_14005d8ec(&stack_70, &stack_30);\n                                    r14d = 0;\n                                    while (true) {\n                                        eax = stack_3c;\n                                        edx = rax + 1;\n                                        ecx = stack_78;\n                                        if (ecx == edx) {\n                                            break;\n                                        } else {\n                                            rax = stack_70;\n                                            rax = *(uint64_t*)(rax);\n                                            rcx <<= 4;\n                                            rcx = -rcx;\n                                            eax = sub_140056400(*(uint64_t*)(rax + rcx - 16));\n                                            r13 = rax;\n                                            sub_140056285(rsi, rax, ebp);\n                                            rcx = stack_70;\n                                            rcx = *(uint64_t*)(rcx);\n                                            edx = stack_78;\n                                            rdx <<= 4;\n                                            rdx = -rdx;\n                                            rsi = stack_40;\n                                            r8 = rax;\n                                            r8 <<= 4;\n                                            r8 = -r8;\n                                            __asm(\"movdqu xmm0, [rcx+rdx-0x10]\");\n                                            __asm(\"movdqu [rsi+r8-0x10], xmm0\");\n                                            r14d = stack_48;\n                                            r14d++;\n                                            stack_48 = r14d;\n                                            r13 >>= 0x39;\n                                            ecx = 0xfffffff0;\n                                            ecx += eax;\n                                            ecx &= ebp;\n                                            *(uint8_t*)(rsi + rax) = r13l;\n                                            *(uint8_t*)(rsi + rcx + 16) = r13l;\n                                            sub_14005d8b6(&stack_70, &stack_d0);\n                                            continue;\n                                        }\n                                        break;\n                                    }\n                                    r13 = stack_60;\n                                }\n                                rcx = stack_30;\n                                stack_30 = rsi;\n                                stack_40 = rcx;\n                                stack_3c = ebp;\n                                stack_4c = eax;\n                                stack_38 = r14d;\n                                stack_48 &= 0;\n                                sub_1400f245a(&stack_40);\n                                sub_140056285(stack_30, r12, stack_3c);\n                                rcx = stack_30;\n                            } else {\n                                r8d = stack_38;\n                                r8d <<= 3;\n                                r9d = edx * 7;\n                                if (r8d <= r9d /* unsigned */) {\n                                    __asm(\"bsf r8d, r10d\");\n                                    eax += r8d;\n                                    eax &= edx;\n                                } else {\n                                    edx += edx;\n                                    edx += 2;\n                                    if (edx == 0) {\n                                        rsi = &data_1405e05c0;\n                                        stack_40 = rsi;\n                                        stack_48 &= 0;\n                                        ebp = 0;\n                                    } else {\n                                        if (edx >= 0x11 /* unsigned */) {\n                                            eax = rdx * 2 - 1;\n                                            __asm(\"bsr r14d, eax\");\n                                            edx = 1;\n                                            ecx = r14d;\n                                            edx <<= cl;\n                                            sub_140056363(&stack_70, rdx, 16);\n                                            rsi = stack_78;\n                                            stack_40 = rsi;\n                                            stack_48 &= 0;\n                                            ecx = r14d;\n                                            ebp <<= cl;\n                                            ebp = ~ebp;\n                                        } else {\n                                            goto label_1400f1da3;\n                                        }\n                                    }\n                                    goto label_1400f1dcc;\n                                }\n                            }\n                            edx = eax;\n                            r8 = rdx;\n                            r8 <<= 4;\n                            rcx -= r8;\n                            *(uint64_t*)(rcx - 16) = r15;\n                            *(uint32_t*)(rcx - 8) &= 0;\n                            stack_38++;\n                            ecx = 0xfffffff0;\n                            eax += ecx;\n                            eax &= stack_3c;\n                            rcx = stack_30;\n                            *(uint8_t*)(rcx + rdx) = dil;\n                            rcx = stack_30;\n                            *(uint8_t*)(rcx + rax + 16) = dil;\n                            r11 = stack_30;\n                            r11 -= r8;\n                            r11 += -16;\nlabel_1400f1f34:\n                            *(uint32_t*)(r11 + 8) = ebx;\n                            ebx++;\n                            continue;\n                        }\n                        break;\n                    }\n                    rax = *(uint64_t*)(r13 + 0x3f8);\n                    r14 = stack_68;\n                    if (rax != *(uint64_t*)(r13 + 0x400)) {\n                        stack_20 &= 0;\n                        rsi = &stack_70;\n                        sub_14034586c(r13 + 0x3f8, rsi, &stack_30, 0x20000);\n                        rdi = &stack_40;\n                        sub_14002e47e(rdi, \"undo_stack\");\n                        sub_140038fc0(r14, rdi, rsi);\n                        sub_14002e7ec(rdi);\n                        sub_1401ab478(rsi);\n                    }\n                    rax = *(uint64_t*)(r13 + 0x438);\n                    if (rax != *(uint64_t*)(r13 + 0x440)) {\n                        r13 += 0x438;\n                        stack_20 &= 0;\n                        rsi = &stack_70;\n                        sub_14034586c(r13, rsi, &stack_30, 0x20000);\n                        rdi = &stack_40;\n                        sub_14002e47e(rdi, \"redo_stack\");\n                        sub_140038fc0(r14, rdi, rsi);\n                        sub_14002e7ec(rdi);\n                        sub_1401ab478(rsi);\n                    }\n                    sub_1400f245a(&stack_30);\n                } else {\n                    rax = *(uint64_t*)(r13 + 0x438);\n                    if (rax != *(uint64_t*)(r13 + 0x440)) {\n                        goto label_1400f1ca4;\n                    }\n                }\n            }\n            eax = sub_14051bbcc(0xa0);\n            rdi = rax;\n            sub_1401898fc(rax);\n            rsi = &stack_30;\n            *(uint64_t*)(rsi) = rdi;\n            *(uint32_t*)(rdi + 8)++;\n            rbx = *(uint64_t*)(rsi);\n            sub_14034f5f0(stack_60, rbx);\n            rdi = &stack_d0;\n            sub_14018a25a(rbx, rdi);\n            rbx = &stack_70;\n            sub_140038f54(rbx, rdi);\n            r15 = &stack_40;\n            sub_14002e47e(r15, \"settings\");\n            eax = sub_140032d68(r14, r15);\n            sub_1401ab5b2(rax, rbx);\n            sub_14002e7ec(r15);\n            sub_1401ab478(rbx);\n            sub_140032d8a(rdi);\n            sub_14003191a(rsi);\n            rbx = stack_1e8;\n        } else {\n            if (r13 < *(uint64_t*)(rax + 0x20) /* unsigned */) {\n                goto label_1400f1906;\n            }\n        }\n        eax = sub_1400f225a(rbx, &stack_60);\n        rax = *(uint32_t*)(rax);\n        rcx = -0xffffffff;\n        rsi = &stack_70;\n        *(uint64_t*)(rsi) = rcx;\n        *(uint64_t*)(rsi + 8) = rax;\n        rdi = &stack_40;\n        sub_14002e47e(rdi, \"buffer\");\n        r14 = stack_c8;\n        eax = sub_140032d68(r14, rdi);\n        sub_1401ab5b2(rax, rsi);\n        sub_14002e7ec(rdi);\n        sub_1401ab478(rsi);\n        rcx = stack_b8;\n        rsi = stack_b0;\n        bl = stack_2f;\n        if (rcx != 0) {\n            rax = *(uint64_t*)(rcx);\n            eax = (**(uint64_t*)(rax + 8))();\n            rcx = rax;\n            if (*(uint64_t*)(rax + 0x18) >= 16 /* unsigned */) {\n                rcx = *(uint64_t*)(rax);\n            }\n            r8 = &stack_118;\n            *(uint64_t*)(r8) = rcx;\n            rcx += *(uint64_t*)(rax + 16);\n            *(uint64_t*)(r8 + 8) = rcx;\n            __asm(\"movdqu xmm0, [rsi]\");\n            rdx = &stack_f0;\n            __asm(\"movdqa [rdx], xmm0\");\n            rsi = &stack_128;\n            sub_14010e0c9(rsi);\n            rdi = &stack_70;\n            sub_14003bc7c(rdi, rsi);\n            rsi = &stack_40;\n            sub_14002e47e(rsi, \"file\");\n            eax = sub_140032d68(r14, rsi);\n            sub_1401ab5b2(rax, rdi);\n            sub_14002e7ec(rsi);\n            sub_1401ab478(rdi);\n        }\n    }\n    sub_14003191a(&stack_c0);\n    eax = ebx;\n    return eax;\n    while (true) {\n        if (r10w == 0) {\n            goto label_1400f1d5d;\n        } else {\n            __asm(\"bsf r11d, r10d\");\n            r11d += eax;\n            esi = edx;\n            esi &= r11d;\n            rsi <<= 4;\n            r11 = r8;\n            r11 -= rsi;\n            if (*(uint64_t*)(r11) == r15) {\n                break;\n            } else {\n                r11d = r10 - 1;\n                r11d &= r10d;\n                r10d = r11d;\n                continue;\n            }\n            break;\n        }\n        break;\n    }\n    goto label_1400f1f34;\nlabel_1400f1d5d:\n    __asm(\"pmovmskb r10d, xmm1\");\n    if (r10d != 0) {\n        goto label_1400f1d74;\n    } else {\n        rax += r9;\n        rax += 16;\n        r9 += 16;\n        goto label_1400f1d18;\n    }\n    goto label_1400f1f34;\n}\n",
+    "signature": "int32_t sub_1400f1752(int64_t rcx, int64_t rdx, int64_t r8, int64_t r9)",
+    "strings": [
+      "text",
+      "type",
+      "settings",
+      "file",
+      "contents",
+      "file_size",
+      "file_write_time",
+      "checked",
+      "remember_undo_history",
+      "disabled",
+      "undo_stack",
+      "redo_stack",
+      "buffer"
+    ],
+    "structured": false
+  },
+  "summary": "Pseudo-C for sub_1400f1752 (502 lines, partly unstructured).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.3.0",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "register_level",
+      "message": "variables are machine registers and stack slots; types are not recovered"
+    },
+    {
+      "code": "calling_convention_assumed",
+      "message": "call arguments follow the usual x86_64 convention and may be wrong for unusual functions"
+    },
+    {
+      "code": "conditions_from_flags",
+      "message": "branch conditions are rebuilt from the last compare and may be approximate"
+    },
+    {
+      "code": "unstructured_flow",
+      "message": "10 gotos remain where the control flow isn't a simple if/loop"
+    },
+    {
+      "code": "inline_asm",
+      "message": "32 instructions have no C rule and are shown as __asm(...)"
+    },
+    {
+      "code": "deep_engine_unavailable",
+      "message": "Ghidra couldn't open this program (could not start Ghidra: Ghidra's analysis failed; see \\\\?\\D:\\craft\\craft-anything-0.3.0-windows-x64-portable\\CraftAnythingData\\engines\\ghidra-cache\\b3bba60bf2195019-f2dfab6faedc84f0.log). So this came from the built-in decompiler, which is less exact."
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1400f1752"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

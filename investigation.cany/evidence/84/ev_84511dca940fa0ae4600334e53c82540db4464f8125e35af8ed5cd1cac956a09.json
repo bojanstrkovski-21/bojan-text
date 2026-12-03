@@ -1,0 +1,45 @@
+{
+  "id": "ev_84511dca940fa0ae4600334e53c82540db4464f8125e35af8ed5cd1cac956a09",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14038d08e"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14038d08e",
+    "function": "FUN_14038d08e",
+    "pseudo_code": "\r\nvoid FUN_14038d08e(longlong param_1)\r\n\r\n{\r\n  longlong local_10;\r\n  \r\n  local_10 = *(longlong *)(*(longlong *)(param_1 + 8) + 0x128);\r\n  if (local_10 != 0) {\r\n    LOCK();\r\n    *(int *)(local_10 + 8) = *(int *)(local_10 + 8) + 1;\r\n    UNLOCK();\r\n  }\r\n  FUN_140362dbc(&local_10);\r\n  FUN_14003191a(&local_10);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14038d08e(longlong param_1);"
+  },
+  "summary": "Pseudo-C for FUN_14038d08e from the Deep engine (17 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14038d08e"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

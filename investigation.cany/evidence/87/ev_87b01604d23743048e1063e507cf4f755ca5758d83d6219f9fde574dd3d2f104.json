@@ -1,0 +1,42 @@
+{
+  "id": "ev_87b01604d23743048e1063e507cf4f755ca5758d83d6219f9fde574dd3d2f104",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_bytes_show",
+  "params": {
+    "address": "0x140636698",
+    "length": 96
+  },
+  "result": {
+    "address": "0x140636698",
+    "ascii": "\\..@....6.8@....h..@.......@....n.8@.......@.......@.......@....2..@.......@.......@....>.8@....",
+    "file_offset": 6510232,
+    "hex": "5cf002400100000036c638400100000068cb134001000000d6150340010000006eae384001000000f015034001000000900f0440010000000e1603400100000032cc1340010000001816034001000000c0fc0240010000003ec6384001000000",
+    "length": 96
+  },
+  "summary": "96 bytes at 0x140636698.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [],
+  "coverage": {
+    "status": "complete",
+    "examined": 96,
+    "total": 96
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x140636698"
+    }
+  ],
+  "links": []
+}

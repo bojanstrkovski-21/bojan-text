@@ -6,7 +6,7 @@ A fast, good-looking editor with a **live Markdown preview**, a **color-code col
 
 - Colors like `#5ab0f6`, `rgb(255 122 89)` and `hsl(150, 60%, 55%)` light up as you type
 - Alt+Click a color to change it with a picker
-- Markdown preview: side by side (Alt+M) or in your browser (Alt+B)
+- Markdown preview: side by side or in your browser (View ▸ Markdown)
 - [x] Themes follow your color scheme
 - [ ] Try *Preferences ▸ Theme & Appearance*
 
@@ -16,7 +16,7 @@ A fast, good-looking editor with a **live Markdown preview**, a **color-code col
 |------------------|----------------|
 | Command palette  | Ctrl+Shift+P   |
 | Goto anything    | Ctrl+P         |
-| Preview split    | Alt+M          |
+| Preview split    | View ▸ Markdown |
 
 ```rust
 fn main() {

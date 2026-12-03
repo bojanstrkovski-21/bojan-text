@@ -6,25 +6,51 @@ mod editor;
 mod highlight;
 mod lsp;
 mod markdown;
+mod multi;
+mod spell;
 mod textops;
 mod theme;
 
 use std::path::PathBuf;
 
+/// Some Sublime syntaxes contain patterns the regex engine rejects; syntect panics, the editor catches it
+/// and goes on without highlighting that file. Don't print those expected panics.
+fn quiet_expected_panics() {
+    let default_hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let msg = info
+            .payload()
+            .downcast_ref::<String>()
+            .map(|s| s.as_str())
+            .or_else(|| info.payload().downcast_ref::<&str>().copied())
+            .unwrap_or("");
+        if msg.contains("should be pre-tested") {
+            return;
+        }
+        default_hook(info);
+    }));
+}
+
 fn main() -> eframe::Result<()> {
+    quiet_expected_panics();
+    if let Some(i) = std::env::args().position(|a| a == "--check-themes") {
+        let out = std::env::args().nth(i + 1).unwrap_or_else(|| "themes.txt".into());
+        theme::check_all(std::path::Path::new(&out));
+        return Ok(());
+    }
     let mut screenshot: Option<PathBuf> = None;
     let mut files = Vec::new();
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         if a == "--screenshot" {
             screenshot = args.next().map(PathBuf::from);
-        } else if a == "--layout" {
+        } else if a == "--layout" || a == "--click" || a == "--hover" {
             args.next();
         } else if !a.starts_with("--") {
             files.push(PathBuf::from(a));
         }
     }
-    let shot_mode = screenshot.is_some();
+    let shot_mode = screenshot.is_some() || std::env::args().any(|a| a == "--test-keys");
     if !shot_mode {
         drop_bad_window_state();
     }
@@ -112,4 +138,16 @@ fn app_icon() -> eframe::egui::IconData {
         }
     }
     eframe::egui::IconData { rgba, width: n as u32, height: n as u32 }
+}
+
+#[cfg(test)]
+mod build_guard {
+    /// Without these two lines the program links with the wrong linker and crashes at start-up (see
+    /// .cargo/config.toml). This test fails if someone edits them away.
+    #[test]
+    fn linker_settings_are_kept() {
+        let text = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/.cargo/config.toml")).unwrap();
+        assert!(text.contains("linker = \"rust-lld\""), "the linker line is missing in .cargo/config.toml");
+        assert!(text.contains("linker-flavor=ld.lld"), "linker-flavor=ld.lld is missing in .cargo/config.toml");
+    }
 }

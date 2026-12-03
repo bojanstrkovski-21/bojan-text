@@ -3,6 +3,16 @@
 
 use super::*;
 
+/// Words and snippets offered under the caret while typing.
+#[derive(Clone)]
+pub(super) struct Suggest {
+    pub items: Vec<(String, String)>,
+    pub sel: usize,
+    pub pos: egui::Pos2,
+    pub prefix: String,
+}
+
+
 impl App {
     pub(super) fn palette_items(&mut self, m: PaletteMode) -> Vec<(String, String, String)> {
         match m {
@@ -151,6 +161,19 @@ impl App {
                 let name = Path::new(p).file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default();
                 (name, format!("project:{p}"), p.clone())
             }).collect(),
+            PaletteMode::TextSearch => {
+                // Goto Anything with "#": every non-empty line of the file
+                let Some(d) = self.docs.get(self.active) else { return Vec::new() };
+                let mut pos = 0usize;
+                let mut v = Vec::new();
+                for (n, l) in d.text.split('\n').enumerate() {
+                    if !l.trim().is_empty() {
+                        v.push((l.trim().to_string(), format!("sym:{pos}"), format!("line {}", n + 1)));
+                    }
+                    pos += l.chars().count() + 1;
+                }
+                v
+            }
             PaletteMode::Fonts => {
                 let windir = std::env::var("WINDIR").unwrap_or_else(|_| "C:\\Windows".into());
                 let mut v: Vec<(String, String, String)> = std::fs::read_dir(Path::new(&windir).join("Fonts"))
@@ -162,6 +185,126 @@ impl App {
                 v
             }
             _ => Vec::new(),
+        }
+    }
+
+    /// Rebuild the list under the caret. A list opens only after the text changes
+    /// (see the caller); moving the caret keeps it only while the same word is there.
+    pub(super) fn refresh_suggest(&mut self, caret: Option<egui::Pos2>) {
+        if self.shot.is_some() || self.palette.is_some() {
+            self.suggest = None;
+            return;
+        }
+        let Some(d) = self.docs.get(self.active) else {
+            self.suggest = None;
+            return;
+        };
+        let (a, b) = d.view.cursor.unwrap_or((0, 0));
+        if a != b {
+            self.suggest = None;
+            return;
+        }
+        let chars: Vec<char> = d.text.chars().collect();
+        if a > chars.len() {
+            self.suggest = None;
+            return;
+        }
+        let mut s = a;
+        while s > 0 && (chars[s - 1].is_alphanumeric() || chars[s - 1] == '_') {
+            s -= 1;
+        }
+        let prefix: String = chars[s..a].iter().collect();
+        if prefix.chars().count() < 2 {
+            self.suggest = None;
+            return;
+        }
+        let pl = prefix.to_lowercase();
+        let npre = prefix.chars().count();
+        let mut seen = HashSet::new();
+        let mut items: Vec<(String, String)> = Vec::new();
+        let scope = self.active_scope();
+        for (i, sn) in self.extras.snippets.iter().enumerate() {
+            if items.len() >= 4 {
+                break;
+            }
+            if !sn.trigger.is_empty() && sn.trigger.to_lowercase().starts_with(&pl) && scope_matches(&sn.scope, &scope) {
+                items.push((sn.trigger.clone(), format!("snippet_at:{npre}|{i}")));
+            }
+        }
+        for w in d.text.split(|ch: char| !(ch.is_alphanumeric() || ch == '_')) {
+            if items.len() >= 12 {
+                break;
+            }
+            if w.chars().count() >= 3 && w != prefix && w.to_lowercase().starts_with(&pl) && seen.insert(w.to_string()) {
+                items.push((w.to_string(), format!("complete:{npre}|{w}")));
+            }
+        }
+        if items.is_empty() {
+            self.suggest = None;
+            return;
+        }
+        let pos = caret.or_else(|| self.suggest.as_ref().map(|s| s.pos)).unwrap_or(egui::Pos2::ZERO);
+        let sel = self.suggest.as_ref().filter(|s| s.prefix == prefix).map(|s| s.sel.min(items.len() - 1)).unwrap_or(0);
+        self.suggest = Some(Suggest { items, sel, pos, prefix });
+    }
+
+    pub(super) fn accept_suggest(&mut self) {
+        let Some(s) = self.suggest.take() else { return };
+        if let Some((_, id)) = s.items.get(s.sel).cloned() {
+            self.palette_choose(&id);
+        }
+    }
+
+    pub(super) fn move_suggest(&mut self, dir: i32) {
+        let Some(s) = self.suggest.as_mut() else { return };
+        let n = s.items.len() as i32;
+        if n == 0 {
+            return;
+        }
+        s.sel = (s.sel as i32 + dir).rem_euclid(n) as usize;
+    }
+
+    /// The list under the caret. Tab, Enter and a click insert the highlighted word.
+    pub(super) fn suggest_popup(&mut self, ctx: &egui::Context) {
+        let Some(s) = self.suggest.clone() else { return };
+        if s.items.is_empty() || s.pos == egui::Pos2::ZERO {
+            return;
+        }
+        let p = self.pal;
+        let row_h = 22.0;
+        let h = s.items.len() as f32 * row_h + 6.0;
+        let screen = ctx.content_rect();
+        let y = if s.pos.y + 6.0 + h > screen.bottom() { (s.pos.y - h - 4.0).max(screen.top() + 4.0) } else { s.pos.y + 4.0 };
+        let x = s.pos.x.clamp(8.0, (screen.right() - 220.0).max(8.0));
+        let mut pick: Option<usize> = None;
+        let area = egui::Area::new(egui::Id::new("word_suggest"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(egui::pos2(x, y))
+            .show(ctx, |ui| {
+                egui::Frame::popup(ui.style()).fill(p.menu_bg).inner_margin(egui::Margin::same(3)).show(ui, |ui| {
+                    ui.set_width(220.0);
+                    for (i, (label, _)) in s.items.iter().enumerate() {
+                        let (rect, resp) = ui.allocate_exact_size(egui::vec2(214.0, row_h), egui::Sense::click());
+                        if i == s.sel || resp.hovered() {
+                            ui.painter().rect_filled(rect, 2.0, if i == s.sel { mix(p.accent, p.menu_bg, 0.55) } else { p.tab_hover });
+                        }
+                        ui.painter().text(egui::pos2(rect.left() + 8.0, rect.center().y), egui::Align2::LEFT_CENTER, label, egui::FontId::proportional(13.0), p.fg);
+                        if resp.clicked() {
+                            pick = Some(i);
+                        }
+                    }
+                });
+            });
+        if let Some(i) = pick {
+            if let Some(s) = self.suggest.as_mut() {
+                s.sel = i;
+            }
+            self.accept_suggest();
+            return;
+        }
+        let inside = ctx.input(|i| i.pointer.interact_pos()).map(|p| area.response.rect.contains(p)).unwrap_or(false);
+        if ctx.input(|i| i.pointer.primary_clicked()) && !inside {
+            self.suggest = None;
         }
     }
 

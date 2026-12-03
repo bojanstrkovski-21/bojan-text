@@ -1,0 +1,45 @@
+{
+  "id": "ev_6c7fe67e4d4504773c8be0ac5aa0f7e1fd58787fbb2fba79b6c60e8de94afac7",
+  "subject": {
+    "kind": "pe",
+    "sha256": "b3bba60bf219501996fe5349ec659eff25daf0072c0ae81f2ceac8b0c06788f2",
+    "name": "sublime_text.exe"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x14035fc1e"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x14035fc1e",
+    "function": "FUN_14035fc1e",
+    "pseudo_code": "\r\nvoid FUN_14035fc1e(longlong *param_1)\r\n\r\n{\r\n  bool bVar1;\r\n  ulonglong uVar2;\r\n  longlong lVar3;\r\n  longlong lVar4;\r\n  longlong lVar5;\r\n  ulonglong uVar6;\r\n  longlong *plVar7;\r\n  longlong lVar8;\r\n  ulonglong uVar9;\r\n  ulonglong uVar10;\r\n  longlong lVar11;\r\n  bool bVar12;\r\n  longlong local_d8;\r\n  undefined4 local_d0;\r\n  undefined4 uStack_cc;\r\n  undefined4 uStack_c8;\r\n  undefined8 uStack_c4;\r\n  longlong local_b0;\r\n  longlong local_a8;\r\n  longlong local_a0;\r\n  undefined8 local_98;\r\n  longlong local_90;\r\n  longlong local_88;\r\n  undefined8 local_80;\r\n  undefined4 local_78;\r\n  undefined4 uStack_74;\r\n  undefined4 uStack_70;\r\n  undefined4 uStack_6c;\r\n  longlong local_68;\r\n  undefined1 local_60 [16];\r\n  char *local_50;\r\n  char *local_48;\r\n  \r\n  local_50 = \"split_selection_into_lines\";\r\n  local_48 = \"\";\r\n  FUN_140088d6e(local_60,&local_50,*param_1 + 0x6c8,1,0);\r\n  uStack_c8 = 0;\r\n  uStack_c4 = 0;\r\n  local_d8 = 0;\r\n  local_d0 = 0;\r\n  uStack_cc = 0;\r\n  lVar4 = *(longlong *)(*param_1 + 0x720);\r\n  plVar7 = *(longlong **)(lVar4 + 0x20);\r\n  uVar10 = 0xffffffffffffffff;\r\n  lVar11 = 8;\r\n  do {\r\n    uVar2 = (*(longlong *)(lVar4 + 0x28) - (longlong)plVar7) / 0x18;\r\n    uVar10 = uVar10 + 1;\r\n    if (uVar2 <= uVar10) break;\r\n    lVar5 = *(longlong *)((longlong)plVar7 + lVar11 + -8);\r\n    lVar8 = *(longlong *)((longlong)plVar7 + lVar11);\r\n    if (lVar5 < *(longlong *)((longlong)plVar7 + lVar11)) {\r\n      lVar8 = lVar5;\r\n    }\r\n    lVar3 = FUN_14035590c(param_1,lVar8);\r\n    plVar7 = *(longlong **)(lVar4 + 0x20);\r\n    lVar5 = *(longlong *)((longlong)plVar7 + lVar11 + -8);\r\n    lVar8 = *(longlong *)((longlong)plVar7 + lVar11);\r\n    if (*(longlong *)((longlong)plVar7 + lVar11) < lVar5) {\r\n      lVar8 = lVar5;\r\n    }\r\n    lVar11 = lVar11 + 0x18;\r\n  } while (lVar8 <= lVar3);\r\n  local_b0 = lVar4;\r\n  for (uVar9 = 0; uVar9 < (ulonglong)((*(longlong *)(lVar4 + 0x28) - (longlong)plVar7) / 0x18);\r\n      uVar9 = uVar9 + 1) {\r\n    plVar7 = plVar7 + uVar9 * 3;\r\n    if (uVar10 < uVar2) {\r\n      local_68 = plVar7[2];\r\n      local_78 = (undefined4)*plVar7;\r\n      uStack_74 = *(undefined4 *)((longlong)plVar7 + 4);\r\n      uStack_70 = (undefined4)plVar7[1];\r\n      uStack_6c = *(undefined4 *)((longlong)plVar7 + 0xc);\r\n      FUN_1403522e9(*(undefined8 *)(*param_1 + 0x6c8),&local_78,&local_d8);\r\n    }\r\n    else {\r\n      lVar4 = *plVar7;\r\n      lVar11 = plVar7[1];\r\n      lVar5 = lVar11;\r\n      if (lVar4 < lVar11) {\r\n        lVar5 = lVar4;\r\n      }\r\n      if (lVar11 < lVar4) {\r\n        lVar11 = lVar4;\r\n      }\r\n      lVar4 = FUN_140363e4a(lVar5,*param_1);\r\n      lVar5 = FUN_140363e4a(lVar11,*param_1);\r\n      bVar12 = false;\r\n      lVar11 = lVar4;\r\n      for (; lVar4 <= lVar5; lVar4 = lVar4 + 1) {\r\n        uVar6 = FUN_140357d04(param_1,lVar4);\r\n        lVar8 = lVar4;\r\n        bVar1 = true;\r\n        if (((uVar6 & 1) == 0) && (lVar8 = lVar11, bVar1 = bVar12, (uVar6 & 2) != 0)) {\r\n          local_98 = 0xbff0000000000000;\r\n          local_a8 = lVar11;\r\n          local_a0 = lVar4;\r\n          FUN_1404aeb00(&local_d8,&local_a8);\r\n          bVar1 = false;\r\n        }\r\n        bVar12 = bVar1;\r\n        lVar11 = lVar8;\r\n      }\r\n      lVar4 = local_b0;\r\n      if (bVar12) {\r\n        local_80 = 0xbff0000000000000;\r\n        local_90 = lVar11;\r\n        local_88 = lVar5;\r\n        FUN_1404aeb00(&local_d8,&local_90);\r\n        lVar4 = local_b0;\r\n      }\r\n    }\r\n    plVar7 = *(longlong **)(lVar4 + 0x20);\r\n  }\r\n  if (local_d8 == CONCAT44(uStack_cc,local_d0)) {\r\n    local_a8 = plVar7[1];\r\n    if (*plVar7 < plVar7[1]) {\r\n      local_a8 = *plVar7;\r\n    }\r\n    local_98 = 0xbff0000000000000;\r\n    local_a0 = local_a8;\r\n    FUN_1404aeb00(&local_d8);\r\n  }\r\n  lVar4 = *(longlong *)(*param_1 + 0x720);\r\n  *(undefined1 *)(*(longlong *)(lVar4 + 0x18) + 0x4dc) = 0;\r\n  FUN_14004cc10(lVar4 + 0x20,&local_d8);\r\n  FUN_140035790(&local_d8);\r\n  FUN_140088da8(local_60);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_14035fc1e(longlong *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_14035fc1e from the Deep engine (135 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x14035fc1e"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}
