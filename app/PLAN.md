@@ -196,3 +196,24 @@ binding of the original with what Bojan Text has. First numbers: menu items 202 
   The side bar and text view scroll bars are now 7 px solid like the original's; the window title reads "file • (folder) - Bojan Text".
 * **Settings window (2026-11-26):** Preferences ▸ Settings and Preferences ▸ Key Bindings open one window (Appearance, Editor, Colorizer, Markdown, Key bindings). A shortcut change is saved in Bojan Text and wins over the built-in keys and the Sublime keymap; it is not written into Sublime. The new-file button and the file list sit on the right of the tab bar, as in the pictures.
 * **Past the old 4-step list (2026-11-26):** extra text encodings, the smaller editor settings (spaces, indent guides, matching brackets, trim on save, reload when the file changes, sidebar side, unsaved-tab dot), Toggle Diff Hunk, tab multi-selection, and word suggestions under the caret after two letters. The four boxes are marked done. Next named step: try a real language server on a saved file.
+
+* **2026-12-04:** tab multi-selection, the 36-encoding lists and folding were already built. Added: folds kept when lines change, column selection with the mouse (middle button, or Shift + right button), drag and drop of selected text (Ctrl copies). Not hand-tested: the two mouse features. Still open: folding by syntax, `.sublime-theme` UI themes, hexadecimal view.
+
+## E. What is left (written 2026-12-07, to continue on Wednesday)
+Confirmed working by the person: column selection (middle button / Shift + right button).
+1. Try by hand and report: drag and drop of selected text (Ctrl copies), bracket-based folding, hexadecimal view, rsms sidebar and tab colours (switch to an rsms scheme and look).
+2. Folding by language syntax (today: indentation and brackets only); keep folds in the saved session.
+3. Hexadecimal view is read-only; editing bytes is not built.
+4. Sublime's full `.sublime-theme` files are not loaded (only the rsms text colours); Python plugins / Package Control cannot run.
+5. Decide what to do with Help ▸ Check for Updates / Indexing Status / Enter License / Report a Bug (hide or explain).
+6. Look at the screenshot score: the empty window rates about 68% like reference/Capture.PNG (86% earlier); find which change lowered it.
+7. Step through the colour schemes by eye (the contrast table says all 54 pass).
+
+## F. Next session (written 2026-12-09), in this order
+1. **Name:** the person is choosing between "Boki Edit" (recommended) and "B-Edit". Check availability (web, GitHub, crates.io), then rename: window title, settings folder, licence text, Help pages. Not renamed yet.
+2. **Native languages:** 8 colour schemes (Catppuccin x4, Nord, rsms x3) are now built in (MIT/ISC; notes in assets/schemes/LICENSES.txt). Coding-language syntaxes: the built-in set is native; about 150 more still come from the person's Sublime install. Bundle ones with a clear open licence (do not copy Sublime's own files unless the licence is confirmed). English spell-check is already built in; no other human languages are needed.
+3. **MIT licence** is in (LICENSE file, Help page). No payment, licence key or update items exist anywhere; Help keeps those four Sublime items out.
+4. Try by hand and report: drag and drop of text (Ctrl copies), bracket folding, hexadecimal view (read-only), rsms sidebar and tab colours.
+5. Folding by language syntax and saved folds; editable hexadecimal view.
+6. Screenshot score is about 68% against reference/Capture.PNG (was 86%); find which change lowered it.
+7. Skipped by decision: Sublime `.sublime-theme` files, Python plugins, Package Control.

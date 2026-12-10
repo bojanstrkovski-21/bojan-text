@@ -170,6 +170,10 @@ pub struct ViewState {
     pub extra: Vec<crate::multi::Sel>,
     /// hash of the text the extra selections belong to (they are dropped when it changes)
     pub extra_hash: u64,
+    /// column selection (middle button, or Shift + right button): where the drag started
+    pub col_anchor: Option<Pos2>,
+    /// text drag and drop: the selected chars being dragged
+    pub drag_text: Option<(usize, usize)>,
     /// folded regions: (first line, last line); the lines after the first are hidden
     pub folds: Vec<(usize, usize)>,
     /// number of lines the folds belong to (they are dropped when it changes)
@@ -440,7 +444,29 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     // folds belong to the lines they were made on
     let n_lines = text.matches('\n').count() + 1;
     if vs.folds_lines != n_lines {
-        vs.folds.clear();
+        // keep the folds that the edit did not touch: those above it stay, those below move with the lines
+        if !vs.folds.is_empty() && vs.folds_lines > 0 {
+            let delta = n_lines as isize - vs.folds_lines as isize;
+            let cur_char = vs.cursor.map(|c| c.0).unwrap_or(0);
+            let cl = text[..char_to_byte(text, cur_char)].matches('\n').count() as isize;
+            let e = if delta > 0 { cl - delta } else { cl };
+            let old = std::mem::take(&mut vs.folds);
+            vs.folds = old
+                .into_iter()
+                .filter_map(|(h, l)| {
+                    let (hi, li) = (h as isize, l as isize);
+                    if li < e {
+                        Some((h, l))
+                    } else if hi > e && hi + delta >= 0 {
+                        Some(((hi + delta) as usize, (li + delta) as usize))
+                    } else {
+                        None
+                    }
+                })
+                .collect();
+        } else {
+            vs.folds.clear();
+        }
         vs.folds_lines = n_lines;
     }
     let text_hash = hash_text(text);
@@ -572,6 +598,94 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     }
     let galley = &o.galley;
     let gpos = o.galley_pos;
+    // drag and drop of selected text (hold Ctrl to copy)
+    {
+        let (ptr, released, ctrl) = ui.input(|i| (i.pointer.interact_pos(), i.pointer.primary_released(), i.modifiers.command));
+        if press_plain && !press_ctrl {
+            vs.drag_text = None;
+            if let (Some((h, a)), Some(p)) = (primary_before, ptr) {
+                let (lo, hi) = (a.min(h), a.max(h));
+                let idx = galley.cursor_from_pos(p - gpos).index.0;
+                if lo < hi && idx > lo && idx < hi {
+                    vs.drag_text = Some((lo, hi));
+                }
+            }
+        }
+        if let Some((lo, hi)) = vs.drag_text {
+            if released {
+                vs.drag_text = None;
+                if let Some(p) = ptr.filter(|p| text_rect.contains(*p)) {
+                    let idx = galley.cursor_from_pos(p - gpos).index.0;
+                    if idx <= lo || idx >= hi {
+                        let chars: Vec<char> = text.chars().collect();
+                        let piece: String = chars[lo..hi.min(chars.len())].iter().collect();
+                        let n = piece.chars().count();
+                        let mut rest: Vec<char> = chars.clone();
+                        let mut at = idx.min(chars.len());
+                        if !ctrl {
+                            rest.drain(lo..lo + n);
+                            if at > lo {
+                                at -= n;
+                            }
+                        }
+                        let mut out_s: String = rest[..at].iter().collect();
+                        out_s.push_str(&piece);
+                        out_s.extend(rest[at..].iter());
+                        *text = out_s;
+                        vs.select = Some((at, at + n));
+                        out.changed = true;
+                    } else {
+                        vs.select = Some((idx, idx));
+                    }
+                } else {
+                    vs.select = Some((lo, hi));
+                }
+            } else {
+                // keep the selection while dragging instead of letting the drag reselect
+                vs.select = Some((lo, hi));
+                vs.quiet_select = true;
+            }
+        }
+    }
+    // column selection: one selection per text row between the drag's start and the pointer
+    {
+        use egui::PointerButton::{Middle, Secondary};
+        let (pressed, down, ptr) = ui.input(|i| {
+            let sh = i.modifiers.shift;
+            (i.pointer.button_pressed(Middle) || (sh && i.pointer.button_pressed(Secondary)), i.pointer.button_down(Middle) || (sh && i.pointer.button_down(Secondary)), i.pointer.interact_pos())
+        });
+        if pressed && ptr.map(|p| text_rect.contains(p)).unwrap_or(false) {
+            vs.col_anchor = ptr.map(|p| (p - gpos).to_pos2());
+        }
+        if !down {
+            vs.col_anchor = None;
+        }
+        if let (Some(a), true, Some(p)) = (vs.col_anchor, down, ptr.map(|p| (p - gpos).to_pos2())) {
+            // positions are relative to the text, so the selection stays right while the view scrolls
+            let (y0, y1) = (a.y.min(p.y), a.y.max(p.y));
+            let (x0, x1) = (a.x.min(p.x), a.x.max(p.x));
+            let mut sels: Vec<(usize, usize)> = Vec::new();
+            for row in &galley.rows {
+                let (top, bottom) = (row.min_y(), row.max_y());
+                if bottom < y0 || top > y1 {
+                    continue;
+                }
+                let ry = row.rect().center().y;
+                let lo = galley.cursor_from_pos(egui::vec2(x0, ry)).index.0;
+                let hi = galley.cursor_from_pos(egui::vec2(x1, ry)).index.0;
+                // wrapped rows of one line would give two selections at the same spot: keep it simple
+                sels.push(if a.x <= p.x { (lo, hi) } else { (hi, lo) });
+            }
+            if let Some((pa, ph)) = sels.pop() {
+                vs.select = Some((pa, ph));
+                vs.quiet_select = true;
+                vs.extra = sels.into_iter().map(|(a, h)| crate::multi::Sel { a, h }).collect();
+                vs.extra = crate::multi::normalize(vs.extra.clone());
+                vs.extra_hash = hash_text(text);
+                ui.ctx().request_repaint();
+            }
+        }
+    }
     out.caret_pos = vs.cursor.map(|(p, _)| galley.pos_from_cursor(egui::text::CCursor::new(p)).translate(gpos.to_vec2()).left_bottom());
     let painter = ui.painter().with_clip_rect(full);
     let text_painter = ui.painter().with_clip_rect(text_rect);

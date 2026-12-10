@@ -223,6 +223,8 @@ impl App {
                     for e in Encoding::ALL {
                         item(ui, e.label(), "", &format!("reopen_enc:{}", e.label()), &mut cmd);
                     }
+                    ui.separator();
+                    item(ui, "Hexadecimal (read-only view)", "", "reopen_hex", &mut cmd);
                 });
                 item(ui, "Split View", "", "split_view", &mut cmd);
                 ui.separator();
@@ -955,6 +957,42 @@ impl App {
             _ if c.starts_with("build_sys:") => {
                 let name = c[10..].to_string();
                 self.build.choice = Some((name, None));
+            }
+            "reopen_hex" => {
+                let Some(p) = self.docs.get(self.active).and_then(|d| d.path.clone()) else {
+                    self.flash("Save the file first, then view it as hexadecimal".into());
+                    return;
+                };
+                match std::fs::read(&p) {
+                    Ok(bytes) => {
+                        const CAP: usize = 4 * 1024 * 1024;
+                        let shown = &bytes[..bytes.len().min(CAP)];
+                        let mut out = String::with_capacity(shown.len() * 4);
+                        for (n, chunk) in shown.chunks(16).enumerate() {
+                            out.push_str(&format!("{:08x}  ", n * 16));
+                            for i in 0..16 {
+                                match chunk.get(i) {
+                                    Some(b) => out.push_str(&format!("{b:02x} ")),
+                                    None => out.push_str("   "),
+                                }
+                                if i == 7 {
+                                    out.push(' ');
+                                }
+                            }
+                            out.push_str(" |");
+                            out.extend(chunk.iter().map(|&b| if (0x20..0x7f).contains(&b) { b as char } else { '.' }));
+                            out.push_str("|
+");
+                        }
+                        if bytes.len() > CAP {
+                            out.push_str(&format!("… only the first {} MB of {} bytes are shown
+", CAP / 1024 / 1024, bytes.len()));
+                        }
+                        let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                        self.open_generated(&format!("{name} (hexadecimal)"), out, false);
+                    }
+                    Err(e) => self.flash(format!("Can't read the file: {e}")),
+                }
             }
             _ if c.starts_with("reopen_enc:") || c.starts_with("save_enc:") => {
                 let (reopen, label) = if let Some(l) = c.strip_prefix("reopen_enc:") { (true, l) } else { (false, &c[9..]) };

@@ -186,8 +186,17 @@ pub fn builtin_schemes() -> Vec<Scheme> {
         ("Bojan Day", include_str!("../assets/schemes/Bojan Day.sublime-color-scheme")),
         ("Ember", include_str!("../assets/schemes/Ember.sublime-color-scheme")),
         ("Aurora", include_str!("../assets/schemes/Aurora.sublime-color-scheme")),
+        ("Catppuccin Frappe", include_str!("../assets/schemes/Catppuccin Frappe.sublime-color-scheme")),
+        ("Catppuccin Latte", include_str!("../assets/schemes/Catppuccin Latte.sublime-color-scheme")),
+        ("Catppuccin Macchiato", include_str!("../assets/schemes/Catppuccin Macchiato.sublime-color-scheme")),
+        ("Catppuccin Mocha", include_str!("../assets/schemes/Catppuccin Mocha.sublime-color-scheme")),
+        ("Nord", include_str!("../assets/schemes/Nord.sublime-color-scheme")),
+        ("rsms-bright", include_str!("../assets/schemes/rsms-bright.sublime-color-scheme")),
+        ("rsms-dark", include_str!("../assets/schemes/rsms-dark.sublime-color-scheme")),
+        ("rsms-dark-mono", include_str!("../assets/schemes/rsms-dark-mono.sublime-color-scheme")),
     ] {
-        if let Some(s) = load_sublime_scheme(src, name, "Built in") {
+        if let Some(mut s) = load_sublime_scheme(src, name, "Built in") {
+            s.name = name.to_string();
             out.push(s);
         }
     }

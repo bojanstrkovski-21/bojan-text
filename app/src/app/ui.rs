@@ -64,6 +64,7 @@ mod tests {
 
 /// One row of the folder tree (kind: 0 file, 1 closed folder, 2 open folder), drawn edge to edge like the original's.
 fn tree_row(ui: &mut egui::Ui, id: egui::Id, depth: usize, name: &str, kind: u8, active: bool, ufs: f32) -> egui::Response {
+    let rsms: Option<[Color32; 3]> = ui.ctx().data(|d| d.get_temp(egui::Id::new("rsms_cols")));
     let (lay, _) = ui.allocate_exact_size(egui::vec2(ui.available_width(), 20.0), egui::Sense::hover());
     let rect = egui::Rect::from_min_max(egui::pos2(lay.left() - 10.0, lay.top()), egui::pos2(lay.right() + 6.0, lay.bottom()));
     let resp = ui.interact(rect, id, egui::Sense::click());
@@ -89,12 +90,31 @@ fn tree_row(ui: &mut egui::Ui, id: egui::Id, depth: usize, name: &str, kind: u8,
             ui.painter().rect_filled(egui::Rect::from_min_max(egui::pos2(x0 + 11.0, cy - 3.0), egui::pos2(x0 + 22.0, cy + 3.0)), 0.0, theme::hsl(215.0, 0.10, 0.15));
         }
     }
-    let col = if active { Color32::from_gray(0xe6) } else { Color32::from_gray(0xcc) };
+    let col = match rsms {
+        Some(c) => if active { c[2] } else if kind > 0 { c[1] } else { c[0] },
+        None => if active { Color32::from_gray(0xe6) } else { Color32::from_gray(0xcc) },
+    };
     ui.painter().with_clip_rect(rect).text(egui::pos2(x0 + 31.0, cy), egui::Align2::LEFT_CENTER, name, FontId::proportional(ufs), col);
     resp
 }
 
 impl App {
+    /// The rsms theme package colours its side bar and tab text by blending the scheme's background with white
+    /// (black for light schemes): folders 20 %, files 45 % (35 % light); tabs 70 % grey, the chosen one white.
+    /// Returns [file, folder, selected, tab, tab selected]. Only for the rsms color schemes.
+    fn rsms_cols(&self) -> Option<[Color32; 5]> {
+        let sc = self.schemes.get(self.scheme_idx)?;
+        if !(sc.source.to_lowercase().contains("rsms") || sc.name.to_lowercase().starts_with("rsms")) {
+            return None;
+        }
+        let bg = self.pal.bg;
+        Some(if self.pal.dark {
+            [mix(bg, Color32::WHITE, 0.45), mix(bg, Color32::WHITE, 0.20), Color32::WHITE, Color32::from_gray(178), Color32::WHITE]
+        } else {
+            [mix(bg, Color32::BLACK, 0.35), mix(bg, Color32::BLACK, 0.20), Color32::BLACK, Color32::from_gray(77), Color32::BLACK]
+        })
+    }
+
     pub(super) fn status_bar(&mut self, ui: &mut egui::Ui) {
         let p = self.pal;
         let mut open_syntax = false;
@@ -301,6 +321,13 @@ impl App {
     pub(super) fn sidebar(&mut self, ui: &mut egui::Ui) {
         let p = self.pal;
         let hs = self.s.theme.ui_font_size * 0.8;
+        let rsms = self.rsms_cols();
+        ui.ctx().data_mut(|d| match rsms {
+            Some(c) => {
+                d.insert_temp(egui::Id::new("rsms_cols"), [c[0], c[1], c[2]]);
+            }
+            None => d.remove::<[Color32; 3]>(egui::Id::new("rsms_cols")),
+        });
         let chrome = self.s.theme.sublime_chrome && p.dark;
         let head = |t: &str| {
             if chrome {
@@ -345,7 +372,7 @@ impl App {
                     } else {
                         ui.painter().text(cb.center(), egui::Align2::CENTER_CENTER, "×", FontId::proportional(13.0), Color32::from_gray(if cresp.hovered() { 0xe6 } else { 0x80 }));
                     }
-                    let col = if sel { Color32::from_gray(0xe6) } else { Color32::from_gray(0xcc) };
+                    let col = match rsms { Some(c) => if sel { c[2] } else { c[0] }, None => if sel { Color32::from_gray(0xe6) } else { Color32::from_gray(0xcc) } };
                     ui.painter().with_clip_rect(rect).text(egui::pos2(rect.left() + 29.0, cy), egui::Align2::LEFT_CENTER, &d.title, FontId::proportional(self.s.theme.ui_font_size), col);
                     if self.focus_sidebar && i == self.active {
                         resp.request_focus();
@@ -506,7 +533,9 @@ impl App {
                             ui.painter().rect_filled(bar, cr, p.accent);
                         }
                         let chrome = self.s.theme.sublime_chrome && p.dark;
-                        let txt_col = if chrome {
+                        let txt_col = if let Some(c) = self.rsms_cols() {
+                            if sel { c[4] } else { c[3] }
+                        } else if chrome {
                             if sel { Color32::WHITE } else { Color32::from_gray(0xd2) }
                         } else if sel {
                             p.fg

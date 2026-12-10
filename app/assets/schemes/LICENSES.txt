@@ -1,0 +1,4 @@
+Color schemes bundled with Bojan Text, all under permissive licenses:
+- Catppuccin (Frappe, Latte, Macchiato, Mocha): MIT, Copyright (c) 2021 Catppuccin
+- Nord: MIT, Copyright (c) 2017-present Arctic Ice Studio
+- rsms (bright, dark, dark-mono): ISC, Copyright (c) 2021 Rasmus Andersson

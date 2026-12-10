@@ -1225,6 +1225,46 @@ pub fn fold_regions(text: &str, tab: usize) -> Vec<(usize, usize, usize)> {
             out.push((i, l, 0));
         }
     }
+    // by brackets: a line that ends with an opening bracket folds up to the line before its closing one,
+    // also where the indentation does not show it (Allman style, minified or oddly indented code)
+    let mut stack: Vec<(u8, usize, bool)> = Vec::new(); // (opener, line, opener ends its line)
+    for (n, l) in lines.iter().enumerate() {
+        let b = l.as_bytes();
+        let mut quote = 0u8;
+        let mut k = 0;
+        while k < b.len() {
+            let c = b[k];
+            if quote != 0 {
+                if c == 92u8 {
+                    k += 1;
+                } else if c == quote {
+                    quote = 0;
+                }
+            } else if c == b'"' {
+                quote = c;
+            } else if c == b'/' && b.get(k + 1) == Some(&b'/') {
+                break;
+            } else if c == b'{' || c == b'[' || c == b'(' {
+                let rest_empty = l[k + 1..].trim().is_empty() || l[k + 1..].trim_start().starts_with("//");
+                stack.push((c, n, rest_empty));
+            } else if c == b'}' || c == b']' || c == b')' {
+                let want = match c {
+                    b'}' => b'{',
+                    b']' => b'[',
+                    _ => b'(',
+                };
+                if let Some(pos) = stack.iter().rposition(|s| s.0 == want) {
+                    let (_, h, ends) = stack[pos];
+                    stack.truncate(pos);
+                    if ends && n > h + 1 && !out.iter().any(|r| r.0 == h) {
+                        out.push((h, n - 1, 0));
+                    }
+                }
+            }
+            k += 1;
+        }
+    }
+    out.sort_by_key(|r| (r.0, std::cmp::Reverse(r.1)));
     out
 }
 
@@ -1253,5 +1293,13 @@ mod fold_tests {
         assert_eq!(r, vec![(0, 3, 0), (1, 2, 0), (6, 7, 0)]);
         let d = fold_depths(&r);
         assert_eq!(d.iter().map(|x| x.2).collect::<Vec<_>>(), vec![1, 2, 1]);
+        // Allman style: the indentation rule finds nothing here, the brackets do
+        let t = "void f()
+{
+x();
+y();
+}
+";
+        assert_eq!(fold_regions(t, 4), vec![(1, 3, 0)]);
     }
 }

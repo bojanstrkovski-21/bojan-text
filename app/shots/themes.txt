@@ -3,6 +3,14 @@ Bojan Night | Built in | #1b2230 | 3.3 | 9.6 | 11.8 | ok
 Bojan Day | Built in | #fbfaf7 | 3.4 | 10.4 | 12.0 | ok
 Ember | Built in | #1f1a17 | 3.5 | 10.8 | 13.1 | ok
 Aurora | Built in | #10141c | 3.3 | 10.8 | 12.8 | ok
+Catppuccin Frappe | Built in | #303446 | 4.5 | 6.7 | 8.1 | ok
+Catppuccin Latte | Built in | #eff1f5 | 3.5 | 6.3 | 7.1 | ok
+Catppuccin Macchiato | Built in | #24273a | 5.3 | 8.1 | 9.9 | ok
+Catppuccin Mocha | Built in | #1e1e2e | 5.8 | 9.4 | 11.3 | ok
+Nord | Built in | #2e3440 | 3.6 | 7.5 | 9.2 | ok
+rsms-bright | Built in | #fdfdfc | 3.6 | 17.3 | 20.6 | ok
+rsms-dark | Built in | #121212 | 3.5 | 10.0 | 11.7 | ok
+rsms-dark-mono | Built in | #141414 | 3.5 | 9.8 | 11.5 | ok
 InspiredGitHub | Built in (classic) | #ffffff | 3.2 | 11.2 | 12.8 | ok
 Solarized (dark) | Built in (classic) | #002b36 | 3.4 | 6.3 | 4.7 | ok
 Solarized (light) | Built in (classic) | #fdf6e3 | 3.5 | 6.5 | 4.1 | ok
@@ -53,4 +61,4 @@ Mariana | Sublime: Color Scheme - Default | #303841 | 3.3 | 7.2 | 8.8 | ok
 rsms-bright | Sublime: sublime-theme-rsms | #fdfdfc | 3.6 | 17.3 | 20.6 | ok
 rsms-dark-mono | Sublime: sublime-theme-rsms | #141414 | 3.5 | 9.8 | 11.5 | ok
 rsms-dark | Sublime: sublime-theme-rsms | #121212 | 3.5 | 10.0 | 11.7 | ok
-54 schemes, 0 low
+62 schemes, 0 low
