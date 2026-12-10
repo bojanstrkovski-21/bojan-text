@@ -1,6 +1,6 @@
-# Welcome to Bojan Text
+# Welcome to Boki Edit
 
-A fast, good-looking editor with a **live Markdown preview**, a **color-code colorizer** and support for **Sublime Text packages**.
+A fast, good-looking editor with a **live Markdown preview**, a **color-code colorizer** and built-in **languages and color schemes**.
 
 ## What's new
 
@@ -21,7 +21,7 @@ A fast, good-looking editor with a **live Markdown preview**, a **color-code col
 ```rust
 fn main() {
     let accent = "#ffb454";
-    println!("Hello from Bojan Text {accent}");
+    println!("Hello from Boki Edit {accent}");
 }
 ```
 

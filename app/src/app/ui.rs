@@ -230,7 +230,7 @@ impl App {
                 }
                 if self.scan_rx.is_some() {
                     ui.add(egui::Spinner::new().size(11.0));
-                    ui.label(small("Loading Sublime packages…".into()));
+                    ui.label(small("Loading language packages…".into()));
                 }
             });
         });
@@ -1070,11 +1070,11 @@ impl App {
         // Sublime packages
         let mut open = self.win_packages;
         let mut rescan = false;
-        egui::Window::new("Sublime Text Packages").open(&mut open).default_size([640.0, 480.0]).show(ctx, |ui| {
-            ui.label(RichText::new("Languages and color schemes are read straight from Sublime Text's package files. Python plugins (LSP, Emmet…) need Sublime's own plugin host, so they are listed but not run; language servers are handled by this editor's built-in client instead.").color(p.muted));
+        egui::Window::new("Language Packages").open(&mut open).default_size([640.0, 480.0]).show(ctx, |ui| {
+            ui.label(RichText::new("Languages and color schemes are built in; put extra ones in your own packages folder and press Rescan. Python plugins are not supported; language servers are handled by the built-in client.").color(p.muted));
             ui.add_space(4.0);
             ui.horizontal(|ui| {
-                ui.checkbox(&mut self.s.use_sublime_packages, "Use Sublime packages");
+                ui.checkbox(&mut self.s.use_sublime_packages, "Use language packages");
                 if ui.button("Rescan").clicked() {
                     rescan = true;
                 }
@@ -1152,7 +1152,7 @@ impl App {
         let mut open = self.win_lsp;
         let mut restart = false;
         egui::Window::new("Language Servers (LSP)").open(&mut open).default_size([580.0, 400.0]).show(ctx, |ui| {
-            ui.label(RichText::new("Install a server (for example rust-analyzer, pyright, typescript-language-server, clangd) and open a saved file of that language. Clients you configured for Sublime's LSP package are picked up too. Errors show as squiggles and in the Problems panel; rest the mouse on code for info; F12 goes to a definition.").color(p.muted));
+            ui.label(RichText::new("Install a server (for example rust-analyzer, pyright, typescript-language-server, clangd) and open a saved file of that language. Errors show as squiggles and in the Problems panel; rest the mouse on code for info; F12 goes to a definition.").color(p.muted));
             ui.checkbox(&mut self.s.lsp_enabled, "Enable language servers");
             ui.add_space(4.0);
             egui::ScrollArea::vertical().show(ui, |ui| {
@@ -1200,7 +1200,7 @@ impl App {
                 ui.label(format!("Version {}", env!("CARGO_PKG_VERSION")));
                 ui.label("A fast text editor made for Bojan.");
                 ui.add_space(4.0);
-                ui.label(RichText::new("Colorizer · live Markdown preview · Sublime packages · language servers").color(p.muted));
+                ui.label(RichText::new("Colorizer · live Markdown preview · language packages · language servers").color(p.muted));
             });
         });
         self.win_about = open;
@@ -1575,7 +1575,7 @@ impl App {
                                     }
                                 }
                                 _ => {
-                                    ui.label(RichText::new("Click Change, then press the keys. Ctrl+K or Ctrl+J starts a two-step shortcut: press the second key after it. Escape cancels. A key already in use moves to this command. Reset puts the original keys back. These changes stay in Bojan Text.").color(p.muted));
+                                    ui.label(RichText::new("Click Change, then press the keys. Ctrl+K or Ctrl+J starts a two-step shortcut: press the second key after it. Escape cancels. A key already in use moves to this command. Reset puts the original keys back. These changes stay in Boki Edit.").color(p.muted));
                                     if let Some(first) = &self.key_capture_first {
                                         ui.label(RichText::new(format!("{first}, then the second key…")).color(p.accent));
                                     } else if self.key_capture.is_some() {

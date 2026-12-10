@@ -1,11 +1,11 @@
 [package]
 license = "MIT"
-name = "bojan_text"
+name = "boki_edit"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "bojan_text"
+name = "boki_edit"
 path = "src/main.rs"
 
 [dependencies]

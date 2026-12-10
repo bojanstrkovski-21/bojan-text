@@ -108,8 +108,8 @@ pub fn discover_servers() -> Vec<ServerSpec> {
         ("yaml-language-server", &["yaml-language-server", "--stdio"], &["yaml", "yml"]),
     ];
     // Sublime LSP package client settings come first so they win.
-    if let Ok(appdata) = std::env::var("APPDATA") {
-        let f = Path::new(&appdata).join("Sublime Text").join("Packages").join("User").join("LSP.sublime-settings");
+    {
+        let f = crate::app::features::packages_dir().join("User").join("LSP.sublime-settings");
         if let Ok(text) = std::fs::read_to_string(&f) {
             if let Some(val) = crate::highlight::lenient_json(&text) {
                 if let Some(clients) = val.get("clients").and_then(|c| c.as_object()) {
@@ -125,7 +125,7 @@ pub fn discover_servers() -> Vec<ServerSpec> {
                         let sel = c.get("selector").and_then(|s| s.as_str()).unwrap_or("");
                         let exts = exts_for_selector(sel);
                         let found = which(&command[0]);
-                        v.push(ServerSpec { name: name.clone(), command, exts, source: "Sublime LSP settings".into(), found });
+                        v.push(ServerSpec { name: name.clone(), command, exts, source: "LSP settings".into(), found });
                     }
                 }
             }
@@ -301,7 +301,7 @@ impl LspClient {
             "processId": std::process::id(),
             "rootUri": root_uri,
             "workspaceFolders": root.map(|r| json!([{"uri": path_to_uri(r), "name": r.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()}])),
-            "clientInfo": {"name": "Bojan Text", "version": env!("CARGO_PKG_VERSION")},
+            "clientInfo": {"name": "Boki Edit", "version": env!("CARGO_PKG_VERSION")},
             "capabilities": {
                 "textDocument": {
                     "synchronization": {"didSave": true},

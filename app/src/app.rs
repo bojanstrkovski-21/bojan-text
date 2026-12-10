@@ -14,7 +14,7 @@ use std::time::Instant;
 use syntect::parsing::SyntaxSet;
 use crate::spell;
 
-mod features;
+pub mod features;
 mod keys;
 mod keytest;
 mod keytests;
@@ -29,7 +29,7 @@ mod ui;
 
 use features::{BottomPanel, BuildState, Encoding, FindInFiles, LineEnding};
 
-pub const APP_NAME: &str = "Bojan Text";
+pub const APP_NAME: &str = "Boki Edit";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum MdMode {
@@ -80,7 +80,7 @@ pub struct Settings {
     /// fold buttons in the gutter (the original's setting fold_buttons, default on)
     pub fold_buttons: bool,
     /// shortcuts changed in Preferences: each pair is the keys ("Ctrl+Shift+P") and the command id.
-    /// An empty key string means that command has no shortcut. These stay in Bojan Text.
+    /// An empty key string means that command has no shortcut. These stay in Boki Edit.
     pub key_overrides: Vec<(String, String)>,
     /// "none", "selection" or "all" (Sublime draw_white_space)
     #[serde(default = "white_space_default")]
@@ -645,7 +645,7 @@ impl App {
             app.open_samples();
         }
         if app.docs.is_empty() {
-            // like Sublime Text: one empty "untitled" file (the samples are in Help > Welcome Samples)
+            // like other editors: one empty "untitled" file (the samples are in Help > Welcome Samples)
             app.new_doc("untitled", String::new(), None);
             app.active = 0;
         }
@@ -903,8 +903,8 @@ impl App {
             ("Preferences: Theme & Appearance…", "theme", ""),
             ("Preferences: Select Color Scheme…", "pick_scheme", ""),
             ("Set Syntax…", "pick_syntax", ""),
-            ("Sublime Packages: Show Loaded Packages…", "packages", ""),
-            ("Sublime Packages: Rescan", "rescan", ""),
+            ("Language Packages: Show Loaded Packages…", "packages", ""),
+            ("Language Packages: Rescan", "rescan", ""),
             ("Language Servers…", "lsp", ""),
             ("Language Servers: Restart All", "lsp_restart", ""),
             ("Edit: Toggle Comment", "comment", "Ctrl+/"),
@@ -917,7 +917,7 @@ impl App {
             ("Edit: Indentation to Tabs", "to_tabs", ""),
             ("View: Zoom In", "zoom_in", "Ctrl+="),
             ("View: Zoom Out", "zoom_out", "Ctrl+-"),
-            ("About Bojan Text", "about", ""),
+            ("About Boki Edit", "about", ""),
             ("File: New Window", "new_window", "Ctrl+Shift+N"),
             ("File: Revert File", "revert", ""),
             ("File: Close All Files", "close_all", ""),
@@ -1290,7 +1290,7 @@ impl App {
             self.live_browser = Some(id);
             self.flash("Opened live preview in your browser — it refreshes as you type".into());
         } else {
-            let dir = std::env::temp_dir().join("bojan_text_preview");
+            let dir = std::env::temp_dir().join("boki_edit_preview");
             let _ = std::fs::create_dir_all(&dir);
             let f = dir.join("preview.html");
             if std::fs::write(&f, self.md_html(d, false)).is_ok() {
@@ -1629,7 +1629,7 @@ impl eframe::App for App {
                     self.syntax_set = Arc::new(res.set);
                     self.set_gen += 1;
                     let current = self.scheme().name.clone();
-                    self.schemes.retain(|s| !s.source.starts_with("Sublime:"));
+                    self.schemes.retain(|s| !s.source.starts_with("Package:"));
                     let mut seen: HashSet<String> = self.schemes.iter().map(|s| s.name.clone()).collect();
                     for s in res.schemes {
                         if seen.insert(s.name.clone()) {
@@ -1642,7 +1642,7 @@ impl eframe::App for App {
                         self.user_scheme_pending = !found;
                     }
                     let total = res.report.total_loaded();
-                    self.flash(format!("Loaded {total} languages from Sublime Text packages"));
+                    self.flash(format!("Loaded {total} languages"));
                 }
                 self.pkg_report = Some(res.report);
                 self.extras = res.extras;
@@ -1934,7 +1934,7 @@ impl eframe::App for App {
                 .docs
                 .get(self.active)
                 .map(|d| {
-                    // like Sublime: "file • (folder) - Sublime Text"
+                    // like other editors: "file • (folder) - Sublime Text"
                     let path = d.path.as_ref().map(|p| p.display().to_string()).unwrap_or(d.title.clone());
                     let folder = self.all_folders().first().and_then(|f| f.file_name().map(|n| n.to_string_lossy().to_string()));
                     format!("{}{}{} - {}", path, if d.dirty() { " •" } else { "" }, folder.map(|f| format!(" ({f})")).unwrap_or_default(), APP_NAME)

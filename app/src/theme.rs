@@ -188,7 +188,7 @@ pub fn palette_from(theme: &Theme, o: &ThemeOptions) -> Palette {
         hover_bg: mix(if dark { mix(sidebar_bg, Color32::WHITE, 0.06) } else { mix(sidebar_bg, Color32::WHITE, 0.6) }, accent, 0.18),
     };
     if o.sublime_chrome && dark {
-        // measured in the person's Sublime Text (reference/): bar colours are the scheme background with a white tint
+        // measured in the reference (reference/): bar colours are the scheme background with a white tint
         pal.menu_bg = mix(bg, Color32::WHITE, 0.105);
         pal.tabbar_bg = mix(bg, Color32::WHITE, 0.2);
         pal.hover_bg = pal.tabbar_bg;

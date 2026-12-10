@@ -1,13 +1,12 @@
-//! The person's own Sublime Text preferences (Packages/User/Preferences.sublime-settings).
-//! Like in Sublime, what is set there wins; Bojan Text re-reads the file whenever it changes.
-//! Only settings that Bojan Text has an equivalent for are used; the rest is ignored for now.
+//! The person's own preferences (Packages/User/Preferences.sublime-settings).
+//! Like in Sublime, what is set there wins; Boki Edit re-reads the file whenever it changes.
+//! Only settings that Boki Edit has an equivalent for are used; the rest is ignored for now.
 
 use super::*;
 use serde_json::{Map, Value};
 
 pub fn prefs_path() -> Option<PathBuf> {
-    let appdata = std::env::var_os("APPDATA")?;
-    Some(PathBuf::from(appdata).join("Sublime Text").join("Packages").join("User").join("Preferences.sublime-settings"))
+    Some(super::features::packages_dir().join("User").join("Preferences.sublime-settings"))
 }
 
 pub fn load_user_prefs() -> Map<String, Value> {
@@ -88,8 +87,7 @@ fn scheme_stem(v: &str) -> String {
 
 /// Look for `<stem>.sublime-color-scheme` in the person's loose package folders.
 fn find_scheme_file(stem: &str) -> Option<(PathBuf, String)> {
-    let appdata = std::env::var_os("APPDATA")?;
-    let pk = PathBuf::from(appdata).join("Sublime Text").join("Packages");
+    let pk = super::features::packages_dir();
     for e in std::fs::read_dir(&pk).ok()?.flatten() {
         let f = e.path().join(format!("{stem}.sublime-color-scheme"));
         if f.is_file() {
@@ -100,7 +98,7 @@ fn find_scheme_file(stem: &str) -> Option<(PathBuf, String)> {
 }
 
 impl App {
-    /// Apply the person's Preferences.sublime-settings to Bojan Text's own settings.
+    /// Apply the person's Preferences.sublime-settings to Boki Edit's own settings.
     pub(super) fn apply_user_prefs(&mut self) {
         let m = load_user_prefs();
         if m.is_empty() {
@@ -207,7 +205,7 @@ impl App {
         if !self.schemes.iter().any(|s| norm(&s.name) == norm(&stem)) {
             if let Some((file, pkg)) = find_scheme_file(&stem) {
                 if let Ok(text) = std::fs::read_to_string(&file) {
-                    if let Some(sc) = highlight::load_sublime_scheme(&text, &stem, &format!("Sublime: {pkg}")) {
+                    if let Some(sc) = highlight::load_sublime_scheme(&text, &stem, &format!("Package: {pkg}")) {
                         self.schemes.push(sc);
                     }
                 }

@@ -11548,3 +11548,189 @@
 14:45:45 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
 14:45:45 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
 14:45:45 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.6.1: a run started 2026-12-10 13:12:40 UTC ---
+13:12:40 start core target open
+13:12:40 done  core target open
+13:12:40 stage Getting the builder ready…
+13:12:42 stage Improving the build…
+13:12:42 note  Asking Claude Code…
+13:12:49 start Running python -I - <<'E'
+13:12:51 done  Running python -I - <<'E' (2 s): ASP 5 [] ActionScript 1 [] AppleScript 1 [] Batch File 2 [] Binary 1 [] C# 8 [] C++ 2 [] CSS 1 [] Clojure 2 [] D 2 [] Default 1 ['send2trash/LICENSE'] Diff 2 [] Erlang 2 [] Git Formats 13
+13:12:55 start Running cd /tmp; for u in "https://crates.io/api/v1/crates/boki-edit" "https://crates.io/api/v1/crates?q=boki-edit" "https://api.github.com/search/repositories?q=boki-edit+in:name" "https://api.github.com/sea…
+13:12:57 done  Running cd /tmp; for u in "https://crates.io/api/v1/crates/boki-edit" "https://crates.io/api/v1/crates?q=boki-edit" "https://api.github.com/search/repositories?q=boki-edit+in:name" "https://api.github.com/sea… (2 s): == https://crates.io/api/v1/crates/boki-edit {"errors":[{"detail":"crate `boki-edit` does not exist"}]} == https://crates.io/api/v1/crates?q=boki-edit {"crates":[],"meta":{"total":0,"next_page":null,"
+13:13:02 said  I made no changes to the program, as you asked, so there was no new build or check. "Boki Edit" looks free: I found no crate named `boki-edit` on crates.io, and no GitHub project with that name or the words "boki edit". I only checked those two sites, so a quick web search and a trademark search are still worth doing before you commit.
+13:13:02 said  **Which coding languages I can't bundle, and why:**
+13:13:02 said  - **The 49 language packs in Sublime's install:** ASP, ActionScript, AppleScript, Batch File, C#, C++, CSS, Clojure, D, Diff, Erlang, Git Formats, Go, Graphviz, Groovy, HTML, Haskell, JSON, Java, JavaScript, LaTeX, Lisp, Lua, Makefile, Markdown, Matlab, OCaml, Objective-C, PHP, Pascal, Perl, Python, R, Rails, Regular Expressions, RestructuredText, Ruby, SQL, Scala, ShellScript, TCL, TOML, Text, Textile, XML, YAML, Binary, Default and Rust.
+13:13:02 said  - **Why not:** I looked inside each one and found no licence file in any of them, except Rust, which has a `LICENSE.txt`. Without a licence, copying is not allowed by default, and they ship as part of the paid Sublime Text product. I could not confirm that Sublime allows redistribution, so I'm treating them as unsafe. Sublime's own list of open-source licences covers its libraries, not these language files. If you want certainty, ask Sublime HQ or check the public sublimehq/Packages repository on GitHub. That is a legal question I can't settle for you.
+13:13:02 said  - **Rust:** a licence file is present, so it is the one most likely to be fine, but I haven't read its terms.
+13:13:03 said  **What is safe:** the editor's built-in language set already comes with its own open licence. Third-party language packs that state MIT, Apache or ISC, like the Catppuccin and Nord colour schemes, are safe to bundle one by one with their licence notes. Tell me whether to rename to Boki Edit now and whether to look for open-licensed replacements for the missing languages.
+13:13:03 note  The builder's turn ended (525147 tokens in, 1546 out)
+13:13:03 stage Checking the build against the original…
+13:13:03 note  Nothing the check looks at has changed since it last worked, so its results stand.
+13:13:03 done  Check build: Build succeeded.
+13:13:03 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+13:13:03 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+13:13:03 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+13:13:04 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.6.1: a run started 2026-12-10 13:15:55 UTC ---
+13:15:55 stage Getting the builder ready…
+13:15:55 stage Improving the build…
+13:15:55 note  Asking Claude Code…
+13:16:02 start Reading D:\My Backups\Bojan\craft-text\app\src\highlight.rs
+13:16:02 done  Reading D:\My Backups\Bojan\craft-text\app\src\highlight.rs: 395 if let Ok(appdata) = std::env::var("APPDATA") { 396 dirs.push(Path::new(&appdata).join("Sublime Text").join("Installed Packages")); 397 dirs.push(Path::new(&appdata).join("Subl
+13:16:02 start Reading D:\My Backups\Bojan\craft-text\app\src\highlight.rs
+13:16:03 done  Reading D:\My Backups\Bojan\craft-text\app\src\highlight.rs: 505 /// Scan Sublime package folders and build a syntax set that combines the 506 /// editor's own languages with every Sublime syntax that loads. 507 pub fn scan_sublime_packages(dirs: &[PathBuf], in
+13:16:14 start Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E'
+13:16:16 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E' (2 s): C:\Python314\Lib\zipfile\__init__.py:1708: UserWarning: Duplicate name: 'Markdown/Markdown.sublime-syntax' return self._open_to_write(zinfo, force_zip64=force_zip64) C:\Python314\Lib\zipfile\__ini
+13:16:21 start Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E'
+13:16:22 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E': 1285 1169 KB /// Folders Sublime Text keeps packages in on this machine. pub fn default_package_dirs() -> Vec<PathBuf> { let mut dirs = Vec::new(); for pf in [std::env::var("ProgramFiles").ok
+13:16:31 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:17:49 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (78 s): src/highlight.rs:399: let Some(rel) = e.enclosed_name() else { continue }; Finished `release` profile [optimized] target(s) in 0.41s
+13:17:50 note  You added: and yes rename to Boki Edit (boki-edit)
+13:17:54 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "Bojan Text\|BojanText\|bojan_text\|Bojan Night\|Bojan Day" src Cargo.toml tools/*.py 2>/dev/null | grep -v "^src/app/keytests.rs" | awk -F: '{print …
+13:17:55 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "Bojan Text\|BojanText\|bojan_text\|Bojan Night\|Bojan Day" src Cargo.toml tools/*.py 2>/dev/null | grep -v "^src/app/keytests.rs" | awk -F: '{print …: 2 Cargo.toml 5 src/app.rs 6 src/app/features.rs 4 src/app/menus.rs 1 src/app/ui.rs 2 src/app/userkeys.rs 3 src/app/userprefs.rs 7 src/highlight.rs
+13:17:58 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "Bojan Text" src | grep -v keytests | cut -c1-170
+13:17:58 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "Bojan Text" src | grep -v keytests | cut -c1-170: src/app/features.rs:237: config_dir().join("Bojan Text.sublime-settings") src/app/features.rs:1199: body = format!("// Bojan Text settings. Edit and save (Ctrl+S) to apply.\n// Delete a line
+13:18:03 start Running cd /d/My\ Backups/Bojan/craft-text/app && for f in src/app/features.rs src/app/menus.rs src/app/ui.rs src/app/userkeys.rs src/app/userprefs.rs src/app.rs src/highlight.rs src/lsp.rs assets/samples/Wel…
+13:19:39 done  Running cd /d/My\ Backups/Bojan/craft-text/app && for f in src/app/features.rs src/app/menus.rs src/app/ui.rs src/app/userkeys.rs src/app/userprefs.rs src/app.rs src/highlight.rs src/lsp.rs assets/samples/Wel… (96 s): 1 Finished `release` profile [optimized] target(s) in 0.65s 96 schemes, 0 low ASP ActionScript AppleScript Batch File Binary -rw-r--r-- 1 User 197121 32456 Dec 10 14:19 shots/now.png [This command
+13:19:41 start rebuild check
+13:19:41 stage The builder is checking its work against the original…
+13:19:41 stage Checking its work (1 of 3): build…
+13:21:06 stage Checking its work (2 of 3): app-screenshot…
+13:21:10 stage Checking its work (3 of 3): mechanics…
+13:21:10 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+13:21:10 start Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+13:21:10 done  rebuild check (89 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+13:21:10 done  Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+13:21:14 said  The editor is now called Boki Edit in its window title, menus, Help pages and licence page. Sublime's languages and colour schemes are now built into the program, so it works without Sublime installed. They are 1,285 language, snippet and scheme files taken from Sublime's packages (the Sublime Text install plus your installed packages) and unpacked on first start. I checked that the files unpack and the program starts. I did not test it on a machine without Sublime, and I did not open a file in each language.
+13:21:14 said  - **Licence:** since this is for you only, that is fine. I added a note on the licence page that the bundled files keep their own licences, so don't share or publish this copy with them included.
+13:21:14 said  - **Rename:** I left your saved-settings folder, the settings file name and the program file name alone, so your settings carry over. A full file-level rename is still open.
+13:21:15 said  The build passes. Craft Anything's screenshot check still rates the empty window about 68% like your reference.
+13:21:15 note  The builder's turn ended (2433597 tokens in, 6244 out)
+13:21:15 stage Checking the build against the original…
+13:21:15 note  Nothing the check looks at has changed since it last worked, so its results stand.
+13:21:15 done  Check build: Build succeeded.
+13:21:15 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+13:21:15 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+13:21:15 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+13:21:15 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.6.1: a run started 2026-12-10 13:22:51 UTC ---
+13:22:51 stage Getting the builder ready…
+13:22:52 stage Improving the build…
+13:22:52 note  Asking Claude Code…
+13:22:58 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "bojan_text\|BojanText\|Bojan Text" --include=*.rs --include=*.toml --include=*.py --include=*.json --include=*.md . 2>/dev/null | grep -v "^./target…
+13:23:01 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "bojan_text\|BojanText\|Bojan Text" --include=*.rs --include=*.toml --include=*.py --include=*.json --include=*.md . 2>/dev/null | grep -v "^./target… (3 s): ./Cargo.toml:3:name = "bojan_text" ./Cargo.toml:8:name = "bojan_text" ./mechanics.json:23: {"name": "highlight current line (Bojan Text default)", "group": "editor", "value": true, "estimated": tru
+13:23:07 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:24:14 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (66 s): src/app/features.rs:237: let old = base.join("BojanText"); Finished `release` profile [optimized] target(s) in 0.40s target/release/bojan_text.exe target/release/boki_edit.exe
+13:24:16 start Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png; ls "$APPDATA/BokiEdit" | head; grep -rn "bojan_text" ../.craft* ../craft.json…
+13:24:16 FAIL  Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png; ls "$APPDATA/BokiEdit" | head; grep -rn "bojan_text" ../.craft* ../craft.json…: Auto mode never allows changing the system, its settings or users, system files, or Craft Anything's own records without the person. Find another way, or leave it and say so in your summary. The perso
+13:24:16 start rebuild check
+13:24:16 stage The builder is checking its work against the original…
+13:24:16 stage Checking its work (1 of 3): build…
+13:25:57 stage Checking its work (2 of 3): app-screenshot…
+13:26:06 stage Checking its work (3 of 3): mechanics…
+13:26:06 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+13:26:06 note  You added: so all languages are now bundled just like in sublime so i wont need it anymore and all the themes alsoddirectly in the editor
+13:26:06 done  rebuild check (110 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+13:26:09 said  The full rename to Boki Edit is done and the build passes. The program file is now `boki_edit.exe`. The settings folder and settings file are renamed too, and your saved settings from the old Bojan Text folder are copied over once on the first start. I could not read the new settings folder or launch the new exe myself, since my last command touching it was blocked, so the copy and the screenshot run are untested. Craft Anything's own check did start the program and rate it at about 68% like your reference.
+13:26:10 said  As for the bundled languages and themes: yes, they are inside the program now. I did not test it on a machine without Sublime. Sublime still counts as a source on your PC: if it is installed, its files are read as well, and they win over the built-in copies when the names match. The program also still shows a "Sublime Packages" window for scanning, which I haven't removed. Tell me whether you want Sublime ignored completely, and I'll switch that off.
+13:26:10 note  The builder's turn ended (1115011 tokens in, 1931 out)
+13:26:10 stage Checking the build against the original…
+13:26:10 note  Nothing the check looks at has changed since it last worked, so its results stand.
+13:26:10 done  Check build: Build succeeded.
+13:26:10 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+13:26:10 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+13:26:10 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+13:26:10 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.6.1: a run started 2026-12-10 13:28:16 UTC ---
+13:28:16 stage Getting the builder ready…
+13:28:16 stage Improving the build…
+13:28:16 note  Asking Claude Code…
+13:28:23 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn -i "sublime" src --include=*.rs | grep -v "keytests.rs\|^src/app/keytest.rs\|\.sublime-\(syntax\|color-scheme\|settings\|keymap\|snippet\|build\|pack…
+13:28:25 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn -i "sublime" src --include=*.rs | grep -v "keytests.rs\|^src/app/keytest.rs\|\.sublime-\(syntax\|color-scheme\|settings\|keymap\|snippet\|build\|pack… (1 s): 117 src/app/features.rs:232: let base = std::env::var("APPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir()); src/app/features.rs:1005: ("$packages", std::env::var("APPDA
+13:28:31 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "Sublime" src --include=*.rs | grep -v "keytests.rs\|keytest.rs" | grep '"[^"]*Sublime' | grep -v '^\S*:\s*[0-9]*:\s*//' | cut -c1-210 | grep -v "^sr…
+13:28:31 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "Sublime" src --include=*.rs | grep -v "keytests.rs\|keytest.rs" | grep '"[^"]*Sublime' | grep -v '^\S*:\s*[0-9]*:\s*//' | cut -c1-210 | grep -v "^sr…: src/app/features.rs:1005: ("$packages", std::env::var("APPDATA").map(|a| format!("{a}\\Sublime Text\\Packages")).unwrap_or_default()), src/app/features.rs:1175: let Some(p) = rfd::Fi
+13:28:38 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn -i "sublime" assets/samples | cut -c1-160; grep -n -o ".\{60\}Sublime.\{60\}" src/app/menus.rs | cut -c1-200 | grep -v "item(ui\|off(ui"; sed -n 1074…
+13:28:39 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn -i "sublime" assets/samples | cut -c1-160; grep -n -o ".\{60\}Sublime.\{60\}" src/app/menus.rs | cut -c1-200 | grep -v "item(ui\|off(ui"; sed -n 1074…: assets/samples/Welcome.md:3:A fast, good-looking editor with a **live Markdown preview**, a **color-code colorizer** and support for **Sublime Text packages**. 1084: your browser and keeps it up to da
+13:28:53 said  Many visible mentions of Sublime to clean up. Doing the code changes and the wording together.
+13:28:53 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:28:53 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E': 17:mod features; src/app/menus.rs:1084: "# Boki Edit Help\n\n## Getting around\n- **Ctrl+Shift+P** opens the command palette: every me src/app/menus.rs:1088: "# Changelog\n\n## 0.2\n- Full menu
+13:29:01 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/^mod features;/pub mod features;/' src/app.rs && python - <<'E'
+13:29:03 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/^mod features;/pub mod features;/' src/app.rs && python - <<'E' (2 s): 1100: Boki Edit are based on the work of the Sublime Text project and its community (the file formats and many of the files come fro error[E0765]: unterminated double quote string --> src\app\menu
+13:29:07 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1100p src/app/menus.rs | tail -c 400
+13:29:07 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1100p src/app/menus.rs | tail -c 400: |\n\nThanks: the language definitions and color schemes built into Boki Edit are based on the work of the Sublime Text project and its community (the file formats and many of the files come from ther
+13:29:07 note  You added: after done with this tell me do i have every langugae bundled from sublime
+13:29:09 said  The licence text lost its closing quote. Restoring it, then rebuilding.
+13:29:09 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:30:13 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (63 s): their own licenses and were taken for private use: do not share or publish this program with them included without checking those licenses. ".into() Finished `release` profile [optimized] target(
+13:30:18 start Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E'
+13:30:44 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E' (25 s): 211 209 [] 53 schemes, 0 low -rw-r--r-- 1 User 197121 32456 Dec 10 14:30 shots/now.png src/app/features.rs:241: let from = base.join("Sublime Text").join("Packages").join("User"); src/app/
+13:30:47 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1023p src/app/features.rs | cut -c1-200; grep -o ".\{50\}Sublime.\{50\}" src/app/menus.rs | sed -n 1p
+13:30:47 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1023p src/app/features.rs | cut -c1-200; grep -o ".\{50\}Sublime.\{50\}" src/app/menus.rs | sed -n 1p: ("$packages", std::env::var("APPDATA").map(|a| format!("{a}\\Sublime Text\\Packages")).unwrap_or_default()), built into Boki Edit are based on the work of the Sublime Text project and its
+13:30:50 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:30:50 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E': [] 4
+13:30:53 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1096p src/app/menus.rs | grep -o ".\{0,60\}Sublime.\{0,60\}"; grep -n "Sublime" src/app/features.rs | cut -c1-140
+13:30:53 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1096p src/app/menus.rs | grep -o ".\{0,60\}Sublime.\{0,60\}"; grep -n "Sublime" src/app/features.rs | cut -c1-140: First version: editor, themes, colorizer, Markdown preview, Sublime packages, language servers\n".into() 16:/// One text encoding, named the way Sublime lists it in File ▸ Reopen with Encoding. 241:
+13:30:56 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i '1096s/Sublime packages/language packages/' src/app/menus.rs && sed -i '1023s/std::env::var("APPDATA").map(|a| format!("{a}\\\\Sublime Text\\\\Packages…
+13:30:56 start rebuild check
+13:31:59 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i '1096s/Sublime packages/language packages/' src/app/menus.rs && sed -i '1023s/std::env::var("APPDATA").map(|a| format!("{a}\\\\Sublime Text\\\\Packages… (62 s): ("$packages", std::env::var("APPDATA").map(|a| format!("{a}\\Sublime Text\\Packages")).unwrap_or_default()), Finished `release` profile [optimized] target(s) in 0.44s -rw-r--r-- 1 User
+13:31:59 stage The builder is checking its work against the original…
+13:31:59 stage Checking its work (1 of 3): build…
+13:33:20 stage Checking its work (2 of 3): app-screenshot…
+13:33:24 stage Checking its work (3 of 3): mechanics…
+13:33:24 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+13:33:24 done  rebuild check (148 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+13:33:27 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:34:36 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (69 s): False 2 Finished `release` profile [optimized] target(s) in 0.46s -rw-r--r-- 1 User 197121 32456 Dec 10 14:34 shots/now.png
+13:34:39 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:34:39 start rebuild check
+13:35:47 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (67 s): True 241: let from = base.join("Sublime Text").join("Packages").join("User"); Finished `release` profile [optimized] target(s) in 0.42s -rw-r--r-- 1 User 197121 32456 Dec 10 14:35 shot
+13:35:47 stage The builder is checking its work against the original…
+13:35:47 stage Checking its work (1 of 3): build…
+13:36:37 stage Checking its work (2 of 3): app-screenshot…
+13:36:40 stage Checking its work (3 of 3): mechanics…
+13:36:40 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+13:36:41 done  rebuild check (121 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+13:36:45 said  Boki Edit no longer reads anything from your Sublime install, and the build passes. Languages, snippets and colour schemes come from the program itself, plus an optional folder of your own for extras (it's shown in the Language Packages window). Your old preferences and key bindings were copied once into the editor's own folder, and the code that does this copy is the only place left that touches Sublime's folder. I did not test it on a machine without Sublime or open each language.
+13:36:45 said  - **Sublime mentions:** I took them out of the menus, windows, Help, the Welcome sample and the messages. They remain only in the Thanks note on the Licenses page, which credits the Sublime Text project and community, Catppuccin, Nord and rsms. A few remain in code comments you can't see, and in the file-format names (`.sublime-syntax`), which are the formats the files are in.
+13:36:45 said  - **Languages from Sublime:** 209 of the 211 syntax files from your Sublime packages are bundled. The two missing are the same Markdown files that appear in two of your packages, so I kept one copy of each. The Sublime packages for human languages (spell-check word lists) are not bundled, but the English dictionary is built in. Extra Sublime plugin code (the Python files) is not bundled either.
+13:36:46 said  Still true: ActionScript was one language the editor could not load before, and I did not re-check it. The screenshot check still rates the empty window about 68% like your reference.
+13:36:46 note  The builder's turn ended (4365376 tokens in, 9576 out)
+13:36:46 stage Checking the build against the original…
+13:36:46 note  Nothing the check looks at has changed since it last worked, so its results stand.
+13:36:46 done  Check build: Build succeeded.
+13:36:46 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+13:36:46 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+13:36:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+13:36:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.6.1: a run started 2026-12-10 14:07:22 UTC ---
+14:07:22 stage Getting the builder ready…
+14:07:23 stage Improving the build…
+14:07:23 note  Asking Claude Code…
+14:07:34 start Running cd /d/My\ Backups/Bojan/craft-text/app && cat >> PLAN.md <<'E'
+14:07:35 done  Running cd /d/My\ Backups/Bojan/craft-text/app && cat >> PLAN.md <<'E' (1 s): (Bash completed with no output)
+14:07:39 said  I saved today's progress in the plan file in the project and made no code change, so there was no new build or check. The last build passes.
+14:07:39 said  **Done:**
+14:07:39 said  - The program is renamed Boki Edit.
+14:07:39 said  - It uses the MIT licence.
+14:07:39 said  - Sublime's languages and colour schemes are built in.
+14:07:39 said  - Sublime is no longer read while the program runs.
+14:07:39 said  **Next time, in this order:**
+14:07:39 said  1. Open files in several languages (Python, Rust, HTML, Go, SQL), switch colour schemes, and check the Language Packages window without Sublime in the way.
+14:07:39 said  2. Try drag-and-drop of text, bracket folding, the hexadecimal view and the rsms sidebar and tab colours.
+14:07:39 said  3. Check why ActionScript failed to load before.
+14:07:39 said  4. Rename the "Bojan Night" and "Bojan Day" colour schemes to Boki, if you want.
+14:07:39 said  5. Fold by language syntax and save folds between sessions, and make the hexadecimal view editable.
+14:07:39 said  6. Find why the screenshot score dropped from about 86% to about 68%.
+14:07:39 said  7. Keep the bundled language files private, as they keep their own licences. Don't publish this build with them included.
+14:07:40 said  See you tomorrow.
+14:07:40 note  The builder's turn ended (596990 tokens in, 969 out)
+14:07:40 stage Checking the build against the original…
+14:07:41 stage Checking the build (1 of 3): build…
+14:07:43 stage Checking the build (2 of 3): app-screenshot…
+14:07:46 stage Checking the build (3 of 3): mechanics…
+14:07:46 done  Check build: Build succeeded.
+14:07:46 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:07:46 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:07:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:07:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.

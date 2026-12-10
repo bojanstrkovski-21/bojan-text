@@ -786,12 +786,12 @@ impl App {
                 ui.separator();
                 ui.menu_button("Developer", |ui| {
  menu_look(ui);
-                    off(ui, "New Plugin…", "", "Python plugins need Sublime Text's own plugin host");
+                    off(ui, "New Plugin…", "", "Python plugins are not supported");
                     item(ui, "New Snippet…", "", "new_snippet", &mut cmd);
                     item(ui, "New Syntax…", "", "new_syntax", &mut cmd);
                     off(ui, "New Syntax from Plain text.tmLanguage…", "", "Old-style .tmLanguage files aren't supported");
                     ui.separator();
-                    off(ui, "Profile Plugins", "", "Python plugins need Sublime Text's own plugin host");
+                    off(ui, "Profile Plugins", "", "Python plugins are not supported");
                     ui.separator();
                     item(ui, "View Package File…", "", "view_package_file", &mut cmd);
                     item(ui, "Show Scope Name", "Ctrl+Alt+Shift+P", "scope_name", &mut cmd);
@@ -802,7 +802,7 @@ impl App {
                 check(ui, "Colorizer", "", self.s.colorizer, "toggle_colorizer", &mut cmd);
                 ui.separator();
                 item(ui, "Language Servers (LSP)…", "", "lsp", &mut cmd);
-                item(ui, "Sublime Packages…", "", "packages", &mut cmd);
+                item(ui, "Language Packages…", "", "packages", &mut cmd);
             });
 
             // ---------------------------------------------------------------- Project
@@ -876,7 +876,7 @@ impl App {
                 item(ui, "Changelog…", "", "changelog", &mut cmd);
                 item(ui, "Licenses and Attribution…", "", "licenses", &mut cmd);
                 ui.separator();
-                item(ui, "About Bojan Text", "", "about", &mut cmd);
+                item(ui, "About Boki Edit", "", "about", &mut cmd);
             });
         });
 
@@ -910,7 +910,7 @@ impl App {
             "exit" => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
             "palette_cmd" => self.open_palette(PaletteMode::Commands),
             "noop" => {}
-            _ if c.starts_with("na:") => self.log(format!("{} isn't available in Bojan Text yet", &c[3..])),
+            _ if c.starts_with("na:") => self.log(format!("{} isn't available in Boki Edit yet", &c[3..])),
             "toggle_line_numbers" => self.s.line_numbers = !self.s.line_numbers,
             "toggle_highlight_line" => self.s.highlight_line = !self.s.highlight_line,
             "toggle_md_sync" => self.s.md_sync_scroll = !self.s.md_sync_scroll,
@@ -1081,13 +1081,22 @@ pub fn mouse_bindings_doc() -> String {
 }
 
 pub fn help_doc() -> String {
-    "# Bojan Text Help\n\n## Getting around\n- **Ctrl+Shift+P** opens the command palette: every menu command is in it.\n- **Ctrl+P** jumps to any open file or file in your folders; **Ctrl+R** to a function or heading; **Ctrl+G** to a line.\n- **Alt+-** jumps back to where you were.\n\n## Colors\nAny color code (`#ff8800`, `rgb(…)`, `hsl(…)`, `oklch(…)`, `0xFF8800`, `Color32::from_rgb(…)`, named colors in style files) is shown in its own color. **Alt+Click** one to change it with a picker.\n\n## Markdown\nView ▸ Markdown ▸ Split shows the preview next to the text, and Open in Browser opens it in your browser and keeps it up to date while you type.\n\n## Sublime Text packages\nLanguages, color schemes, snippets and build systems are read from your Sublime Text install (Tools ▸ Sublime Packages). Python plugins are listed but can't run here.\n\n## Language servers\nInstall a language server (rust-analyzer, pyright, typescript-language-server, clangd…) and open a saved file: errors appear underlined and in the Problems panel, F12 goes to a definition, Shift+F12 finds references.\n\n## Building\n**Ctrl+B** runs the build system that fits the file (Tools ▸ Build System). Click a result line or press F4 to jump to it.\n\n## Can Sublime plugins and packages be used here?\nWhat was tested on this PC (Tools ▸ Sublime Packages shows the live numbers):\n\n| Part of a Sublime package | Works here? |\n|---|---|\n| Languages (`.sublime-syntax`, including ones that extend another) | **Yes.** 208 of 209 load; only ActionScript fails (too many scopes). |\n| Color schemes (`.sublime-color-scheme`, `.tmTheme`) | **Yes.** All 43 found are in Preferences ▸ Select Color Scheme. |\n| Snippets (`.sublime-snippet`) | **Yes.** Tools ▸ Snippets, and Tab after a trigger word. |\n| Build systems (`.sublime-build`) | **Yes.** Tools ▸ Build System / Build (Ctrl+B). |\n| Macros (`.sublime-macro`) | **Listed**, the common Default ones run; the rest need Sublime's macro engine. |\n| LSP settings (`LSP.sublime-settings`) | **Yes.** The servers you set up for Sublime's LSP package are started by the built-in language-server client. |\n| Python plugins (`.py`, 361 files found: Package Control, MarkdownPreview, Color Highlighter, …) | **No.** They run inside Sublime Text's own plugin host and call its private `sublime` / `sublime_plugin` interface; that host only talks to `sublime_text.exe`, so it can't be borrowed. |\n| Package Control (installing packages) | **No**, for the same reason. Copy a `.sublime-package` file into your Sublime Packages folder, then Tools ▸ Sublime Packages ▸ Rescan. |\n\nThings your Python packages did are built in instead: Color Highlighter / ColorHints → the colorizer (more formats, picker on Alt+Click); MarkdownPreview → the live preview and browser preview (View ▸ Markdown).\n\nLanguage servers: the original has no language-server code of its own (it is the Python LSP package). Bojan Text has its own client: hover, errors, go to definition, find references. It needs the server program (rust-analyzer, pyright, typescript-language-server, clangd…) installed; none were found on this PC.\n\n## Settings\nPreferences ▸ Settings opens the settings file; save it to apply. Preferences ▸ Customize Color Scheme makes an editable copy of the current colors.\n".into()
+    "# Boki Edit Help\n\n## Getting around\n- **Ctrl+Shift+P** opens the command palette: every menu command is in it.\n- **Ctrl+P** jumps to any open file or file in your folders; **Ctrl+R** to a function or heading; **Ctrl+G** to a line.\n- **Alt+-** jumps back to where you were.\n\n## Colors\nAny color code (`#ff8800`, `rgb(…)`, `hsl(…)`, `oklch(…)`, `0xFF8800`, `Color32::from_rgb(…)`, named colors in style files) is shown in its own color. **Alt+Click** one to change it with a picker.\n\n## Markdown\nView ▸ Markdown ▸ Split shows the preview next to the text, and Open in Browser opens it in your browser and keeps it up to date while you type.\n\n## Languages and color schemes
+Languages, color schemes, snippets and build systems are built into the program. To add more, put them in your own packages folder (Tools ▸ Language Packages shows it) and press Rescan. Python plugins are not supported.
+
+## Language servers\nInstall a language server (rust-analyzer, pyright, typescript-language-server, clangd…) and open a saved file: errors appear underlined and in the Problems panel, F12 goes to a definition, Shift+F12 finds references.\n\n## Building\n**Ctrl+B** runs the build system that fits the file (Tools ▸ Build System). Click a result line or press F4 to jump to it.\n\n## Plugins
+Things that Python plugins usually do are built in: the colorizer (more formats, picker on Alt+Click) and the live Markdown preview and browser preview (View ▸ Markdown).
+
+Language servers: Boki Edit has its own client: hover, errors, go to definition, find references. It needs the server program (rust-analyzer, pyright, typescript-language-server, clangd…) installed.
+
+## Settings\nPreferences ▸ Settings opens the settings file; save it to apply. Preferences ▸ Customize Color Scheme makes an editable copy of the current colors.\n".into()
 }
 
 pub fn changelog_doc() -> String {
-    "# Changelog\n\n## 0.2\n- Full menu set: File, Edit, Selection, Find, View, Goto, Tools, Project, Preferences, Help\n- Find in files, replace next, regex search, quick find\n- Line tools: swap, join, duplicate, indent, insert before/after, transpose\n- Case conversion including snake_case, camelCase and kebab-case\n- Wrap paragraph, sort / reverse / unique / shuffle lines\n- Marks, bookmarks, jump back / forward, changed-line markers\n- Goto symbol (file and project), references\n- Build systems from Sublime packages, build results panel\n- Macros, snippets, projects (.sublime-project), settings file, encodings and line endings\n- Full screen and distraction free mode, rulers, wrap column\n\n## 0.1\n- First version: editor, themes, colorizer, Markdown preview, Sublime packages, language servers\n".into()
+    "# Changelog\n\n## 0.2\n- Full menu set: File, Edit, Selection, Find, View, Goto, Tools, Project, Preferences, Help\n- Find in files, replace next, regex search, quick find\n- Line tools: swap, join, duplicate, indent, insert before/after, transpose\n- Case conversion including snake_case, camelCase and kebab-case\n- Wrap paragraph, sort / reverse / unique / shuffle lines\n- Marks, bookmarks, jump back / forward, changed-line markers\n- Goto symbol (file and project), references\n- Build systems, build results panel\n- Macros, snippets, projects (.sublime-project), settings file, encodings and line endings\n- Full screen and distraction free mode, rulers, wrap column\n\n## 0.1\n- First version: editor, themes, colorizer, Markdown preview, language packages, language servers\n".into()
 }
 
 pub fn licenses_doc() -> String {
-    "# Licenses and Attribution\n\nBojan Text is built with these open-source libraries:\n\n| Library | Used for | License |\n|---|---|---|\n| egui / eframe | window and interface | MIT / Apache-2.0 |\n| syntect | syntax highlighting | MIT |\n| fancy-regex | regular expressions | MIT |\n| pulldown-cmark | Markdown | MIT |\n| yaml-rust | reading syntax files | MIT / Apache-2.0 |\n| serde, serde_json | settings | MIT / Apache-2.0 |\n| zip | reading .sublime-package files | MIT |\n| image | screenshots | MIT / Apache-2.0 |\n| rfd | file dialogs | MIT |\n| arboard | clipboard | MIT / Apache-2.0 |\n\nLanguage and color-scheme files are read at run time from your own Sublime Text installation; they are not copied into this program.\n".into()
+    "# Licenses and Attribution\n\nBoki Edit is built with these open-source libraries:\n\n| Library | Used for | License |\n|---|---|---|\n| egui / eframe | window and interface | MIT / Apache-2.0 |\n| syntect | syntax highlighting | MIT |\n| fancy-regex | regular expressions | MIT |\n| pulldown-cmark | Markdown | MIT |\n| yaml-rust | reading syntax files | MIT / Apache-2.0 |\n| serde, serde_json | settings | MIT / Apache-2.0 |\n| zip | reading .sublime-package files | MIT |\n| image | screenshots | MIT / Apache-2.0 |\n| rfd | file dialogs | MIT |\n| arboard | clipboard | MIT / Apache-2.0 |\n\nThanks: the language definitions and color schemes built into Boki Edit are based on the work of the Sublime Text project and its community (the file formats and many of the files come from there), and on Catppuccin, Nord (MIT) and rsms (ISC). They keep their own licenses and were taken for private use: do not share or publish this program with them included without checking those licenses.
+".into()
 }

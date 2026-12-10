@@ -62,7 +62,7 @@ fn main() -> eframe::Result<()> {
             .with_icon(std::sync::Arc::new(app_icon())),
         persist_window: !shot_mode,
         // screenshot runs never read or write the person's saved window / settings
-        persistence_path: if shot_mode { Some(std::env::temp_dir().join("bojan_text_screenshot_state.ron")) } else { None },
+        persistence_path: if shot_mode { Some(std::env::temp_dir().join("boki_edit_screenshot_state.ron")) } else { None },
         ..Default::default()
     };
     eframe::run_native(

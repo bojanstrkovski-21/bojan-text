@@ -168,7 +168,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "bojan_text"
+name = "boki_edit"
 version = "0.1.0"
 dependencies = [
  "arboard",

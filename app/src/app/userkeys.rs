@@ -1,6 +1,6 @@
-//! The person's own Sublime Text key bindings (Packages/User/Default (Windows).sublime-keymap).
-//! They win over the original's defaults, like in Sublime Text. Only single-key bindings without a
-//! context are read; the command is turned into the matching Bojan Text command.
+//! The person's own key bindings (Packages/User/Default (Windows).sublime-keymap).
+//! They win over the original's defaults, as usual. Only single-key bindings without a
+//! context are read; the command is turned into the matching Boki Edit command.
 
 use super::*;
 
@@ -110,7 +110,7 @@ pub fn parse_pair(text: &str) -> Option<(KeyboardShortcut, KeyboardShortcut)> {
     Some((parse_shortcut(a.trim())?, parse_shortcut(b.trim())?))
 }
 
-/// The original's command (with its arguments) as a Bojan Text command id.
+/// The original's command (with its arguments) as a Boki Edit command id.
 fn map_command(cmd: &str, args: &serde_json::Value) -> Option<String> {
     let flag = |k: &str| args.get(k).and_then(|v| v.as_bool());
     let id = match cmd {
@@ -188,8 +188,7 @@ fn map_command(cmd: &str, args: &serde_json::Value) -> Option<String> {
 }
 
 pub fn user_keymap_path() -> Option<PathBuf> {
-    let appdata = std::env::var_os("APPDATA")?;
-    Some(PathBuf::from(appdata).join("Sublime Text").join("Packages").join("User").join("Default (Windows).sublime-keymap"))
+    Some(super::features::packages_dir().join("User").join("Default (Windows).sublime-keymap"))
 }
 
 /// Read the person's key bindings; anything that can't be read or mapped is skipped.

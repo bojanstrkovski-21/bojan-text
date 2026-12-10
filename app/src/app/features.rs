@@ -230,11 +230,46 @@ pub fn detect_line_ending(raw: &str) -> LineEnding {
 
 pub fn config_dir() -> PathBuf {
     let base = std::env::var("APPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir());
-    base.join("BojanText")
+    let new = base.join("BokiEdit");
+    static MOVE: std::sync::Once = std::sync::Once::new();
+    MOVE.call_once(|| {
+        // the program used to be called Bojan Text: bring its saved settings along once
+        // one-time import of the person's own preferences and key bindings from the old place
+        let user = new.join("Packages").join("User");
+        if !user.exists() {
+            let _ = std::fs::create_dir_all(&user);
+            let from = base.join("Sublime Text").join("Packages").join("User");
+            for f in ["Preferences.sublime-settings", "Default (Windows).sublime-keymap", "LSP.sublime-settings"] {
+                if from.join(f).is_file() {
+                    let _ = std::fs::copy(from.join(f), user.join(f));
+                }
+            }
+        }
+        let old = base.join("BojanText");
+        if !new.exists() && old.is_dir() {
+            let _ = std::fs::create_dir_all(&new);
+            if let Ok(rd) = std::fs::read_dir(&old) {
+                for e in rd.flatten() {
+                    let n = e.file_name().to_string_lossy().replace("Bojan Text", "Boki Edit");
+                    if e.path().is_file() {
+                        let _ = std::fs::copy(e.path(), new.join(n));
+                    }
+                }
+            }
+        }
+    });
+    new
+}
+
+/// Where the person's own extra languages, color schemes and settings go.
+pub fn packages_dir() -> PathBuf {
+    let d = config_dir().join("Packages");
+    let _ = std::fs::create_dir_all(d.join("User"));
+    d
 }
 
 pub fn settings_path() -> PathBuf {
-    config_dir().join("Bojan Text.sublime-settings")
+    config_dir().join("Boki Edit.sublime-settings")
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -985,7 +1020,7 @@ impl App {
             ("$file", file.display().to_string()),
             ("$folder", folder.display().to_string()),
             ("$project_path", self.project_file.as_ref().and_then(|p| p.parent()).map(|p| p.display().to_string()).unwrap_or(folder.display().to_string())),
-            ("$packages", std::env::var("APPDATA").map(|a| format!("{a}\\Sublime Text\\Packages")).unwrap_or_default()),
+            ("$packages", packages_dir().display().to_string()),
         ];
         let mut out = s.replace("${", "$").replace('}', "");
         if !s.contains("${") {
@@ -1155,7 +1190,7 @@ impl App {
     }
 
     fn save_project_as(&mut self) {
-        let Some(p) = rfd::FileDialog::new().add_filter("Sublime project", &["sublime-project"]).set_file_name("project.sublime-project").save_file() else { return };
+        let Some(p) = rfd::FileDialog::new().add_filter("Project", &["sublime-project"]).set_file_name("project.sublime-project").save_file() else { return };
         let base = p.parent().map(Path::to_path_buf).unwrap_or_default();
         let folders: Vec<serde_json::Value> = self.all_folders().iter().map(|f| {
             let rel = f.strip_prefix(&base).map(|r| if r.as_os_str().is_empty() { PathBuf::from(".") } else { r.to_path_buf() }).unwrap_or(f.clone());
@@ -1196,7 +1231,7 @@ impl App {
         let p = settings_path();
         let _ = std::fs::create_dir_all(config_dir());
         let mut body = serde_json::to_string_pretty(&self.s).unwrap_or_default();
-        body = format!("// Bojan Text settings. Edit and save (Ctrl+S) to apply.\n// Delete a line to go back to its default.\n{body}\n");
+        body = format!("// Boki Edit settings. Edit and save (Ctrl+S) to apply.\n// Delete a line to go back to its default.\n{body}\n");
         let _ = std::fs::write(&p, &body);
         if let Some(i) = self.docs.iter().position(|d| d.path.as_deref() == Some(p.as_path())) {
             self.docs.remove(i);
@@ -1445,7 +1480,7 @@ impl App {
                     let syn = highlight::syntax_by_name(&self.syntax_set, &self.syntax_name_for(d)).unwrap_or_else(|| self.syntax_set.find_syntax_plain_text());
                     let body = syntect::html::highlighted_html_for_string(&d.text, &self.syntax_set, syn, &self.scheme().theme).unwrap_or_default();
                     let html = format!("<!doctype html><html><head><meta charset=utf-8><title>{}</title><style>pre{{font:12px Consolas,monospace;white-space:pre-wrap}}</style></head><body onload=\"window.print()\">{body}</body></html>", d.title);
-                    let f = std::env::temp_dir().join("bojan_text_print.html");
+                    let f = std::env::temp_dir().join("boki_edit_print.html");
                     if std::fs::write(&f, html).is_ok() {
                         markdown::open_url(&f.display().to_string());
                     }
@@ -1876,7 +1911,7 @@ impl App {
             ),
             "new_syntax" => self.open_generated(
                 "untitled.sublime-syntax",
-                "%YAML 1.2\n---\n# See the Sublime Text syntax documentation\nname: My Language\nfile_extensions: [mylang]\nscope: source.mylang\n\ncontexts:\n  main:\n    - match: '\\b(if|else|for|while)\\b'\n      scope: keyword.control.mylang\n    - match: '\"'\n      push: string\n\n  string:\n    - meta_scope: string.quoted.double.mylang\n    - match: '\\\\.'\n      scope: constant.character.escape.mylang\n    - match: '\"'\n      pop: true\n".into(),
+                "%YAML 1.2\n---\n# Syntax files use the .sublime-syntax format\nname: My Language\nfile_extensions: [mylang]\nscope: source.mylang\n\ncontexts:\n  main:\n    - match: '\\b(if|else|for|while)\\b'\n      scope: keyword.control.mylang\n    - match: '\"'\n      push: string\n\n  string:\n    - meta_scope: string.quoted.double.mylang\n    - match: '\\\\.'\n      scope: constant.character.escape.mylang\n    - match: '\"'\n      pop: true\n".into(),
                 false,
             ),
             "view_package_file" => self.open_palette(PaletteMode::PackageFiles),
@@ -1893,7 +1928,7 @@ impl App {
             "package_control" => markdown::open_url("https://packagecontrol.io"),
             // Project
             "open_project" => {
-                if let Some(p) = rfd::FileDialog::new().add_filter("Sublime project", &["sublime-project"]).pick_file() {
+                if let Some(p) = rfd::FileDialog::new().add_filter("Project", &["sublime-project"]).pick_file() {
                     self.open_project_file(&p);
                 }
             }
@@ -1941,7 +1976,7 @@ impl App {
             "clear_recent" => self.s.recent.clear(),
             // Preferences
             "browse_packages" => {
-                let p = std::env::var("APPDATA").map(|a| PathBuf::from(a).join("Sublime Text").join("Packages")).ok().filter(|p| p.is_dir()).unwrap_or_else(config_dir);
+                let p = packages_dir();
                 let _ = std::fs::create_dir_all(&p);
                 let _ = std::process::Command::new("explorer").arg(&p).spawn();
             }
@@ -1960,7 +1995,7 @@ impl App {
             "choose_font" => self.open_palette(PaletteMode::Fonts),
             "font_reset" => self.s.theme.editor_font_size = ThemeOptions::default().editor_font_size,
             // Help
-            "help" => self.open_generated("Bojan Text Help.md", super::menus::help_doc(), true),
+            "help" => self.open_generated("Boki Edit Help.md", super::menus::help_doc(), true),
             "changelog" => self.open_generated("Changelog.md", super::menus::changelog_doc(), true),
             "licenses" => self.open_generated("Licenses and Attribution.md", super::menus::licenses_doc(), true),
             _ => return false,
@@ -2078,7 +2113,7 @@ pub fn scheme_to_json(t: &syntect::highlighting::Theme, name: &str) -> String {
             serde_json::Value::Object(r)
         })
         .collect();
-    let v = serde_json::json!({ "name": name, "author": "Bojan Text", "variables": {}, "globals": globals, "rules": rules });
+    let v = serde_json::json!({ "name": name, "author": "Boki Edit", "variables": {}, "globals": globals, "rules": rules });
     serde_json::to_string_pretty(&v).unwrap_or_default()
 }
 

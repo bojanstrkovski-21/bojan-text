@@ -373,7 +373,7 @@ pub fn builtin_builds() -> Vec<BuildSystem> {
         working_dir: if keyfiles.is_empty() { "$file_path".into() } else { "$folder".into() },
         keyfiles: keyfiles.iter().map(|s| s.to_string()).collect(),
         variants: variants.iter().map(|(n, c)| (n.to_string(), c.iter().map(|s| s.to_string()).collect(), None)).collect(),
-        package: "Bojan Text".into(),
+        package: "Boki Edit".into(),
     };
     vec![
         b("Cargo", &["cargo", "build"], "source.rust", r"^ *--> (.+?):(\d+):(\d+)()", &["Cargo.toml"], &[("Run", &["cargo", "run"]), ("Test", &["cargo", "test"]), ("Check", &["cargo", "check"])]),
@@ -383,18 +383,45 @@ pub fn builtin_builds() -> Vec<BuildSystem> {
     ]
 }
 
-/// Folders Sublime Text keeps packages in on this machine.
+static BUNDLED_LANGUAGES: &[u8] = include_bytes!("../assets/languages.zip");
+
+/// Unpack the languages and color schemes built into the program (once per build) and return their folder.
+/// This is what makes the editor work without a Sublime Text installation.
+pub fn bundled_packages_dir() -> Option<PathBuf> {
+    let base = std::env::var("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir()).join("BokiEdit").join("bundled-languages");
+    let marker = base.join(format!(".unpacked-{}", BUNDLED_LANGUAGES.len()));
+    if !marker.exists() {
+        let _ = std::fs::remove_dir_all(&base);
+        std::fs::create_dir_all(&base).ok()?;
+        let mut z = zip::ZipArchive::new(std::io::Cursor::new(BUNDLED_LANGUAGES)).ok()?;
+        for i in 0..z.len() {
+            let Ok(mut e) = z.by_index(i) else { continue };
+            let Some(rel) = e.enclosed_name() else { continue };
+            let out = base.join(rel);
+            if let Some(parent) = out.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            let mut data = Vec::new();
+            if e.read_to_end(&mut data).is_ok() {
+                let _ = std::fs::write(&out, data);
+            }
+        }
+        let _ = std::fs::write(&marker, b"ok");
+    }
+    Some(base)
+}
+
+/// Where languages and color schemes are looked for.
 pub fn default_package_dirs() -> Vec<PathBuf> {
     let mut dirs = Vec::new();
-    for pf in [std::env::var("ProgramFiles").ok(), Some("C:\\Program Files".into())].into_iter().flatten() {
-        let p = Path::new(&pf).join("Sublime Text").join("Packages");
-        if !dirs.contains(&p) {
-            dirs.push(p);
-        }
+    // the languages and color schemes that travel inside the program, then the person's own folder
+    if let Some(b) = bundled_packages_dir() {
+        dirs.push(b);
     }
     if let Ok(appdata) = std::env::var("APPDATA") {
-        dirs.push(Path::new(&appdata).join("Sublime Text").join("Installed Packages"));
-        dirs.push(Path::new(&appdata).join("Sublime Text").join("Packages"));
+        let own = Path::new(&appdata).join("BokiEdit").join("Packages");
+        let _ = std::fs::create_dir_all(&own);
+        dirs.push(own);
     }
     dirs
 }
@@ -455,7 +482,7 @@ fn collect_files(pkg_path: &Path) -> Vec<FileEntry> {
 /// Same as [`scan_sublime_packages`], but reuses a saved result while the
 /// package folders are unchanged (the full scan takes tens of seconds).
 pub fn scan_sublime_packages_cached(dirs: &[PathBuf]) -> ScanResult {
-    let mut fp = String::from("v5|");
+    let mut fp = String::from("v6|");
     for d in dirs {
         fp.push_str(&d.display().to_string());
         if let Ok(rd) = std::fs::read_dir(d) {
@@ -479,7 +506,7 @@ pub fn scan_sublime_packages_cached(dirs: &[PathBuf]) -> ScanResult {
         fp.hash(&mut h);
         h.finish()
     };
-    let dir = std::env::var("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir()).join("BojanText");
+    let dir = std::env::var("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|_| std::env::temp_dir()).join("BokiEdit");
     let file = dir.join(format!("sublime-packages-v2-{key:016x}.bin"));
     if let Ok(cached) = syntect::dumps::from_dump_file::<(SyntaxSet, Vec<Scheme>, PackageReport, Extras), _>(&file) {
         let (set, schemes, report, extras) = cached;
@@ -549,7 +576,7 @@ pub fn scan_sublime_packages(dirs: &[PathBuf], include_sublime_syntaxes: bool) -
                 } else if lower.ends_with(".sublime-color-scheme") {
                     let text = String::from_utf8_lossy(&f.data);
                     let stem = short.trim_end_matches(".sublime-color-scheme");
-                    if let Some(mut s) = load_sublime_scheme(&text, stem, &format!("Sublime: {name}")) {
+                    if let Some(mut s) = load_sublime_scheme(&text, stem, &format!("Package: {name}")) {
                         // Sublime lists schemes by file name; several files can share one inner "name"
                         s.name = stem.to_string();
                         info.schemes.push(s.name.clone());
@@ -560,7 +587,7 @@ pub fn scan_sublime_packages(dirs: &[PathBuf], include_sublime_syntaxes: bool) -
                     if let Ok(t) = ThemeSet::load_from_reader(&mut cur) {
                         let n = t.name.clone().unwrap_or_else(|| short.trim_end_matches(".tmTheme").to_string());
                         info.schemes.push(n.clone());
-                        schemes.push(Scheme { name: n, source: format!("Sublime: {name}"), theme: t });
+                        schemes.push(Scheme { name: n, source: format!("Package: {name}"), theme: t });
                     }
                 } else if lower.ends_with(".tmlanguage") {
                     info.tm_languages += 1;
@@ -637,7 +664,7 @@ pub fn scan_sublime_packages(dirs: &[PathBuf], include_sublime_syntaxes: bool) -
     let set = match built {
         Ok(s) => s,
         Err(_) => {
-            report.error = Some("Combining Sublime syntaxes failed; using the built-in languages only.".into());
+            report.error = Some("Combining the language files failed; using the built-in languages only.".into());
             SyntaxSet::load_defaults_newlines()
         }
     };

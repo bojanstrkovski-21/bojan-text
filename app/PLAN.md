@@ -217,3 +217,14 @@ Confirmed working by the person: column selection (middle button / Shift + right
 5. Folding by language syntax and saved folds; editable hexadecimal view.
 6. Screenshot score is about 68% against reference/Capture.PNG (was 86%); find which change lowered it.
 7. Skipped by decision: Sublime `.sublime-theme` files, Python plugins, Package Control.
+
+## G. Progress saved 2026-12-10, and what is next
+Done today: renamed to Boki Edit (program file boki_edit.exe, settings in %APPDATA%\BokiEdit, old settings copied once); MIT licence; 8 open-licensed schemes built in; 209 coding-language syntax files and the Sublime colour schemes bundled inside the program (assets/languages.zip, unpacked on first start); Sublime no longer read at run time (one-time copy of the person's own preferences and key map into BokiEdit\Packages\User); Sublime mentioned only in the Thanks note on the Licenses page.
+Next:
+1. Test by hand without Sublime in the way: open files in several languages (Python, Rust, HTML, Go, SQL...), switch colour schemes, check the Language Packages window.
+2. Test by hand: column selection (confirmed ok), drag and drop of text, bracket folding, hexadecimal view, rsms sidebar/tab colours.
+3. ActionScript syntax failed to load before (too many scopes); check it.
+4. Leftover Sublime words in code comments and the .sublime-* file format names are fine; the "Bojan Night / Bojan Day" scheme names could be renamed to Boki.
+5. Folding by language syntax and saved folds; editable hexadecimal view.
+6. Screenshot score is about 68% against reference/Capture.PNG (was 86%): find which change lowered it.
+7. Keep private: the bundled language files keep their own licences, do not publish this build with them.

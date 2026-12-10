@@ -20,7 +20,7 @@
     {"name": "scroll past end", "group": "editor", "value": true, "source": "Preferences.sublime-settings"},
     {"name": "indent guides", "group": "editor", "value": "draw_normal", "source": "Preferences.sublime-settings"},
     {"name": "highlight current line (original)", "group": "editor", "value": false, "source": "Preferences.sublime-settings"},
-    {"name": "highlight current line (Bojan Text default)", "group": "editor", "value": true, "estimated": true},
+    {"name": "highlight current line (Boki Edit default)", "group": "editor", "value": true, "estimated": true},
     {"name": "hot exit", "group": "editor", "value": "always", "source": "Preferences.sublime-settings"},
     {"name": "show minimap", "group": "minimap", "value": true, "source": "function 0x140044424 (show_minimap)"},
     {"name": "draw minimap border", "group": "minimap", "value": false, "source": "Preferences.sublime-settings; function 0x140332710"},
@@ -79,7 +79,7 @@
     {"name": "default light color scheme", "group": "theme", "value": "Breakers", "source": "Preferences.sublime-settings; function 0x14017b513"},
     {"name": "Mariana background", "group": "theme", "value": "hsl(210, 15%, 22%)", "source": "Color Scheme - Default/Mariana.sublime-color-scheme"},
     {"name": "Default Dark base hue", "group": "theme", "value": "hsl(215, 10%, 50%)", "source": "Theme - Default/Default Dark.sublime-theme"},
-    {"name": "Bojan Text default color scheme", "group": "theme", "value": "Bojan Night", "estimated": true},
+    {"name": "Boki Edit default color scheme", "group": "theme", "value": "Bojan Night", "estimated": true},
     {"name": "color functions", "group": "colors", "value": "rgb rgba hsl hsla blend blenda alpha lightness saturation min-contrast", "source": "function 0x140173198"},
     {"name": "built-in language server client", "group": "plugins", "value": false, "source": "no LSP / textDocument strings in sublime_text.exe"},
     {"name": "syntax inheritance (extends)", "group": "plugins", "value": true, "source": "function 0x140317f6c"},
@@ -109,7 +109,7 @@
     {"name": "focus side bar key", "group": "keys", "value": "ctrl+0", "source": "Default (Windows).sublime-keymap"},
     {"name": "minimap click centring factor", "group": "minimap", "value": 0.5, "source": "function 0x1403876e2 (f64 at 0x1405aa1d8)"},
     {"name": "minimap scroll animation constants", "group": "minimap", "value": "0.1 and 0.05", "source": "function 0x1403876e2 (0x1405d8530, 0x1405c2ca8)"},
-    {"name": "word suggestions while typing", "group": "editing", "value": "after 2 letters, words already in the file (length at least 3) and snippet triggers; Tab or Enter inserts the highlighted one", "estimated": true, "source": "Sublime auto_complete / tab_completion; Bojan Text shows a short list under the caret"},
+    {"name": "word suggestions while typing", "group": "editing", "value": "after 2 letters, words already in the file (length at least 3) and snippet triggers; Tab or Enter inserts the highlighted one", "estimated": true, "source": "Sublime auto_complete / tab_completion; Boki Edit shows a short list under the caret"},
     {"name": "toggle diff hunk", "group": "editing", "value": "Ctrl+K, Ctrl+/", "source": "Default.sublime-menu; shows the saved lines beside the change"},
     {"name": "fold tag attributes", "group": "editing", "value": "Ctrl+K, Ctrl+T", "source": "Default.sublime-menu; hides attributes of the tag around the caret"}
   ]
