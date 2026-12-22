@@ -7,7 +7,7 @@ use super::*;
 type Cmd = Option<String>;
 
 /// Look of a pop-up menu in the original: 22 px rows, text 34 px from the left, shortcuts 20 px from the right.
-fn menu_look(ui: &mut egui::Ui) {
+pub fn menu_look(ui: &mut egui::Ui) {
     let sp = ui.spacing_mut();
     sp.button_padding = egui::vec2(34.0, 0.0);
     sp.item_spacing = egui::vec2(0.0, 0.0);
@@ -23,7 +23,7 @@ fn menu_look(ui: &mut egui::Ui) {
 }
 
 /// One menu row: label, optional shortcut, optional check mark. Greyed when not enabled.
-fn row(ui: &mut egui::Ui, label: &str, sc: &str, enabled: bool, checked: bool) -> egui::Response {
+pub fn row(ui: &mut egui::Ui, label: &str, sc: &str, enabled: bool, checked: bool) -> egui::Response {
     let font = egui::TextStyle::Button.resolve(ui.style());
     let strong = ui.visuals().text_color();
     let col = if enabled { strong } else { Color32::from_gray(0x6d) };
@@ -849,10 +849,10 @@ impl App {
             ui.menu_button("Preferences", |ui| {
  menu_look(ui);
                 ui.separator();
-                item(ui, "Settings", "", "settings", &mut cmd);
+                item(ui, "Settings", "Ctrl+,", "settings", &mut cmd);
                 off(ui, "Settings – Syntax Specific", "", "One set of settings for all languages in this version");
                 off(ui, "Settings – Distraction Free", "", "Distraction Free mode hides the side bar, tabs, minimap, menu and status bar");
-                item(ui, "Key Bindings", "", "key_bindings", &mut cmd);
+                item(ui, "Key Bindings", "Ctrl+Shift+,", "key_bindings", &mut cmd);
                 item(ui, "Mouse Bindings", "", "mouse_bindings", &mut cmd);
                 ui.separator();
                 item(ui, "Select Color Scheme (changes the whole window)…", "", "pick_scheme", &mut cmd);
@@ -1015,7 +1015,11 @@ impl App {
                     self.save_doc(i, false);
                 }
             }
-            other => self.run(other),
+            other => {
+                if !self.run_file_cmd(other) {
+                    self.run(other)
+                }
+            }
         }
     }
 }

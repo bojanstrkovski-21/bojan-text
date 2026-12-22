@@ -151,6 +151,9 @@ pub struct ViewCfg<'a> {
     pub match_tags: bool,
     pub scroll_speed: f32,
     pub block_caret: bool,
+    pub menu_md: bool,
+    pub menu_path: bool,
+    pub menu_dirty: bool,
 }
 
 #[derive(Default)]
@@ -172,6 +175,9 @@ pub struct ViewState {
     pub extra_hash: u64,
     /// column selection (middle button, or Shift + right button): where the drag started
     pub col_anchor: Option<Pos2>,
+    pub scroll_x: f32,
+    /// a mouse selection started inside the text and the button is still down
+    pub sel_drag: bool,
     /// text drag and drop: the selected chars being dragged
     pub drag_text: Option<(usize, usize)>,
     /// folded regions: (first line, last line); the lines after the first are hidden
@@ -200,6 +206,8 @@ pub struct ViewOutput {
     pub galley_rows: usize,
     /// screen position of the caret (bottom-left), for the word-suggestion list
     pub caret_pos: Option<Pos2>,
+    /// command chosen in the right-click menu
+    pub menu: Option<&'static str>,
 }
 
 /// Byte ranges of the folded (hidden) lines: every line after a fold's first line, with its line break.
@@ -535,6 +543,22 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
             }
         }
     }
+    // dragging a selection past the left or right edge keeps scrolling sideways, so the selection can go on
+    if press_plain {
+        vs.sel_drag = true;
+    }
+    if !ui.input(|i| i.pointer.primary_down()) {
+        vs.sel_drag = false;
+    }
+    if vs.sel_drag && !cfg.wrap {
+        if let Some(p) = ui.input(|i| i.pointer.latest_pos()) {
+            let over = if p.x > text_rect.right() { p.x - text_rect.right() } else if p.x < text_rect.left() { p.x - text_rect.left() } else { 0.0 };
+            if over != 0.0 {
+                sa = sa.horizontal_scroll_offset((vs.scroll_x + over.clamp(-120.0, 120.0) * 0.5).max(0.0));
+                ui.ctx().request_repaint();
+            }
+        }
+    }
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(text_rect));
     if cfg.sublime_chrome {
         crate::theme::scroll_look(&mut child, cfg.pal.bg, Color32::from_gray(0x53));
@@ -574,9 +598,49 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
     });
     let (o, bg_idx) = scroll_out.inner;
     vs.scroll_y = scroll_out.state.clamped_offset().y;
+    vs.scroll_x = scroll_out.state.clamped_offset().x;
     vs.content_h = scroll_out.content_size.y;
     vs.view_h = scroll_out.inner_rect.height();
     out.changed = o.response.changed();
+    o.response.context_menu(|ui| {
+        crate::app::menus::menu_look(ui);
+        let mut pick = |ui: &mut egui::Ui, label: &str, sc: &str, id: &'static str, on: bool| {
+            if crate::app::menus::row(ui, label, sc, on, false).clicked() && on {
+                out.menu = Some(id);
+                ui.close();
+            }
+        };
+        if cfg.menu_md {
+            pick(ui, "Paste as Markdown", "", "paste_md", true);
+            ui.separator();
+        }
+        pick(ui, "Show Unsaved Changes…", "", "show_unsaved", cfg.menu_dirty);
+        ui.separator();
+        pick(ui, "Cut", "Ctrl+X", "cut", true);
+        pick(ui, "Copy", "Ctrl+C", "copy", true);
+        pick(ui, "Paste", "Ctrl+V", "paste", true);
+        ui.separator();
+        pick(ui, "Select All", "Ctrl+A", "select_all", true);
+        ui.separator();
+        pick(ui, "Open Containing Folder…", "", "open_containing", cfg.menu_path);
+        pick(ui, "Open Terminal Here…", "", "open_terminal", cfg.menu_path);
+        pick(ui, "Copy File Path", "", "copy_path", cfg.menu_path);
+        pick(ui, "Reveal in Side Bar", "", "reveal_sidebar", cfg.menu_path);
+        ui.separator();
+        pick(ui, "Insert color with color picker", "Ctrl+Shift+C", "insert_color", true);
+        pick(ui, "Goto Definition", "F12", "goto_def", true);
+        if cfg.menu_md {
+            ui.separator();
+            pick(ui, "Fold Section", "Ctrl+Shift+[", "fold", true);
+            pick(ui, "Unfold Section", "Ctrl+Shift+]", "unfold", true);
+        } else {
+            ui.separator();
+            pick(ui, "Fold", "Ctrl+Shift+[", "fold", true);
+            pick(ui, "Unfold", "Ctrl+Shift+]", "unfold", true);
+        }
+        ui.separator();
+        pick(ui, "Open as Hexadecimal", "", "reopen_hex", cfg.menu_path);
+    });
     out.galley_rows = o.galley.rows.len();
     if let Some(r) = o.cursor_range {
         vs.cursor = Some((r.primary.index.0, r.secondary.index.0));
@@ -585,6 +649,23 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
         if let Some((h, _)) = vs.cursor {
             let cl = text[..char_to_byte(text, h)].matches('\n').count();
             vs.folds.retain(|&(a, l)| !(cl > a && cl <= l));
+        }
+    }
+    // a right click inside the selected text keeps the selection (so Cut / Copy in the menu still work);
+    // a right click elsewhere moves the caret there, as usual
+    {
+        let (rpress, rpos) = ui.input(|i| (i.pointer.button_pressed(egui::PointerButton::Secondary) && !i.modifiers.shift, i.pointer.interact_pos()));
+        if rpress {
+            if let (Some((h, a)), Some(pp)) = (primary_before, rpos) {
+                let (lo, hi) = (a.min(h), a.max(h));
+                if lo < hi && text_rect.contains(pp) {
+                    let idx = o.galley.cursor_from_pos(pp - o.galley_pos).index.0;
+                    if idx >= lo && idx <= hi {
+                        vs.select = Some((a, h));
+                        vs.quiet_select = true;
+                    }
+                }
+            }
         }
     }
     if press_ctrl {
@@ -629,6 +710,9 @@ pub fn editor_view(ui: &mut egui::Ui, id: egui::Id, text: &mut String, vs: &mut 
                             }
                         }
                         let mut out_s: String = rest[..at].iter().collect();
+                        if at == rest.len() && at > 0 && rest[at - 1] != '\n' && piece.contains('\n') {
+                            out_s.push('\n');
+                        }
                         out_s.push_str(&piece);
                         out_s.extend(rest[at..].iter());
                         *text = out_s;

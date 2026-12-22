@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 7,
   "name": "sublime_text",
   "request": "i want to recreate this software, set my nme for it, improve the way it is themed, create and ann colorizer that will recognize color cods any color codes, add markdown preview split or as i type and preview in browser, explore the possibility to use sublime-text plugins/packages for languages lsp etc",
   "target": {
@@ -10,7 +10,7 @@
   "status": "ready",
   "note": "Ready: 2 of 3 checks pass; 1 comparison remains unverified.",
   "created_ms": 1793869182278,
-  "updated_ms": 1796911666854,
+  "updated_ms": 1797244890396,
   "checks": [
     {
       "round": 1,
@@ -2267,14 +2267,464 @@
       "unknowns": [
         "Mechanics behavior has not been measured against app/mechanics.json."
       ]
+    },
+    {
+      "round": 64,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796983402908
+    },
+    {
+      "round": 64,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796983410708
+    },
+    {
+      "round": 64,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796983410745,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 65,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796997230797
+    },
+    {
+      "round": 65,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796997243304
+    },
+    {
+      "round": 65,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796997243352,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 66,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796997230797
+    },
+    {
+      "round": 66,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796997243304
+    },
+    {
+      "round": 66,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796997243352,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 67,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796997876897
+    },
+    {
+      "round": 67,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796997885801
+    },
+    {
+      "round": 67,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796997885844,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 68,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796998124961
+    },
+    {
+      "round": 68,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796998134356
+    },
+    {
+      "round": 68,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796998134393,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 69,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796998124961
+    },
+    {
+      "round": 69,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796998134356
+    },
+    {
+      "round": 69,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796998134393,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 70,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796998124961
+    },
+    {
+      "round": 70,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796998134356
+    },
+    {
+      "round": 70,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796998134393,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 71,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1796998124961
+    },
+    {
+      "round": 71,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1796998134356
+    },
+    {
+      "round": 71,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1796998134393,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 72,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1797000097082
+    },
+    {
+      "round": 72,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797000102740
+    },
+    {
+      "round": 72,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797000102777,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 73,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1797000544530
+    },
+    {
+      "round": 73,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797000550398
+    },
+    {
+      "round": 73,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797000550440,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 74,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1797235558343
+    },
+    {
+      "round": 74,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797235568326
+    },
+    {
+      "round": 74,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797235568377,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 75,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1797237361347
+    },
+    {
+      "round": 75,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797237374105
+    },
+    {
+      "round": 75,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797237374172,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 76,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1797237361347
+    },
+    {
+      "round": 76,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797237374105
+    },
+    {
+      "round": 76,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797237374172,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
+    },
+    {
+      "round": 77,
+      "check": "build",
+      "passed": true,
+      "similarity": null,
+      "note": "Build succeeded.",
+      "artifacts": [],
+      "at_ms": 1797237361347
+    },
+    {
+      "round": 77,
+      "check": "app-screenshot",
+      "passed": true,
+      "similarity": null,
+      "note": "The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.",
+      "artifacts": [
+        "checks\\round-0\\screenshot.png"
+      ],
+      "at_ms": 1797237374105
+    },
+    {
+      "round": 77,
+      "check": "mechanics",
+      "passed": true,
+      "similarity": null,
+      "note": "app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.",
+      "artifacts": [],
+      "at_ms": 1797237374172,
+      "unknowns": [
+        "Mechanics behavior has not been measured against app/mechanics.json."
+      ]
     }
   ],
   "agent_session": "74e0e439-c995-4cd7-ba69-e3d33676bbd2",
   "agent_session_by": "claude-code",
   "agent_session_deep": true,
   "capture_deep": true,
-  "allowed_actions": [],
-  "last_reply": "I saved today's progress in the plan file in the project and made no code change, so there was no new build or check. The last build passes.\n\n**Done:**\n- The program is renamed Boki Edit.\n- It uses the MIT licence.\n- Sublime's languages and colour schemes are built in.\n- Sublime is no longer read while the program runs.\n\n**Next time, in this order:**\n1. Open files in several languages (Python, Rust, HTML, Go, SQL), switch colour schemes, and check the Language Packages window without Sublime in the way.\n2. Try drag-and-drop of text, bracket folding, the hexadecimal view and the rsms sidebar and tab colours.\n3. Check why ActionScript failed to load before.\n4. Rename the \"Bojan Night\" and \"Bojan Day\" colour schemes to Boki, if you want.\n5. Fold by language syntax and save folds between sessions, and make the hexadecimal view editable.\n6. Find why the screenshot score dropped from about 86% to about 68%.\n7. Keep the bundled language files private, as they keep their own licences. Don't publish this build with them included.\n\nSee you tomorrow.",
+  "allowed_actions": [
+    "tool:build_command_run"
+  ],
+  "last_reply": "Yes, a short list is left. Everything on your original request is built: the colorizer, Markdown preview, themes, bundled languages and the rename.\n\n**Needs you to test by hand** (I built these but can't use a mouse here):\n- The right-click menu: hover, clicks and the new look.\n- The colour-scheme list scrolling with the wheel.\n- Double-clicking the empty tab bar to open a new file.\n- Dragging text, including dropping it at the end of a file.\n- The file-type icons and the git branch in the status bar.\n- Ctrl+Shift+C for the colour picker, Ctrl+, for Settings and Ctrl+Shift+, for Key Bindings.\n\n**Not done:**\n1. Folding by language syntax and saving folds between sessions. Folding works by indentation and brackets only.\n2. The git branch has no change-count badge like Sublime's.\n3. \"Reveal in Side Bar\" opens the side bar but does not highlight the file in the tree.\n4. ActionScript files are coloured as JavaScript, because its own definition is too big for the highlighter.\n5. The side bar and status bar follow the colour scheme, while Sublime keeps fixed blue-grey. I can add an option for Sublime's fixed colours if you want them.\n6. Craft Anything's screenshot check scores about 55% against your reference, and its behaviour check against the mechanics sheet can't be completed.\n7. The 209 bundled language files and the Sublime colour schemes are for your own use only. Don't publish a build that contains them.\n\nNot planned, by your decision: Sublime's own `.sublime-theme` files and Python plugins.\n\nI'd suggest testing the first list next. If any of it misbehaves, a screenshot is the fastest way for me to fix it.",
   "asset_budget_usd": 5.0,
   "generate_assets": false,
   "decompiled": true

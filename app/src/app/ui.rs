@@ -62,6 +62,55 @@ mod tests {
     }
 }
 
+/// A small file-type icon like the original's: a page for text and code, a picture frame for images and
+/// "101 / 011" for binary-looking files (pdf, office documents, archives, programs).
+fn file_icon(p: &egui::Painter, at: egui::Pos2, name: &str, c: Color32) {
+    let ext = name.rsplit('.').next().map(|e| e.to_ascii_lowercase()).filter(|_| name.contains('.')).unwrap_or_default();
+    let stroke = egui::Stroke::new(1.0, c);
+    let page = egui::Rect::from_min_size(egui::pos2(at.x, at.y - 7.0), egui::vec2(12.0, 14.0));
+    let kind = match ext.as_str() {
+        "png" | "jpg" | "jpeg" | "gif" | "bmp" | "webp" | "ico" | "svg" | "tif" | "tiff" => 1,
+        "pdf" | "xlsx" | "xls" | "docx" | "doc" | "pptx" | "ppt" | "zip" | "rar" | "7z" | "exe" | "dll" | "bin" | "iso" | "msi" | "dat" | "gz" | "tar" | "mp3" | "mp4" | "mkv" | "avi" | "wav" | "ttf" | "otf" | "woff" | "woff2" | "db" | "sqlite" => 2,
+        "" | "txt" | "md" | "log" => 3,
+        _ => 0,
+    };
+    if kind == 1 {
+        p.rect_stroke(egui::Rect::from_min_size(egui::pos2(at.x - 1.0, at.y - 5.5), egui::vec2(14.0, 11.0)), 1.0, stroke, egui::StrokeKind::Inside);
+        p.add(egui::Shape::convex_polygon(vec![egui::pos2(at.x + 1.5, at.y + 4.0), egui::pos2(at.x + 5.0, at.y - 1.0), egui::pos2(at.x + 8.0, at.y + 4.0)], c, egui::Stroke::NONE));
+        p.circle_filled(egui::pos2(at.x + 9.5, at.y - 2.5), 1.4, c);
+        return;
+    }
+    p.rect_stroke(page, 1.0, stroke, egui::StrokeKind::Inside);
+    if kind == 2 {
+        let f = FontId::monospace(6.0);
+        p.text(egui::pos2(page.center().x, page.top() + 4.3), egui::Align2::CENTER_CENTER, "101", f.clone(), c);
+        p.text(egui::pos2(page.center().x, page.top() + 9.7), egui::Align2::CENTER_CENTER, "011", f, c);
+    } else {
+        for i in 0..3 {
+            let y = page.top() + 4.0 + i as f32 * 3.0;
+            p.hline(page.left() + 3.0..=page.right() - if i == 2 { 5.0 } else { 3.0 }, y, stroke);
+        }
+    }
+}
+
+/// Name of the git branch of the repository that contains `p` (a file or a folder), if any.
+fn git_branch(p: Option<&Path>) -> Option<String> {
+    let mut cur = p?.to_path_buf();
+    loop {
+        let head = cur.join(".git").join("HEAD");
+        if let Ok(t) = std::fs::read_to_string(&head) {
+            let t = t.trim();
+            return Some(match t.strip_prefix("ref: refs/heads/") {
+                Some(b) => b.to_string(),
+                None => t.chars().take(7).collect(),
+            });
+        }
+        if !cur.pop() {
+            return None;
+        }
+    }
+}
+
 /// One row of the folder tree (kind: 0 file, 1 closed folder, 2 open folder), drawn edge to edge like the original's.
 fn tree_row(ui: &mut egui::Ui, id: egui::Id, depth: usize, name: &str, kind: u8, active: bool, ufs: f32) -> egui::Response {
     let rsms: Option<[Color32; 3]> = ui.ctx().data(|d| d.get_temp(egui::Id::new("rsms_cols")));
@@ -89,6 +138,9 @@ fn tree_row(ui: &mut egui::Ui, id: egui::Id, depth: usize, name: &str, kind: u8,
         if kind == 2 {
             ui.painter().rect_filled(egui::Rect::from_min_max(egui::pos2(x0 + 11.0, cy - 3.0), egui::pos2(x0 + 22.0, cy + 3.0)), 0.0, theme::hsl(215.0, 0.10, 0.15));
         }
+    }
+    if kind == 0 {
+        file_icon(ui.painter(), egui::pos2(x0 + 9.0, cy), name, grey);
     }
     let col = match rsms {
         Some(c) => if active { c[2] } else if kind > 0 { c[1] } else { c[0] },
@@ -177,6 +229,19 @@ impl App {
                     // original: "Spaces: %d" / "Tab Size: %d" (sub_1400eb0e2)
                     let ind = if self.s.translate_tabs { format!("Spaces: {}", self.s.tab_size) } else { format!("Tab Size: {}", self.s.tab_size) };
                     ui.label(small(ind));
+                }
+                if let Some(b) = git_branch(d.path.as_deref().or(self.all_folders().first().map(|p| p.as_path()))) {
+                    // the original shows the branch of the repository the file is in, with a small branch icon
+                    let r = ui.label(small(b));
+                    let c = r.rect.left_center() - egui::vec2(10.0, 0.0);
+                    let col = mix(p.fg, p.status_bg, 0.35);
+                    let (a, bb, cc) = (c + egui::vec2(-2.5, 5.0), c + egui::vec2(-2.5, -5.0), c + egui::vec2(3.0, -2.0));
+                    ui.painter().line_segment([a, bb], egui::Stroke::new(1.2, col));
+                    ui.painter().line_segment([cc, c + egui::vec2(-2.5, 1.5)], egui::Stroke::new(1.2, col));
+                    for q in [a, bb, cc] {
+                        ui.painter().circle_stroke(q, 1.8, egui::Stroke::new(1.2, col));
+                    }
+                    ui.add_space(10.0);
                 }
                 if self.s.show_line_endings {
                     let le = match d.line_ending {
@@ -497,7 +562,8 @@ impl App {
         let style = self.s.theme.tab_style;
         let ufs = self.s.theme.ui_font_size;
         let group_sel = self.group_active.get(group).copied().flatten();
-        egui::ScrollArea::horizontal()
+        let mut tab_rects: Vec<egui::Rect> = Vec::new();
+        let tabs_area = egui::ScrollArea::horizontal()
             .id_salt(("tabs", group))
             .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
             .show(ui, |ui| {
@@ -510,6 +576,7 @@ impl App {
                         let galley = ui.painter().layout_no_wrap(d.title.clone(), font.clone(), p.fg);
                         let w = (galley.size().x + 52.0).clamp(48.0, 180.0);
                         let (rect, resp) = ui.allocate_exact_size(egui::vec2(w, 32.0), egui::Sense::click());
+                        tab_rects.push(rect);
                         let hovered = resp.hovered();
                         let fill = if sel { p.tab_active } else if hovered { p.tab_hover } else { p.tab_inactive };
                         let r = rect.with_min_y(rect.top() + if style == TabStyle::Square { 0.0 } else { 3.0 });
@@ -568,6 +635,13 @@ impl App {
                     }
                 });
             });
+        // double-click on the empty part of the tab strip opens a new file (like Sublime)
+        let dbl = ui.input(|i| if i.pointer.button_double_clicked(egui::PointerButton::Primary) { i.pointer.interact_pos() } else { None });
+        if let Some(pp) = dbl {
+            if tabs_area.inner_rect.contains(pp) && !tab_rects.iter().any(|r| r.contains(pp)) {
+                self.run("new");
+            }
+        }
         if let Some(i) = close {
             self.close_doc(i);
         } else if let Some(i) = activate {
@@ -856,6 +930,7 @@ impl App {
                 }
                 if r.changed() {
                     self.pal_sel = 0;
+                    self.pal_last_sel = None;
                 }
                 let items: Vec<(String, String, String)> = match mode {
                     PaletteMode::Commands => self.commands().into_iter().map(|(l, id, sc)| (l.to_string(), id.to_string(), sc.to_string())).collect(),
@@ -894,12 +969,18 @@ impl App {
                     filtered.sort_by_key(|(s, _)| -*s);
                 }
                 filtered.truncate(200);
+                let mut sel_moved = false;
                 if ui.input(|i| i.key_pressed(Key::ArrowDown)) {
                     self.pal_sel = (self.pal_sel + 1).min(filtered.len().saturating_sub(1));
+                    sel_moved = true;
                 }
                 if ui.input(|i| i.key_pressed(Key::ArrowUp)) {
                     self.pal_sel = self.pal_sel.saturating_sub(1);
+                    sel_moved = true;
                 }
+                // scroll to the selection only when the keys moved it (otherwise dragging the scroll bar snaps back)
+                let first_frame = self.pal_last_sel != Some(self.pal_sel) && !sel_moved && self.pal_last_sel.is_none();
+                self.pal_last_sel = Some(self.pal_sel);
                 if ui.input(|i| i.key_pressed(Key::Enter)) {
                     if let Some((_, it)) = filtered.get(self.pal_sel) {
                         chosen = Some(it.1.clone());
@@ -920,7 +1001,7 @@ impl App {
                                 r
                             })
                             .inner;
-                        if sel {
+                        if sel && (sel_moved || first_frame) {
                             resp.scroll_to_me(None);
                         }
                         if resp.clicked() {
@@ -1860,6 +1941,9 @@ impl App {
             match_tags: self.s.match_tags,
             scroll_speed: self.s.scroll_speed,
             block_caret: self.s.block_caret,
+            menu_md: self.docs.get(idx).map(|d| d.is_markdown()).unwrap_or(false),
+            menu_path: self.docs.get(idx).map(|d| d.path.is_some()).unwrap_or(false),
+            menu_dirty: self.docs.get(idx).map(|d| d.dirty()).unwrap_or(false),
             rulers: &rulers,
             spell: &spell_ranges,
             wrap_column: self.s.wrap_column,
@@ -1889,6 +1973,10 @@ impl App {
         let id = egui::Id::new(("doc", doc.id));
         let out = editor::editor_view(ui, id, &mut doc.text, &mut doc.view, &cfg);
         let doc_id = doc.id;
+        if let Some(c) = out.menu {
+            let cx = ui.ctx().clone();
+            self.dispatch(c, &cx);
+        }
         if idx == self.active && (out.changed || self.suggest.is_some()) {
             self.refresh_suggest(out.caret_pos);
         }

@@ -18,9 +18,10 @@ pub mod features;
 mod keys;
 mod keytest;
 mod keytests;
-mod menus;
+pub mod menus;
 mod multi_ops;
 mod folding;
+mod filecmds;
 mod soft;
 mod userkeys;
 mod userprefs;
@@ -139,7 +140,7 @@ fn le_system() -> String { "system".into() }
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            scheme: "Bojan Night".into(),
+            scheme: "Boki Night".into(),
             theme: ThemeOptions::default(),
             show_sidebar: false,
             show_minimap: true,
@@ -341,6 +342,7 @@ pub struct App {
     palette: Option<PaletteMode>,
     pal_query: String,
     pal_sel: usize,
+    pal_last_sel: Option<usize>,
     pal_focus: bool,
     find: FindState,
     win_theme: bool,
@@ -477,6 +479,7 @@ impl App {
             palette: None,
             pal_query: String::new(),
             pal_sel: 0,
+            pal_last_sel: None,
             pal_focus: false,
             find: FindState { wrap: true, highlight: true, ..Default::default() },
             win_theme: false,
@@ -956,6 +959,7 @@ impl App {
             ("Edit: Wrap Paragraph at Ruler", "wrap_at:0", "Alt+Q"),
             ("Edit: Show Completions", "complete", "Ctrl+Space"),
             ("Edit: Toggle Diff Hunk", "toggle_diff", "Ctrl+K, Ctrl+/"),
+            ("Edit: Insert Color with Color Picker", "insert_color", "Ctrl+Shift+C"),
             ("Edit: Fold Tag Attributes", "fold_tag", "Ctrl+K, Ctrl+T"),
             ("Tab Selection: Select to Left", "tabs_select_left", "Ctrl+J, Ctrl+Shift+Left"),
             ("Tab Selection: Select to Right", "tabs_select_right", "Ctrl+J, Ctrl+Shift+Right"),
@@ -1024,8 +1028,8 @@ impl App {
             ("Project: Close Project", "close_project", ""),
             ("Project: Add Folder…", "add_folder", ""),
             ("Project: Refresh Folders", "refresh_folders", ""),
-            ("Preferences: Settings", "settings", ""),
-            ("Preferences: Key Bindings", "key_bindings", ""),
+            ("Preferences: Settings", "settings", "Ctrl+,"),
+            ("Preferences: Key Bindings", "key_bindings", "Ctrl+Shift+,"),
             ("Preferences: Customize Color Scheme", "customize_scheme", ""),
             ("Preferences: Choose Font…", "choose_font", ""),
             ("Preferences: Reset Font Size", "font_reset", "Ctrl+0"),
@@ -1177,6 +1181,7 @@ impl App {
         self.palette = Some(m);
         self.pal_query.clear();
         self.pal_sel = 0;
+        self.pal_last_sel = None;
         self.pal_focus = true;
         self.pal_items = self.palette_items(m);
         if m == PaletteMode::Files {
@@ -1567,7 +1572,9 @@ impl eframe::App for App {
             }
         }
         if let (Some(r), Some(p)) = (rect, pos) {
-            if r.contains(p) {
+            // not when a pop-up, the palette or a window is over the text (they scroll themselves)
+            let over_text = ctx.layer_id_at(p).map(|l| l.order == egui::Order::Background).unwrap_or(true);
+            if r.contains(p) && over_text {
                 let mut sum = 0.0f32;
                 raw_input.events.retain(|e| match e {
                     egui::Event::MouseWheel { unit: egui::MouseWheelUnit::Line, delta, modifiers, .. } if modifiers.is_none() => {
@@ -1742,6 +1749,15 @@ impl eframe::App for App {
             if args.iter().any(|a| a == "--show-keys") {
                 self.settings_open = true;
                 self.settings_section = 4;
+            }
+        }
+        // plain --screenshot run: show the Welcome sample with the side bar and the Markdown preview,
+        // the same view as the person's reference picture (a normal start is an empty file)
+        if self.shot.is_some() && self.frame == 3 && std::env::args().filter(|a| a.starts_with("--")).count() == 1 {
+            self.open_samples();
+            self.s.show_sidebar = true;
+            if let Some(i) = self.docs.iter().position(|d| d.title == "Welcome.md") {
+                self.active = i;
             }
         }
         // --demo-typing (screenshot runs only): type into a new file to test Enter / Tab

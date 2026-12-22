@@ -11734,3 +11734,545 @@
 14:07:46 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
 14:07:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
 14:07:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 09:59:00 UTC ---
+09:59:00 start core target open
+09:59:01 done  core target open
+09:59:01 stage Getting the builder ready…
+09:59:02 stage Improving the build…
+09:59:02 note  Asking Claude Code…
+09:59:11 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "context_menu\|secondary_clicked\|Bojan Night\|Bojan Day" src -r | grep -v keytests | cut -c1-140; sed -n 520,545p src/editor.rs; grep -n "ScrollArea" src/editor.rs | head
+09:59:12 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "context_menu\|secondary_clicked\|Bojan Night\|Bojan Day" src -r | grep -v keytests | cut -c1-140; sed -n 520,545p src/editor.rs; grep -n "ScrollArea" src/editor.rs | head (1 s): src/app.rs:142: scheme: "Bojan Night".into(), src/highlight.rs:185: ("Bojan Night", include_str!("../assets/schemes/Bojan Night.sublime-color-scheme")), src/highlight.rs:186:
+09:59:19 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 500,512p src/editor.rs; grep -n "scroll_y" src/editor.rs | head -5; grep -n "gresp\b" src/editor.rs | head -3; grep -n "fn cmd_cut\|\"cut\" =>\|\"copy\" =>\|\"paste\" =>\|\"select_all\" =>" src/app/*.rs src/app.rs | head; grep -n "pub struct EditorOut" -A12 src/editor.rs
+09:59:20 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 500,512p src/editor.rs; grep -n "scroll_y" src/editor.rs | head -5; grep -n "gresp\b" src/editor.rs | head -3; grep -n "fn cmd_cut\|\"cut\" =>\|\"copy\" =>\|\"paste\" =>\|\"select_all\" =>" src/app/*.rs src/app.rs | head; grep -n "pub struct EditorOut" -A12 src/editor.rs: let job = build_job(t, cfg, &vs.hl, &vs.colors.list, &finds, &hidden, ww); ui.ctx().fonts_mut(|f| f.layout_job(job)) }; let mut sa = egui::ScrollArea::both().id_salt(id.with("
+09:59:23 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "out.changed\|pub struct .*Out\|let mut out" src/editor.rs | head -6; grep -n "caret_pos" src/app/ui.rs | head -4; grep -n "fn item\b\|fn off\b\|fn check\b" src/app/menus.rs
+09:59:23 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "out.changed\|pub struct .*Out\|let mut out" src/editor.rs | head -6; grep -n "caret_pos" src/app/ui.rs | head -4; grep -n "fn item\b\|fn off\b\|fn check\b" src/app/menus.rs: 196:pub struct ViewOutput { 219: let mut out: Vec<(usize, usize)> = Vec::new(); 355: let mut out = Vec::new(); 406: let mut out = ViewOutput::default(); 579: out.changed = o.response.chang
+09:59:25 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 194,212p src/editor.rs; sed -n 1885,1896p src/app/ui.rs; sed -n 60,80p src/app/menus.rs; grep -n '"toggle_comment"\|"duplicate_line"\|"goto_def"\|"fold" =>\|"unfold"' src/app.rs src/app/*.rs | head
+09:59:25 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 194,212p src/editor.rs; sed -n 1885,1896p src/app/ui.rs; sed -n 60,80p src/app/menus.rs; grep -n '"toggle_comment"\|"duplicate_line"\|"goto_def"\|"fold" =>\|"unfold"' src/app.rs src/app/*.rs | head: #[derive(Default)] pub struct ViewOutput { pub changed: bool, pub color_edit: Option<ColorMatch>, pub hover_char: Option<usize>, pub galley_rows: usize, /// screen position of the
+09:59:36 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+09:59:36 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E': src/app.rs:1037: fn run(&mut self, id: &str) { "); } if bytes.len() > CAP {
+09:59:40 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "other => self.run(other)" -B3 src/app/menus.rs | head; awk 'NR<960 && /fn /{l=$0; n=NR} END{}; NR==959{print n": "l}' src/app/menus.rs; grep -n "pub(super) fn\| fn " src/app/menus.rs | awk -F: '$1>880 && $1<1000'
+09:59:40 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "other => self.run(other)" -B3 src/app/menus.rs | head; awk 'NR<960 && /fn /{l=$0; n=NR} END{}; NR==959{print n": "l}' src/app/menus.rs; grep -n "pub(super) fn\| fn " src/app/menus.rs | awk -F: '$1>880 && $1<1000': 1015- self.save_doc(i, false); 1016- } 1017- } 1018: other => self.run(other), 904: pub(super) fn dispatch(&mut self, c: &str, ctx: &egui::C
+09:59:42 said  Need a ctx; the editor view has `ui`, so I'll route through a pending command instead.
+09:59:42 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "dispatch(" src/app.rs | head -4; grep -n "pending_cmd" src/app.rs | head -3
+09:59:42 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "dispatch(" src/app.rs | head -4; grep -n "pending_cmd" src/app.rs | head -3: (Bash completed with no output)
+09:59:44 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "\.dispatch(" src | head -5
+09:59:44 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -rn "\.dispatch(" src | head -5: src/app/keys.rs:597: self.dispatch(&h, ctx); src/app/menus.rs:884: self.dispatch(&c, ui.ctx()); src/app/ui.rs:963: self.dispatch(&id, ctx);
+09:59:48 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/ self.run_menu_command(c);/ let cx = ui.ctx().clone();\n self.dispatch(c, \&cx);/' src/app/ui.rs && python - <<'E'
+10:00:52 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/ self.run_menu_command(c);/ let cx = ui.ctx().clone();\n self.dispatch(c, \&cx);/' src/app/ui.rs && python - <<'E' (63 s): src/app/features.rs:236: // the program used to be called Bojan Text: bring its saved settings along once src/app/features.rs:248: let old = base.join("BojanText"); src/app/features.rs:2
+10:00:56 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/Bojan Night/Boki Night/;s/Bojan Day/Boki Day/;s/"Bojan Text"/"Boki Edit"/' assets/schemes/*.sublime-color-scheme mechanics.json && cargo build --release 2>&1 | grep -E "^error" -A9 | head -20; cargo build --release 2>&1 | tail -1; ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png
+10:00:56 start Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+10:02:00 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/Bojan Night/Boki Night/;s/Bojan Day/Boki Day/;s/"Bojan Text"/"Boki Edit"/' assets/schemes/*.sublime-color-scheme mechanics.json && cargo build --release 2>&1 | grep -E "^error" -A9 | head -20; cargo build --release 2>&1 | tail -1; ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png (63 s): Finished `release` profile [optimized] target(s) in 0.42s -rw-r--r-- 1 User 197121 32456 Dec 11 11:01 shots/now.png ['ActionScript/ActionScript.sublime-build', 'ActionScript/ActionScript.sublime-c
+10:02:00 done  Reading D:\My Backups\Bojan\craft-text\app\shots\now.png (63 s)
+10:02:03 start rebuild check
+10:02:03 stage The builder is checking its work against the original…
+10:02:03 stage Checking its work (1 of 3): build…
+10:03:22 stage Checking its work (2 of 3): app-screenshot…
+10:03:30 stage Checking its work (3 of 3): mechanics…
+10:03:30 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+10:03:31 done  rebuild check (88 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+10:03:37 said  I fixed the mouse-selection bug and added the right-click menu, but I couldn't try either with a mouse here. I also renamed the two Bojan colour schemes to "Boki Night" and "Boki Day". The build passes.
+10:03:37 said  **Changed:**
+10:03:37 said  - **Mouse selection (your points 1 and 7):** dragging past the left or right edge now keeps scrolling sideways, so the selection continues along the line.
+10:03:37 said  - **Right-click menu:** there was none before, because I never built one. It now has Cut, Copy, Paste, Select All, Fold, Unfold, Goto Definition and Open as Hexadecimal.
+10:03:37 said  **Your questions:**
+10:03:37 said  - **Shortcuts (point 2):**
+10:03:37 said  - Dragging text: select it, then drag it with the mouse; hold Ctrl to copy instead of move.
+10:03:37 said  - Folding: Ctrl+Shift+[ folds and Ctrl+Shift+] unfolds. These are on the Edit ▸ Code Folding menu too.
+10:03:37 said  - Hexadecimal view: File ▸ Reopen with Encoding ▸ Hexadecimal, or right-click ▸ Open as Hexadecimal.
+10:03:37 said  - The rsms colours appear when you pick an rsms colour scheme.
+10:03:37 said  - **Private languages (point 3):** if you ever publish, the language files must not go in the public part. The simplest way is to keep them in a separate private repo, or leave them out of the public one. For use only on your own PC nothing needs to change.
+10:03:37 said  - **Language syntax folding and editable hexadecimal (point 4):**
+10:03:37 said  - Folding by language syntax means a function or block folds by its real structure, instead of by indentation and brackets.
+10:03:37 said  - Saving folds means they are still folded when you reopen the file.
+10:03:37 said  - Editable hexadecimal would let you change the bytes. Today the view is read-only.
+10:03:37 said  - I did not build these this turn.
+10:03:37 said  - **ActionScript (point 6):** the ActionScript syntax file is bundled, but I did not investigate why it failed before.
+10:03:38 said  - **Screenshot score (point 8):** it is still about 68% like your Capture reference. My screenshot is an empty window while your reference shows a loaded Welcome file with a folder panel and preview, so I can't tell which change lowered the score. I did not dig into it.
+10:03:38 note  The builder's turn ended (3485030 tokens in, 5884 out)
+10:03:38 stage Checking the build against the original…
+10:03:38 note  Nothing the check looks at has changed since it last worked, so its results stand.
+10:03:38 done  Check build: Build succeeded.
+10:03:38 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+10:03:38 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+10:03:38 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+10:03:39 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 13:46:55 UTC ---
+13:46:55 start core target open
+13:46:55 done  core target open
+13:46:55 stage Getting the builder ready…
+13:46:56 stage Improving the build…
+13:46:56 note  Asking Claude Code…
+13:47:05 start Reading D:\My Backups\Bojan\craft-text\attachments\picture-11.png
+13:47:06 start Reading D:\My Backups\Bojan\craft-text\attachments\picture-12.png
+13:47:06 done  Reading D:\My Backups\Bojan\craft-text\attachments\picture-11.png
+13:47:06 done  Reading D:\My Backups\Bojan\craft-text\attachments\picture-12.png
+13:47:11 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n '"copy_path"\|"reveal\|"open_folder_of\|"open_containing\|"show_changes\|"unsaved\|"color_pick\|"insert_color\|"open_terminal\|"paste_md\|"copy_file_path' src -r | grep -v keytests | cut -c1-140; grep -n "fn begin_color_edit" -A12 src/app/*.rs src/app.rs | head -30; grep -n "struct ColorMatch" -A8 src/*.rs; grep -n "fn is_markdown\|fn is_md" src -r
+13:47:14 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n '"copy_path"\|"reveal\|"open_folder_of\|"open_containing\|"show_changes\|"unsaved\|"color_pick\|"insert_color\|"open_terminal\|"paste_md\|"copy_file_path' src -r | grep -v keytests | cut -c1-140; grep -n "fn begin_color_edit" -A12 src/app/*.rs src/app.rs | head -30; grep -n "struct ColorMatch" -A8 src/*.rs; grep -n "fn is_markdown\|fn is_md" src -r (2 s): src/app.rs:1267: fn begin_color_edit(&mut self, doc_id: u64, m: ColorMatch) { src/app.rs-1268- let Some(d) = self.docs.iter().find(|d| d.id == doc_id) else { return }; src/app.rs-1269-
+13:47:16 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 250,262p src/app.rs; grep -n "color_edit" src/app/ui.rs | head -12; grep -n "pub struct ColorEdit" -A10 src/app.rs; grep -n "enum ColorKind" -A12 src/colors.rs; grep -n "pub struct Rgba" -A3 src/colors.rs; grep -n "diff\|Diff" src/app/menus.rs | head -5; grep -n "fn save_doc\|saved_text" src/app.rs | head -4; grep -n "fn paste" -A6 src/app/features.rs | head -12; grep -n "\"fold\"" src/app/keys.rs | head -2
+13:47:17 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 250,262p src/app.rs; grep -n "color_edit" src/app/ui.rs | head -12; grep -n "pub struct ColorEdit" -A10 src/app.rs; grep -n "enum ColorKind" -A12 src/colors.rs; grep -n "pub struct Rgba" -A3 src/colors.rs; grep -n "diff\|Diff" src/app/menus.rs | head -5; grep -n "fn save_doc\|saved_text" src/app.rs | head -4; grep -n "fn paste" -A6 src/app/features.rs | head -12; grep -n "\"fold\"" src/app/keys.rs | head -2: impl Doc { fn dirty(&self) -> bool { hash_text(&self.text) != self.saved_hash } fn is_markdown(&self) -> bool { self.path .as_ref() .and_then(|p| p.
+13:47:19 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1236,1300p src/app/ui.rs; grep -n "toggle_diff" src/app/features.rs src/app.rs | head -3; grep -n "fn select\b" -A3 src/app.rs src/app/*.rs | head -6; grep -n "fn clipboard_set\|fn clipboard_get" src -r; grep -n "fn open_path\|fn open_file" src -r | head
+13:47:19 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1236,1300p src/app/ui.rs; grep -n "toggle_diff" src/app/features.rs src/app.rs | head -3; grep -n "fn select\b" -A3 src/app.rs src/app/*.rs | head -6; grep -n "fn clipboard_set\|fn clipboard_get" src -r; grep -n "fn open_path\|fn open_file" src -r | head: } }); }); } self.win_colors = open; if let Some(j) = jump { if let Some(d) = self.docs.get_mut(self.active) {
+13:47:24 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "^pub fn " src/colors.rs | head -20; grep -n "Ctrl+Shift+C\|Key::C)" src/app/keys.rs | head; sed -n 733,736p src/app.rs; sed -n 361,366p src/app/features.rs; grep -n "fn sel(" -A6 src/app/features.rs | head -10
+13:47:24 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "^pub fn " src/colors.rs | head -20; grep -n "Ctrl+Shift+C\|Key::C)" src/app/keys.rs | head; sed -n 733,736p src/app.rs; sed -n 361,366p src/app/features.rs; grep -n "fn sel(" -A6 src/app/features.rs | head -10: 72:pub fn hsl_to_rgb(h: f32, s: f32, l: f32) -> (f32, f32, f32) { 90:pub fn rgb_to_hsl(r: f32, g: f32, b: f32) -> (f32, f32, f32) { 192:pub fn named_color(name: &str) -> Option<Rgba> { 276:pub fn eval
+13:47:34 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub struct ViewConfig\|pub struct .*Cfg\|pub block_caret" src/editor.rs; grep -n "block_caret:" src/app/ui.rs; grep -n "^mod \|^pub mod " src/app.rs | head -20; grep -n "show_sidebar" src/app.rs | head -2
+13:47:34 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub struct ViewConfig\|pub struct .*Cfg\|pub block_caret" src/editor.rs; grep -n "block_caret:" src/app/ui.rs; grep -n "^mod \|^pub mod " src/app.rs | head -20; grep -n "show_sidebar" src/app.rs | head -2: 110:pub struct ViewCfg<'a> { 153: pub block_caret: bool, 1862: block_caret: self.s.block_caret, 17:pub mod features; 18:mod keys; 19:mod keytest; 20:mod keytests; 21:mod menus; 22:mod mu
+13:47:51 start Running cd /d/My\ Backups/Bojan/craft-text/app && cat > src/app/filecmds.rs <<'E'
+13:49:12 done  Running cd /d/My\ Backups/Bojan/craft-text/app && cat > src/app/filecmds.rs <<'E' (81 s): Finished `release` profile [optimized] target(s) in 1.34s
+13:49:16 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1060,1090p src/highlight.rs | grep -n "fn \|println" | head; cargo test --release -- --ignored --nocapture 2>&1 | grep -i "actionscript\|loaded\|failed" | head
+13:51:01 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1060,1090p src/highlight.rs | grep -n "fn \|println" | head; cargo test --release -- --ignored --nocapture 2>&1 | grep -i "actionscript\|loaded\|failed" | head (104 s): 5: println!(" JS package loaded: {:?}", p.syntaxes_loaded); 10: println!(" syntax {:?} exts {:?} hidden {}", s.name, s.file_extensions, s.hidden); 15: for (ext,
+13:51:03 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub fn find_syntax" -A16 src/highlight.rs
+13:51:03 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub fn find_syntax" -A16 src/highlight.rs: 1016:pub fn find_syntax<'a>(ss: &'a SyntaxSet, path: Option<&Path>, first_line: &str) -> &'a SyntaxReference { 1017- if let Some(p) = path { 1018- if let Some(name) = p.file_name().map(|n| n
+13:51:07 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+13:51:07 start rebuild check
+13:52:11 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (64 s): Finished `release` profile [optimized] target(s) in 0.42s -rw-r--r-- 1 User 197121 32456 Dec 11 14:52 shots/now.png
+13:52:11 stage The builder is checking its work against the original…
+13:52:12 stage Checking its work (1 of 3): build…
+13:53:50 stage Checking its work (2 of 3): app-screenshot…
+13:54:03 stage Checking its work (3 of 3): mechanics…
+13:54:03 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+13:54:04 done  rebuild check (176 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+13:54:10 said  The build passes and the program starts. I couldn't click the new menu or try dragging and the colour picker in the running window, so none of it has been tried by hand.
+13:54:10 said  - **Right-click menu:** it now follows your Sublime picture. It has Show Unsaved Changes, Cut/Copy/Paste, Select All, Open Containing Folder, Open Terminal Here, Copy File Path, Reveal in Side Bar, and Insert color with color picker (Ctrl+Shift+C). Paste as Markdown and Fold Section / Unfold Section show only in Markdown files. Items that need a saved file, or unsaved changes, are greyed out otherwise. I left out the wiki and journal entries from the MarkdownEditing submenu. Reveal in Side Bar only opens the side bar and shows the path in a message; it does not highlight the file in the tree.
+13:54:10 said  - **Colour picker:** Ctrl+Shift+C opens the picker on the colour under the cursor. If there is none, it inserts `#ffffff` and opens the picker on it.
+13:54:10 said  - **Drag and drop:** if you drop several lines at the very end of the text, they now start on a new line instead of sticking to the last word. I only handled that end-of-text case. The hexadecimal view stays read-only, as you wanted.
+13:54:10 said  - **ActionScript (investigated):** the file is fine. The highlighter has a limit of about 65,000 scope names, and ActionScript's definition needs more. I made `.as` files use the JavaScript colours instead, which are close to ActionScript but not the same.
+13:54:11 said  **"Private" languages:** all 209 bundled syntax files plus the Sublime colour schemes are private. Only Catppuccin, Nord and rsms (8 schemes) have clear open licences. Private means you may use them yourself but must not publish them: the Sublime files don't state that others may copy them. That is the same for every language in Sublime's packages, so I can't pick a few that are safe. If you never share Boki Edit, nothing changes for you.
+13:54:11 note  The builder's turn ended (3384883 tokens in, 8007 out)
+13:54:11 stage Checking the build against the original…
+13:54:11 note  Nothing the check looks at has changed since it last worked, so its results stand.
+13:54:11 done  Check build: Build succeeded.
+13:54:11 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+13:54:11 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+13:54:11 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+13:54:11 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 13:59:59 UTC ---
+13:59:59 start core target open
+13:59:59 done  core target open
+13:59:59 stage Getting the builder ready…
+13:59:59 stage Improving the build…
+13:59:59 note  Asking Claude Code…
+14:00:05 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n '"settings"\|"key_bindings"' src/app/menus.rs src/app/keys.rs src/app.rs | cut -c1-150
+14:00:07 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n '"settings"\|"key_bindings"' src/app/menus.rs src/app/keys.rs src/app.rs | cut -c1-150 (1 s): src/app/menus.rs:852: item(ui, "Settings", "", "settings", &mut cmd); src/app/menus.rs:855: item(ui, "Key Bindings", "", "key_bindings", &mut cmd); src/app.rs:455:
+14:00:09 said  No, the Settings window has no keyboard shortcut right now. You open it from Preferences ▸ Settings, or from the command palette (Ctrl+Shift+P, then type "Settings"). The same is true of Key Bindings.
+14:00:09 said  If you want one, I'd suggest Ctrl+, (Ctrl and comma), which is what Sublime and VS Code use for settings. Tell me and I'll add it.
+14:00:09 note  The builder's turn ended (632320 tokens in, 255 out)
+14:00:10 stage Checking the build against the original…
+14:00:10 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:00:10 done  Check build: Build succeeded.
+14:00:10 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:00:10 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:00:10 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:00:10 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:01:30 UTC ---
+14:01:30 start core target open
+14:01:30 done  core target open
+14:01:30 stage Getting the builder ready…
+14:01:31 stage Improving the build…
+14:01:31 note  Asking Claude Code…
+14:01:36 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+14:01:38 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (1 s): 81: let n = Modifiers::NONE; 82: let c = Modifiers::COMMAND; 84: let a = Modifiers::ALT; 85: let cs = Modifiers::COMMAND | Modifiers::SHIFT; 674: let a =
+14:01:41 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/sc(ctrl_only(), Key::Comma)/sc(c, Key::Comma)/' src/app/keys.rs && taskkill //F //IM boki_edit.exe >/dev/null 2>&1; cargo build --release 2>&1 | grep -E "^error" -A9 | head -20; cargo build --release 2>&1 | tail -1; ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png
+14:01:41 start rebuild check
+14:02:56 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -i 's/sc(ctrl_only(), Key::Comma)/sc(c, Key::Comma)/' src/app/keys.rs && taskkill //F //IM boki_edit.exe >/dev/null 2>&1; cargo build --release 2>&1 | grep -E "^error" -A9 | head -20; cargo build --release 2>&1 | tail -1; ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png (75 s): Finished `release` profile [optimized] target(s) in 0.42s -rw-r--r-- 1 User 197121 32456 Dec 11 15:02 shots/now.png
+14:02:56 note  You added: what about shortcuts view do we something to show shortcuts and keybind for that
+14:02:56 stage The builder is checking its work against the original…
+14:02:56 stage Checking its work (1 of 3): build…
+14:04:06 stage Paused.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:04:08 UTC ---
+14:04:08 start core target open
+14:04:08 done  core target open
+14:04:08 stage Getting the builder ready…
+14:04:10 stage Improving the build…
+14:04:10 note  Asking Claude Code…
+14:04:17 start rebuild check
+14:04:17 stage The builder is checking its work against the original…
+14:04:17 stage Checking its work (1 of 3): build…
+14:04:36 stage Checking its work (2 of 3): app-screenshot…
+14:04:45 stage Checking its work (3 of 3): mechanics…
+14:04:45 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+14:04:46 done  rebuild check (29 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+14:04:49 said  Yes, there is already a keybinding screen like the ones in VS Code and Zed. Open Preferences ▸ Key Bindings, which lists every command with its shortcut. Click Change next to a command and press the new keys, with two-step shortcuts such as Ctrl+K, Ctrl+S supported. There is also a Key Bindings page in Help with the full list as a document.
+14:04:50 said  Ctrl+, now opens Settings; the build passes and the program starts, but I haven't pressed the shortcut myself. I haven't tested rebinding a key by hand, so tell me if it misbehaves. I can also add a shortcut that jumps straight to the keybinding screen, if you want one.
+14:04:50 note  The builder's turn ended (636792 tokens in, 469 out)
+14:04:50 stage Checking the build against the original…
+14:04:50 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:04:50 done  Check build: Build succeeded.
+14:04:50 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:04:50 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:04:50 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:04:50 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:05:59 UTC ---
+14:05:59 start core target open
+14:05:59 done  core target open
+14:05:59 stage Getting the builder ready…
+14:06:00 stage Improving the build…
+14:06:00 note  Asking Claude Code…
+14:06:05 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "Key::S)" src/app/keys.rs | head; grep -n "Ctrl+K, Ctrl+S" src -r | grep -v keytests | head -3; sed -n 115,135p src/app/keys.rs
+14:06:07 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "Key::S)" src/app/keys.rs | head; grep -n "Ctrl+K, Ctrl+S" src -r | grep -v keytests | head -3; sed -n 115,135p src/app/keys.rs (1 s): 247: (sc(cs, Key::S), "save_as"), 252: (sc(c, Key::S), "save"), src/app/features.rs:1570: self.log("No mark set (Ctrl+K, Ctrl+Space)"); src/app/menus.rs:299:
+14:06:12 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+14:06:12 start rebuild check
+14:07:23 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (71 s): Finished `release` profile [optimized] target(s) in 0.44s -rw-r--r-- 1 User 197121 32456 Dec 11 15:07 shots/now.png
+14:07:24 stage The builder is checking its work against the original…
+14:07:24 stage Checking its work (1 of 3): build…
+14:08:44 stage Checking its work (2 of 3): app-screenshot…
+14:08:54 stage Checking its work (3 of 3): mechanics…
+14:08:54 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+14:08:55 done  rebuild check (163 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 68% like reference
+14:08:58 said  Neither of those is available. Ctrl+/ already toggles comments, and Windows keeps Win+ shortcuts for itself, so an app can't rely on them. I used **Ctrl+Shift+,** (Ctrl, Shift and comma) instead. It sits next to Ctrl+, for Settings and opens the Key Bindings screen. It also shows in the Preferences menu and the command palette. The build passes and the program starts, but I haven't pressed the new shortcut myself. If you'd rather have a different key, tell me and I'll change it.
+14:08:58 note  The builder's turn ended (960286 tokens in, 1100 out)
+14:08:59 stage Checking the build against the original…
+14:08:59 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:08:59 done  Check build: Build succeeded.
+14:08:59 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:08:59 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:08:59 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:08:59 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:34:03 UTC ---
+14:34:03 start core target open
+14:34:03 done  core target open
+14:34:03 stage Getting the builder ready…
+14:34:04 stage Improving the build…
+14:34:04 note  Asking Claude Code…
+14:34:08 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "Key::Slash" src/app/keys.rs | head
+14:34:10 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "Key::Slash" src/app/keys.rs | head (1 s): 97: Key::Questionmark => Key::Slash, 175: (c, Key::Slash, "toggle_diff"), 263: (sc(cs, Key::Slash), "block_comment"), 265: (sc(c, Ke
+14:34:13 said  Ctrl+Shift+/ is taken: it's Block Comment (Ctrl+/ is the line comment). I'm leaving the shortcut as Ctrl+Shift+, so nothing changes and I didn't rebuild. If you still want the slash key, I'd have to move Block Comment to another shortcut, and I'd rather not break a habit you may have from Sublime.
+14:34:13 note  The builder's turn ended (643411 tokens in, 219 out)
+14:34:13 stage Checking the build against the original…
+14:34:14 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:34:14 done  Check build: Build succeeded.
+14:34:14 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:34:14 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:34:14 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:34:14 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:34:53 UTC ---
+14:34:53 start core target open
+14:34:53 done  core target open
+14:34:53 stage Getting the builder ready…
+14:34:53 stage Improving the build…
+14:34:53 note  Asking Claude Code…
+14:35:02 said  That check is a note from Craft Anything, not something I can finish with code. The sheet lists 111 values, such as scroll speed, tab size and which settings are on by default. Each value has the place in Sublime's program where I read it. The check says nobody has yet run Sublime and Boki Edit side by side to see that they behave the same.
+14:35:02 said  How I would do it, if you want it:
+14:35:02 said  1. Pick a value, for example "scroll 3 lines per wheel notch" or "tab size 4".
+14:35:02 said  2. Run Sublime and Boki Edit through the same steps on the same file, for example scroll one notch, or press Tab.
+14:35:02 said  3. Record the result in both, such as how far the view moved or the spaces inserted, and compare the two numbers.
+14:35:02 said  4. Repeat for each value that can be seen on screen.
+14:35:03 said  This is slow by hand, and Craft Anything has no automatic step for it yet. Some values, such as the defaults for settings you have changed, will never match your Sublime on purpose. Because of that, I'd leave this check marked as unverified. The tests I trust more are the ones you do by hand with real files, as you've been doing, plus the 190-shortcut key test built into the program.
+14:35:03 note  The builder's turn ended (322292 tokens in, 370 out)
+14:35:03 stage Checking the build against the original…
+14:35:03 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:35:03 done  Check build: Build succeeded.
+14:35:03 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:35:03 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:35:03 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:35:03 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:36:37 UTC ---
+14:36:37 start core target open
+14:36:37 done  core target open
+14:36:37 stage Getting the builder ready…
+14:36:37 stage Improving the build…
+14:36:38 note  Asking Claude Code…
+14:36:44 said  Nothing big is left on the plan. The rest is small:
+14:36:44 said  1. **Check by hand:** the right-click menu, the colour picker on Ctrl+Shift+C, Ctrl+, for Settings, Ctrl+Shift+, for Key Bindings, dragging text to the end of a file, and the sideways scroll while selecting with the mouse. I built these but couldn't try them with a mouse. Opening files in different languages is still yours to do last, as you said.
+14:36:44 said  2. **Folding by language syntax:** a function folds by its real structure, and folds are kept when you reopen a file. Today folding uses indentation and brackets only. You said folding works, so this is optional.
+14:36:44 said  3. **Reveal in Side Bar:** it opens the side bar but does not highlight the file in the folder tree.
+14:36:44 said  4. **ActionScript:** it is coloured as JavaScript, because its own definition is too large for the highlighter.
+14:36:44 said  5. **Screenshot score:** it is still about 68% against your Capture reference, and I haven't found why it dropped from about 86%. My screenshot is an empty window, while the reference shows a loaded file.
+14:36:44 said  6. **Private files:** don't publish a build that has the bundled language files in it.
+14:36:45 said  I'd start with item 1, since anything I can't see working is where the next bug will be.
+14:36:45 note  The builder's turn ended (322817 tokens in, 413 out)
+14:36:45 stage Checking the build against the original…
+14:36:46 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:36:46 done  Check build: Build succeeded.
+14:36:46 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 68% like reference/Capture.PNG.
+14:36:46 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:36:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:36:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:38:45 UTC ---
+14:38:45 start core target open
+14:38:45 done  core target open
+14:38:45 stage Getting the builder ready…
+14:38:46 stage Improving the build…
+14:38:46 note  Asking Claude Code…
+14:38:52 start Reading D:\My Backups\Bojan\craft-text\reference\Capture.PNG
+14:38:52 done  Reading D:\My Backups\Bojan\craft-text\reference\Capture.PNG
+14:38:57 said  I read the file I'd been calling "your Capture reference". It is a screenshot of Bojan Text with the Welcome.md file open: a side bar of folders, a Markdown preview on the right, a window title bar and Windows-style buttons. It is not a picture of Sublime. Craft Anything's check compares my screenshot against it, and my screenshot is an empty "untitled" window with no side bar or preview. The 86% to 68% drop is therefore very likely not a regression in the editor. I think the earlier 86% came from an older screenshot that looked more like this one, but I haven't confirmed that.
+14:38:57 said  Screenshots from you wouldn't fix this. The fix is to make the automatic screenshot show the same thing as the reference: Welcome.md open, with the side bar and the Markdown preview visible. I can do that for the screenshot run only, so normal starts stay unchanged (an empty untitled file, as in Sublime). If you want, I'll make it so.
+14:38:57 said  For the other checks I'd still like your own screenshots of any screen that looks off. The ones that help most are the right-click menu, the Key Bindings screen and the Settings window, because I can't open them myself.
+14:38:57 note  The builder's turn ended (649564 tokens in, 620 out)
+14:38:58 note  You added: of both sublme and boki-edit
+14:38:58 stage Reading what you added…
+14:38:58 stage Improving the build…
+14:38:58 note  Asking Claude Code…
+14:39:05 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1738,1775p src/app.rs; grep -n "Welcome" src/app.rs src/app/*.rs | head
+14:39:07 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1738,1775p src/app.rs; grep -n "Welcome" src/app.rs src/app/*.rs | head (1 s): self.syntax_popup = true; } if args.iter().any(|a| a == "--show-settings") { self.settings_open = true; self.settings_section =
+14:39:10 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1724,1734p src/app.rs; sed -n 656,668p src/app.rs
+14:39:10 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1724,1734p src/app.rs; sed -n 656,668p src/app.rs: if let Some(i) = args.iter().position(|a| a == "--layout") { let mut it = args.get(i + 1).map(|v| v.split(':').map(|x| x.parse::<usize>().unwrap_or(1)).collect::<Vec<_>>())
+14:39:14 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+14:39:14 start Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+14:40:25 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (71 s): Finished `release` profile [optimized] target(s) in 0.41s -rw-r--r-- 1 User 197121 283839 Dec 11 15:40 shots/now.png
+14:40:26 done  Reading D:\My Backups\Bojan\craft-text\app\shots\now.png (71 s)
+14:40:27 start rebuild check
+14:40:27 stage The builder is checking its work against the original…
+14:40:27 stage Checking its work (1 of 3): build…
+14:41:37 stage Checking its work (2 of 3): app-screenshot…
+14:41:42 stage Checking its work (3 of 3): mechanics…
+14:41:42 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+14:41:43 done  rebuild check (75 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 55% like reference
+14:41:45 said  I changed the program's automatic screenshot to show the same view as your reference: the Welcome sample open, with the side bar and the Markdown preview. Normal starts are unchanged and still open an empty file. The score went down to about 55%, not up. The new view has the right layout, but the check also compares details like the window size and the title bar (my screenshot is 1280×800, the reference 1920×1006), the folder names in the side bar and the Windows buttons. Those don't match.
+14:41:46 said  You offered screenshots of both Sublime and Boki Edit. Send them with the same file open in each (the Welcome sample, side bar open, preview showing) and I'll compare them line by line and fix the differences that matter.
+14:41:46 note  The builder's turn ended (1645811 tokens in, 1436 out)
+14:41:46 stage Checking the build against the original…
+14:41:46 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:41:46 done  Check build: Build succeeded.
+14:41:46 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.
+14:41:46 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:41:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:41:46 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-11 14:46:37 UTC ---
+14:46:37 start core target open
+14:46:37 done  core target open
+14:46:38 stage Getting the builder ready…
+14:46:38 stage Improving the build…
+14:46:38 note  Asking Claude Code…
+14:46:42 start Reading D:\My Backups\Bojan\craft-text\attachments\picture-13.png
+14:46:43 done  Reading D:\My Backups\Bojan\craft-text\attachments\picture-13.png
+14:46:43 start Reading D:\My Backups\Bojan\craft-text\attachments\picture-14.png
+14:46:43 done  Reading D:\My Backups\Bojan\craft-text\attachments\picture-14.png
+14:46:53 start Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E'
+14:46:55 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E' (2 s): Go/Markdown (Go).sublime-syntax 702 False False False Markdown/Embeddings/Bash (for Markdown).sublime-syntax 969 True False True Markdown/Embeddings/Diff (for Markdown).sublime-syntax 147 True False
+14:46:59 start Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E'
+14:47:00 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python -I - <<'E': Markdown/Markdown.sublime-syntax 74464 scope: meta.code-fence.body.markdown-gfm markup.raw.code-fence.r.markdown-gfm source.r escape: (?!) fenced-code-block-rub
+14:47:07 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1062,1070p src/highlight.rs; python - <<'E'
+14:47:07 FAIL  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1062,1070p src/highlight.rs; python - <<'E': Auto mode never allows deleting anything outside the project or the temp folder without the person. Find another way, or leave it and say so in your summary. The person can choose to allow it, or to b
+14:47:07 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+14:47:09 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -c md_fence_probe src/highlight.rs
+14:47:10 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -c md_fence_probe src/highlight.rs: 0
+14:47:15 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+14:48:26 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (70 s): Finished `release` profile [optimized] target(s) in 0.70s -rw-r--r-- 1 User 197121 283839 Dec 11 15:48 shots/now.png
+14:48:28 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub fn syntax_by_name" -A5 src/highlight.rs
+14:48:28 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub fn syntax_by_name" -A5 src/highlight.rs: 1011:pub fn syntax_by_name<'a>(ss: &'a SyntaxSet, name: &str) -> Option<&'a SyntaxReference> { 1012- // prefer the visible language over hidden embedded copies with the same name 1013- ss.syntax
+14:48:33 start rebuild check
+14:48:33 stage The builder is checking its work against the original…
+14:48:33 stage Checking its work (1 of 3): build…
+14:49:04 stage Checking its work (2 of 3): app-screenshot…
+14:49:10 stage Checking its work (3 of 3): mechanics…
+14:49:10 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+14:49:10 done  rebuild check (37 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 55% like reference
+14:49:14 said  I compared your two screenshots. The biggest difference is that Sublime colours the code inside a ```rust block, and Boki Edit shows it plain white. I could not fix that this turn, so it is still open. I made a small change so `.md` files use the bundled Markdown definition when one exists, and the build passes. I did not check whether that changes anything on screen.
+14:49:14 said  The rust code-block colouring needs deeper work, likely by colouring fenced blocks myself with the matching language.
+14:49:14 said  Other differences I saw, none changed yet:
+14:49:14 said  - Sublime's status bar shows the git branch and "Spaces: 4".
+14:49:14 said  - Sublime's side bar has file-type icons.
+14:49:14 said  - Sublime's inline code shows a dim box behind backticks, where Boki Edit's colour codes get a coloured fill. That fill is the colour-code feature you asked for, so I'd keep it.
+14:49:14 said  - The editor background is a slightly lighter grey in Sublime. That is probably a different colour scheme, so please tell me which one yours was using.
+14:49:15 said  Craft Anything's score for this screen is about 55% against the earlier reference, but it compares window size and title bar too, so I'm not using it as a guide.
+14:49:15 note  The builder's turn ended (3040834 tokens in, 4772 out)
+14:49:16 stage Checking the build against the original…
+14:49:16 note  Nothing the check looks at has changed since it last worked, so its results stand.
+14:49:16 done  Check build: Build succeeded.
+14:49:16 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.
+14:49:16 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+14:49:16 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+14:49:16 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-14 07:57:48 UTC ---
+07:57:48 start core target open
+07:57:49 done  core target open
+07:57:49 stage Getting the builder ready…
+07:57:50 stage Improving the build…
+07:57:50 note  Asking Claude Code…
+07:58:10 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "^syntect" Cargo.toml; python - <<'E'
+07:58:11 FAIL  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "^syntect" Cargo.toml; python - <<'E': Auto mode never allows deleting anything outside the project or the temp folder without the person. Find another way, or leave it and say so in your summary. The person can choose to allow it, or to b
+07:58:11 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+07:58:18 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub fn update" -B3 -A75 src/highlight.rs | sed -n 1,130p
+07:58:20 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "pub fn update" -B3 -A75 src/highlight.rs | sed -n 1,130p (1 s): 926- self.key.clear(); 927- } 928- 929: pub fn update(&mut self, text: &str, syntax: &SyntaxReference, ss: &SyntaxSet, theme: &Theme, key: &str) { 930- let lines: Vec<&str> = text.
+07:58:43 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1004,1016p src/highlight.rs
+07:58:43 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 1004,1016p src/highlight.rs: self.states = new_states; self.spans = new_spans; self.line_starts = starts; } } /// Newest syntax with this name (Sublime's own versions are added after the built-in ones
+07:58:53 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+07:58:53 start Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+08:00:19 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (85 s): Finished `release` profile [optimized] target(s) in 0.43s
+08:00:19 done  Reading D:\My Backups\Bojan\craft-text\app\shots\now.png (85 s)
+08:00:23 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "tab_bar\|fn tabs\|tab_list_popup\|\"new\"" src/app/ui.rs | head -20; grep -n "PaletteMode::Scheme" src/app/ui.rs | head; grep -n "scroll_to_me\|scroll_to_rect\|ScrollArea" src/app/ui.rs | head -20
+08:00:23 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "tab_bar\|fn tabs\|tab_list_popup\|\"new\"" src/app/ui.rs | head -20; grep -n "PaletteMode::Scheme" src/app/ui.rs | head; grep -n "scroll_to_me\|scroll_to_rect\|ScrollArea" src/app/ui.rs | head -20: 492: pub(super) fn tab_bar(&mut self, ui: &mut egui::Ui, group: usize) { 976: self.tab_list_popup(ctx); 1348: fn tab_list_popup(&mut self, ctx: &egui::Context) { 1681:
+08:00:25 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 893,935p src/app/ui.rs; sed -n 492,503p src/app/ui.rs; sed -n 585,660p src/app/ui.rs
+08:00:25 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 893,935p src/app/ui.rs; sed -n 492,503p src/app/ui.rs; sed -n 585,660p src/app/ui.rs: if !q.is_empty() { filtered.sort_by_key(|(s, _)| -*s); } filtered.truncate(200); if ui.input(|i| i.key_pressed(Key::
+08:00:29 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 503,520p src/app/ui.rs; sed -n 585,600p src/app/ui.rs | head -0; awk 'NR>=520 && NR<=585' src/app/ui.rs | grep -n "activate\|close\|add_space\|allocate" | head -20
+08:00:30 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 503,520p src/app/ui.rs; sed -n 585,600p src/app/ui.rs | head -0; awk 'NR>=520 && NR<=585' src/app/ui.rs | grep -n "activate\|close\|add_space\|allocate" | head -20: .show(ui, |ui| { ui.horizontal(|ui| { ui.spacing_mut().item_spacing.x = 2.0; ui.add_space(6.0); for (i, d) in se
+08:00:31 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 556,580p src/app/ui.rs
+08:00:31 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 556,580p src/app/ui.rs: ui.painter().text(cb.center(), egui::Align2::CENTER_CENTER, "×", FontId::proportional(15.0), txt_col); } if cresp.clicked()
+08:00:40 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+08:00:40 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E': 344: pal_sel: usize, 480: pal_sel: 0, src/app/ui.rs:867: self.pal_sel = 0; src/app.rs:480: pal_sel: 0, src/app.rs:1181: self.pal_sel = 0;
+08:00:44 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+08:01:43 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (58 s): Finished `release` profile [optimized] target(s) in 0.42s
+08:01:49 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+08:02:45 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (55 s): Finished `release` profile [optimized] target(s) in 0.39s
+08:02:52 start Running cd /d/My\ Backups/Bojan/craft-text && python -I - <<'E'
+08:02:52 FAIL  Running cd /d/My\ Backups/Bojan/craft-text && python -I - <<'E': Auto mode never allows deleting anything outside the project or the temp folder without the person. Find another way, or leave it and say so in your summary. The person can choose to allow it, or to b
+08:02:56 start Running mkdir -p /tmp/bt && cat > /tmp/bt/px.py <<'E'
+08:02:56 done  Running mkdir -p /tmp/bt && cat > /tmp/bt/px.py <<'E': D:/My Backups/Bojan/craft-text/attachments/picture-13.png (1436, 828) ['#131313', '#22262a', '#2e3238', '#2e3238', '#ffffe4', '#414141'] D:/My Backups/Bojan/craft-text/attachments/picture-14.png (128
+08:03:01 start Running cat > /tmp/bt/px2.py <<'E'
+08:03:01 FAIL  Running cat > /tmp/bt/px2.py <<'E': Auto mode never allows deleting anything outside the project or the temp folder without the person. Find another way, or leave it and say so in your summary. The person can choose to allow it, or to b
+08:03:04 start Running cat > /tmp/bt/px3.py <<'E'
+08:03:05 done  Running cat > /tmp/bt/px3.py <<'E': picture-13.png [((700, 300), '#131313'), ((700, 500), '#131313'), ((1000, 760), '#131313'), ((30, 300), '#22262a'), ((240, 300), '#131313'), ((600, 60), '#131313'), ((1430, 300), '#161719')] picture-
+08:03:21 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+08:04:17 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (55 s): Finished `release` profile [optimized] target(s) in 0.42s
+08:04:20 start Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png --show-sidebar "D:/My Backups/Bojan/craft-text/capture" 2>&1 | head -3; ls -la shots/now.png
+08:04:20 start Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+08:04:22 done  Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png --show-sidebar "D:/My Backups/Bojan/craft-text/capture" 2>&1 | head -3; ls -la shots/now.png (2 s): -rw-r--r-- 1 User 197121 38361 Dec 14 09:04 shots/now.png
+08:04:23 done  Reading D:\My Backups\Bojan\craft-text\app\shots\now.png (2 s)
+08:04:24 start rebuild check
+08:04:24 stage The builder is checking its work against the original…
+08:04:25 stage Checking its work (1 of 3): build…
+08:05:58 stage Checking its work (2 of 3): app-screenshot…
+08:06:08 stage Checking its work (3 of 3): mechanics…
+08:06:08 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+08:06:08 note  You added: oh and cleanup any old builds and when you build a debug release or a release first clean any old builds first and what is that outside ask for what do you need to delete exactly
+08:06:09 done  rebuild check (104 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 55% like reference
+08:06:17 said  I made the changes below and the build passes, but I couldn't click anything here. The tab double-click, scroll bar, right-click and icons are untested by hand.
+08:06:17 said  **Changed:**
+08:06:17 said  1. **Tab double-click:** it was missing. Double-clicking the empty part of the tab bar now opens a new file, as in Sublime.
+08:06:17 said  2. **Color-scheme list:** it re-scrolled to the selected row every frame, which is why the bar snapped back. It now scrolls only when you use the arrow keys.
+08:06:17 said  3. **Right-click menu:** I think a right-click on selected text moved the cursor and cleared the selection, so Cut and Copy did nothing. A right-click inside a selection now keeps it. I couldn't see what you saw, so if it still looks odd, describe or screenshot it.
+08:06:17 said  4. **Rust code blocks:** code inside a ```rust fence is now coloured in Markdown files. The Markdown highlighter was failing at the fence and switching off colour for the rest of the file. Colour in other languages' fences should work the same way, but I only looked at the rust one.
+08:06:17 said  5. **Icons:** the side bar has file-type icons now. Text and code files get a page with lines, images get a picture frame, and PDFs, office files, archives and programs get "101/011". I only saw the text-file icon in my test. The folder icons were already there.
+08:06:17 said  **Your questions:**
+08:06:17 said  - **Git branch and "Spaces: 4" (point 5):** the branch name shows which git branch the folder is on. "Spaces: 4" means the Tab key inserts 4 spaces. Boki Edit shows "Tab Size: 4" there instead. I haven't added the git branch. Say so if you want it.
+08:06:17 said  - **Colours (point 7):** I read the pixels of your two screenshots. The editor background is the same in both: #131313 in Sublime and #121212 in Boki Edit. The side bar and status bar differ on purpose, and the difference is large. Sublime keeps its own fixed blue-grey (#22262a and #2e3238). Boki Edit takes them from the colour scheme (#0f0f0f and #252525), so one setting changes everything, as you asked. Both screenshots show a near-black editor, not Mariana's blue-grey, so neither was actually on Mariana. I can add an option to use Sublime's fixed blue-grey if you prefer.
+08:06:18 said  - **Delete question:** my commands refuse to delete anything outside the project folder. What I would need to delete is only old copies of this program's own cache folders on your PC. Two are under `AppData\Local\BokiEdit` and `AppData\Local\BojanText`: the saved language scan and the unpacked language files. The other is the older `AppData\Roaming\BojanText` settings folder. I can't clean those from here. Cleaning old builds inside the project (the `target` folder) is allowed. I haven't done that cleanup yet. Is it OK to delete the old cache folders by hand, or should I allow it in the project's approvals under "delete_outside"?
+08:06:18 note  The builder's turn ended (6779108 tokens in, 16581 out)
+08:06:18 stage Checking the build against the original…
+08:06:18 note  Nothing the check looks at has changed since it last worked, so its results stand.
+08:06:18 done  Check build: Build succeeded.
+08:06:18 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.
+08:06:18 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+08:06:18 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+08:06:18 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-14 08:14:07 UTC ---
+08:14:07 start core target open
+08:14:07 done  core target open
+08:14:07 stage Getting the builder ready…
+08:14:07 stage Improving the build…
+08:14:08 note  Asking Claude Code…
+08:14:29 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 505,522p src/editor.rs; grep -n "^fn row" -A12 src/app/menus.rs | head -30; grep -n "Tab Size" src/app/ui.rs | head; grep -n "^mod menus\|^pub mod menus" src/app.rs
+08:14:31 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 505,522p src/editor.rs; grep -n "^fn row" -A12 src/app/menus.rs | head -30; grep -n "Tab Size" src/app/ui.rs | head; grep -n "^mod menus\|^pub mod menus" src/app.rs (1 s): } let finds = finds_q.as_ref().map(|(q, c, r)| find_matches(t, q, *c, *r)).unwrap_or_default(); let ww = col_wrap.map(|w| w.min(wrap_width)).unwrap_or(wrap_width); let
+08:14:33 start Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 522,534p src/editor.rs; sed -n 205,222p src/app/ui.rs
+08:14:34 done  Running cd /d/My\ Backups/Bojan/craft-text/app && sed -n 522,534p src/editor.rs; sed -n 205,222p src/app/ui.rs: // (picture-4.gif: 20 % of the distance in the first 100 ms frame, all of it in the next). // The wheel events are taken in the app's raw-input hook; here they become a scroll target. ui.c
+08:14:36 said  The wheel is taken in a raw-input hook. Let me see it.
+08:14:36 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "wheel_pending" src -r | head; grep -n "wheel_pending" -B14 -A8 src/app.rs | head -60
+08:14:36 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "wheel_pending" src -r | head; grep -n "wheel_pending" -B14 -A8 src/app.rs | head -60: src/app.rs:1586: let v = d.get_temp::<f32>(egui::Id::new("wheel_pending")).unwrap_or(0.0) + sum; src/app.rs:1587: d.insert_temp(egui::Id::new("wheel_pendi
+08:14:43 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+08:14:43 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E': if fr != pass { ll = cl; ls = cs; cl = 0.0; cs = 0.0; fr = pass; } cl = cl.max(lg.size().x); cs = cs.max(sg.size().x); ui.data_mut(|d| d.ins
+08:14:47 start Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "fn menu_look" src/app/menus.rs; sed -n 196,206p src/app/ui.rs
+08:14:47 done  Running cd /d/My\ Backups/Bojan/craft-text/app && grep -n "fn menu_look" src/app/menus.rs; sed -n 196,206p src/app/ui.rs: 10:fn menu_look(ui: &mut egui::Ui) { } } ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| { if self.s.show_syntax {
+08:14:55 start Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E'
+08:17:02 done  Running cd /d/My\ Backups/Bojan/craft-text/app && python - <<'E' (127 s): src/app/features.rs:333: pub(super) fn all_folders(&self) -> Vec<PathBuf> { Finished `release` profile [optimized] target(s) in 0.82s
+08:17:05 start Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --check-themes shots/themes.txt; cut -d'|' -f1,2 shots/themes.txt | sort | uniq -c | awk '$1>1' | head; tail -1 shots/themes.txt; ./target/release/boki_edit.exe --screenshot shots/now.png "D:/My Backups/Bojan/craft-text/app/assets/samples/Welcome.md"; ls -la shots/now.png
+08:17:06 start Reading D:\My Backups\Bojan\craft-text\app\shots\now.png
+08:17:09 done  Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --check-themes shots/themes.txt; cut -d'|' -f1,2 shots/themes.txt | sort | uniq -c | awk '$1>1' | head; tail -1 shots/themes.txt; ./target/release/boki_edit.exe --screenshot shots/now.png "D:/My Backups/Bojan/craft-text/app/assets/samples/Welcome.md"; ls -la shots/now.png (3 s): 53 schemes, 0 low -rw-r--r-- 1 User 197121 264099 Dec 14 09:17 shots/now.png
+08:17:09 done  Reading D:\My Backups\Bojan\craft-text\app\shots\now.png (3 s)
+08:17:13 start build command run
+08:17:13 note  Waiting for your answer: Allow: Run a build command
+08:19:20 stage The builder was refused permission for deleting anything outside the project or the temp folder. To ask before trying again, use Approvals or type /approvals delete_outside ask.
+08:19:20 FAIL  build command run (126 s): {"error":{"category":"missing","code":"consent_required","message":"Auto mode never allows deleting anything outside the project or the temp folder without the person. Find another way, or leave it an
+08:19:22 start build command run
+08:19:22 note  Waiting for your answer: Allow: Run a build command
+08:25:59 done  build command run (396 s): {"result":{"command":"cargo clean && cargo build --release","exit_code":0,"ran_in":"app/","stderr":" Removed 12577 files, 9.9GiB total\n Compiling proc-macro2 v1.0.107\n Compiling unicode-iden
+08:26:01 start Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png target/release/*.exe
+08:26:01 start rebuild check
+08:26:06 done  Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png target/release/*.exe (4 s): -rw-r--r-- 1 User 197121 284993 Dec 14 09:26 shots/now.png -rwxr-xr-x 2 User 197121 34070528 Dec 14 09:25 target/release/boki_edit.exe
+08:26:06 stage The builder is checking its work against the original…
+08:26:08 stage Checking its work (1 of 3): build…
+08:36:01 stage Checking its work (2 of 3): app-screenshot…
+08:36:14 stage Checking its work (3 of 3): mechanics…
+08:36:14 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+08:36:14 note  One step has been running for 10 min: rebuild check. Nothing stops it on its own; if it shouldn't take this long, pause or stop the build.
+08:36:15 done  rebuild check (613 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 55% like reference
+08:36:22 said  I fixed the colour-scheme list, redid the right-click menu and added the git branch. I cleaned the old builds inside the project, but I could not clean the old folders on your PC. I rebuilt from scratch and the build passes, but I couldn't scroll, hover or click here, so those fixes are untested.
+08:36:22 said  - **Scheme list not scrolling:** the editor was taking the mouse wheel even when a list was open over it. It now ignores the wheel when something sits on top of the text.
+08:36:22 said  - **Right-click menu:** it now looks and behaves like the other menus, with hover highlight and clicks.
+08:36:22 said  - **Git branch:** it shows in the status bar with a small branch icon, next to the tab size. In my screenshot it showed "main", but I haven't seen it on a file in a different repository. I added no change-count badge. Sublime shows the tab setting as "Spaces: 4" when tabs become spaces, and this is already supported. I did not find other status-bar items missing, but I only looked at what your screenshot showed.
+08:36:22 said  - **Colour schemes versus Sublime:** the scheme files are copies of Sublime's own, so the colours inside the editor are the same. Differences:
+08:36:22 said  - 53 schemes load; Sublime's full list is a little longer, because a few schemes share the same name and I keep only one of each.
+08:36:22 said  - Boki Edit adds its own four and some classic ones.
+08:36:22 said  - The side bar and status bar differ on purpose: they follow the scheme, while Sublime keeps fixed blue-grey.
+08:36:22 said  - **Cleanup:** I removed the old build files inside the project, which was 9.9 GB, and rebuilt from scratch. The old Bojan Text and cache folders on your PC were blocked. Please delete these by hand, or allow "delete_outside" in the project's approvals and I'll do it:
+08:36:22 said  - `%LOCALAPPDATA%\BojanText`
+08:36:22 said  - `%LOCALAPPDATA%\BokiEdit`
+08:36:22 said  - `%APPDATA%\BojanText`
+08:36:23 said  The two Local ones are only caches and are recreated on start. The Roaming one is your old settings, which were already copied to the new folder.
+08:36:23 note  The builder's turn ended (4154203 tokens in, 6946 out)
+08:36:23 stage Checking the build against the original…
+08:36:23 note  Nothing the check looks at has changed since it last worked, so its results stand.
+08:36:23 done  Check build: Build succeeded.
+08:36:23 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.
+08:36:23 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+08:36:23 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+08:36:23 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-14 10:00:49 UTC ---
+10:00:49 start core target open
+10:00:49 done  core target open
+10:00:49 stage Getting the builder ready…
+10:00:50 stage Improving the build…
+10:00:50 note  Asking Claude Code…
+10:01:05 start Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png; ls "$LOCALAPPDATA/BokiEdit" "$APPDATA/BokiEdit" 2>&1 | head
+10:01:10 note  Stopped.
+10:01:10 note  The builder's turn ended (0 tokens in, 0 out)
+10:01:11 stage Paused.
+--- Craft Anything 0.7.0: a run started 2026-12-14 10:01:12 UTC ---
+10:01:12 start core target open
+10:01:12 done  core target open
+10:01:12 stage Getting the builder ready…
+10:01:13 stage Improving the build…
+10:01:13 note  Asking Claude Code…
+10:01:19 start build command run
+10:01:19 note  Waiting for your answer: Allow: Run a build command
+10:01:27 done  build command run (8 s): {"result":{"command":"cargo clean && cargo build --release 2>&1 | tail -3","exit_code":255,"ran_in":"app/","stderr":" Removed 3830 files, 2.9GiB total\n'tail' is not recognized as an internal or e
+10:01:28 start build command run
+10:08:43 done  build command run (434 s): {"result":{"command":"cargo build --release","exit_code":0,"ran_in":"app/","stderr":" Compiling proc-macro2 v1.0.107\n Compiling unicode-ident v1.0.27\n Compiling quote v1.0.47\n Compiling ser
+10:08:46 start Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png target/release/*.exe
+10:08:46 start rebuild check
+10:08:57 done  Running cd /d/My\ Backups/Bojan/craft-text/app && ./target/release/boki_edit.exe --screenshot shots/now.png; ls -la shots/now.png target/release/*.exe (11 s): -rw-r--r-- 1 User 197121 284993 Dec 14 11:08 shots/now.png -rwxr-xr-x 2 User 197121 34070528 Dec 14 11:08 target/release/boki_edit.exe
+10:08:57 stage The builder is checking its work against the original…
+10:08:58 note  Nothing the check looks at has changed since it last worked, so its results stand.
+10:08:58 stage The builder checked its work: 2 of 3 checks pass; 1 comparison remains unverified.
+10:08:58 done  rebuild check (12 s): {"result":{"project":"D:\\My Backups\\Bojan\\craft-text","report":"build: passed — Build succeeded.\napp-screenshot: passed — The program starts and draws (1280×800). It looks about 55% like reference
+10:09:01 said  I cleaned out all the old build files in the project (2.9 GB) and rebuilt from scratch. The release build passes, and the new `boki_edit.exe` starts and draws. It also unpacked the bundled languages fresh, since you had deleted the cache folders on your PC. I did not change any code. Craft Anything's screenshot check still rates it about 55% against your reference, as before.
+10:09:01 note  The builder's turn ended (1582697 tokens in, 500 out)
+10:09:01 stage Checking the build against the original…
+10:09:01 note  Nothing the check looks at has changed since it last worked, so its results stand.
+10:09:01 done  Check build: Build succeeded.
+10:09:01 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.
+10:09:01 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+10:09:01 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+10:09:01 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+--- Craft Anything 0.7.0: a run started 2026-12-14 10:41:15 UTC ---
+10:41:15 start core target open
+10:41:15 done  core target open
+10:41:15 stage Getting the builder ready…
+10:41:15 stage Improving the build…
+10:41:16 note  Asking Claude Code…
+10:41:28 said  Yes, a short list is left. Everything on your original request is built: the colorizer, Markdown preview, themes, bundled languages and the rename.
+10:41:28 said  **Needs you to test by hand** (I built these but can't use a mouse here):
+10:41:28 said  - The right-click menu: hover, clicks and the new look.
+10:41:28 said  - The colour-scheme list scrolling with the wheel.
+10:41:28 said  - Double-clicking the empty tab bar to open a new file.
+10:41:28 said  - Dragging text, including dropping it at the end of a file.
+10:41:28 said  - The file-type icons and the git branch in the status bar.
+10:41:28 said  - Ctrl+Shift+C for the colour picker, Ctrl+, for Settings and Ctrl+Shift+, for Key Bindings.
+10:41:28 said  **Not done:**
+10:41:28 said  1. Folding by language syntax and saving folds between sessions. Folding works by indentation and brackets only.
+10:41:28 said  2. The git branch has no change-count badge like Sublime's.
+10:41:28 said  3. "Reveal in Side Bar" opens the side bar but does not highlight the file in the tree.
+10:41:28 said  4. ActionScript files are coloured as JavaScript, because its own definition is too big for the highlighter.
+10:41:28 said  5. The side bar and status bar follow the colour scheme, while Sublime keeps fixed blue-grey. I can add an option for Sublime's fixed colours if you want them.
+10:41:28 said  6. Craft Anything's screenshot check scores about 55% against your reference, and its behaviour check against the mechanics sheet can't be completed.
+10:41:28 said  7. The 209 bundled language files and the Sublime colour schemes are for your own use only. Don't publish a build that contains them.
+10:41:28 said  Not planned, by your decision: Sublime's own `.sublime-theme` files and Python plugins.
+10:41:29 said  I'd suggest testing the first list next. If any of it misbehaves, a screenshot is the fastest way for me to fix it.
+10:41:29 note  The builder's turn ended (401054 tokens in, 581 out)
+10:41:29 stage Checking the build against the original…
+10:41:30 note  Nothing the check looks at has changed since it last worked, so its results stand.
+10:41:30 done  Check build: Build succeeded.
+10:41:30 done  Check app-screenshot: The program starts and draws (1280×800). It looks about 55% like reference/Capture.PNG.
+10:41:30 done  Check mechanics: app/mechanics.json has 111 values (109 with a source, 4 estimated). The sheet is readable; its behavior is unverified. No runtime measurement was compared with these values. A source literal or a core-loop self-test alone cannot establish that the build uses them.
+10:41:30 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.
+10:41:30 stage Ready: 2 of 3 checks pass; 1 comparison remains unverified.

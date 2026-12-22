@@ -383,6 +383,9 @@ impl App {
             (sc(c, Key::U), "soft_undo"),
             (sc(cs, Key::U), "soft_redo"),
             (sc(cs, Key::OpenBracket), "fold"),
+            (sc(cs, Key::C), "insert_color"),
+            (sc(c, Key::Comma), "settings"),
+            (sc(cs, Key::Comma), "key_bindings"),
             (sc(cs, Key::CloseBracket), "unfold"),
             (sc(n, Key::Insert), "na:Overwrite mode"),
         ];

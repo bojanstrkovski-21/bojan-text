@@ -182,8 +182,8 @@ pub fn load_sublime_scheme(text: &str, fallback_name: &str, source: &str) -> Opt
 pub fn builtin_schemes() -> Vec<Scheme> {
     let mut out = Vec::new();
     for (name, src) in [
-        ("Bojan Night", include_str!("../assets/schemes/Bojan Night.sublime-color-scheme")),
-        ("Bojan Day", include_str!("../assets/schemes/Bojan Day.sublime-color-scheme")),
+        ("Boki Night", include_str!("../assets/schemes/Boki Night.sublime-color-scheme")),
+        ("Boki Day", include_str!("../assets/schemes/Boki Day.sublime-color-scheme")),
         ("Ember", include_str!("../assets/schemes/Ember.sublime-color-scheme")),
         ("Aurora", include_str!("../assets/schemes/Aurora.sublime-color-scheme")),
         ("Catppuccin Frappe", include_str!("../assets/schemes/Catppuccin Frappe.sublime-color-scheme")),
@@ -947,6 +947,10 @@ impl HlCache {
             return;
         }
         let highlighter = Highlighter::new(theme);
+        // Markdown: lines inside a fenced code block are not given to the Markdown parser (its embedded-language
+        // step fails and would switch highlighting off for the rest of the file); they are colored below instead
+        let is_md = syntax.name == "Markdown";
+        let fence_lang: Vec<Option<String>> = if is_md { fence_bodies(&lines) } else { Vec::new() };
         let old_n = self.hashes.len();
         let new_n = hashes.len();
         let mut d = 0;
@@ -969,7 +973,9 @@ impl HlCache {
         while j < new_n {
             let line = lines[j];
             let mut spans = Vec::new();
-            if !*broken {
+            if is_md && fence_lang.get(j).map(|f| f.is_some()).unwrap_or(false) {
+                // skipped, see above
+            } else if !*broken {
                 let ops = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| ps.parse_line(line, ss)));
                 match ops {
                     Ok(Ok(ops)) => {
@@ -987,7 +993,7 @@ impl HlCache {
             j += 1;
             // try to resync with the old cache in the unchanged tail
             let oj = j as isize - delta;
-            if j < new_n && oj > d as isize && (oj as usize) < old_n && self.hashes[oj as usize] == hashes[j] {
+            if !is_md && j < new_n && oj > d as isize && (oj as usize) < old_n && self.hashes[oj as usize] == hashes[j] {
                 let tail_equal = (j..new_n).all(|k| {
                     let ok = k as isize - delta;
                     ok >= 0 && (ok as usize) < old_n && self.hashes[ok as usize] == hashes[k]
@@ -1004,7 +1010,65 @@ impl HlCache {
         self.states = new_states;
         self.spans = new_spans;
         self.line_starts = starts;
+        if is_md {
+            let mut j = 0;
+            while j < lines.len() {
+                let Some(lang) = fence_lang[j].clone() else {
+                    j += 1;
+                    continue;
+                };
+                let mut k = j;
+                while k < lines.len() && fence_lang[k].as_ref() == Some(&lang) {
+                    k += 1;
+                }
+                let code = if lang.is_empty() { None } else { ss.find_syntax_by_token(&lang).filter(|x| x.name != "Plain Text") };
+                if let Some(cs) = code {
+                    let mut ps = ParseState::new(cs);
+                    let mut hs = HighlightState::new(&highlighter, ScopeStack::new());
+                    for i in j..k {
+                        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| ps.parse_line(lines[i], ss)));
+                        let Ok(Ok(ops)) = r else { break };
+                        let mut off = 0;
+                        let mut sp = Vec::new();
+                        for (style, piece) in HighlightIterator::new(&mut hs, &ops, lines[i], &highlighter) {
+                            sp.push((off, off + piece.len(), style));
+                            off += piece.len();
+                        }
+                        self.spans[i] = sp;
+                    }
+                }
+                j = k;
+            }
+        }
     }
+}
+
+/// For each line: `Some(language)` when it is inside a fenced code block (not the fence lines themselves).
+fn fence_bodies(lines: &[&str]) -> Vec<Option<String>> {
+    let mut out = Vec::with_capacity(lines.len());
+    let mut open: Option<(char, usize, String)> = None;
+    for l in lines {
+        let t = l.trim_start();
+        let t = t.trim_end();
+        let fc = t.chars().next().filter(|c| *c == '`' || *c == '~');
+        match (&open, fc) {
+            (None, Some(c)) => {
+                let n = t.chars().take_while(|x| *x == c).count();
+                if n >= 3 {
+                    let lang = t[n..].trim().split(|x: char| x.is_whitespace() || x == '{').next().unwrap_or("").to_string();
+                    open = Some((c, n, lang));
+                }
+                out.push(None);
+            }
+            (Some((c, n, _)), Some(fcc)) if fcc == *c && t.chars().take_while(|x| x == c).count() >= *n && t.trim_start_matches(*c).is_empty() => {
+                open = None;
+                out.push(None);
+            }
+            (Some((_, _, lang)), _) => out.push(Some(lang.clone())),
+            _ => out.push(None),
+        }
+    }
+    out
 }
 
 /// Newest syntax with this name (Sublime's own versions are added after the built-in ones).
@@ -1021,8 +1085,23 @@ pub fn find_syntax<'a>(ss: &'a SyntaxSet, path: Option<&Path>, first_line: &str)
                 return s;
             }
             if let Some(ext) = p.extension() {
+                // the program's own Markdown definition comes first, but the bundled one colors the code
+                // inside fenced blocks (```rust ...```) with that language: prefer the last one defined
+                let e = ext.to_string_lossy().to_ascii_lowercase();
+                if e == "md" || e == "markdown" || e == "mdown" {
+                    if let Some(s) = ss.syntaxes().iter().rev().find(|x| x.name == "Markdown" && x.file_extensions.iter().any(|f| f == "md")) {
+                        return s;
+                    }
+                }
                 if let Some(s) = ss.find_syntax_by_extension(&ext.to_string_lossy()) {
                     return s;
+                }
+                // ActionScript's own definition is too big for the highlighter (it needs more than 65534 scope
+                // atoms); its code is close enough to JavaScript to be colored that way
+                if ext.to_string_lossy().eq_ignore_ascii_case("as") {
+                    if let Some(s) = ss.find_syntax_by_extension("js") {
+                        return s;
+                    }
                 }
             }
         }
@@ -1041,8 +1120,8 @@ mod tests {
     #[test]
     fn builtin_schemes_load() {
         let s = builtin_schemes();
-        assert!(s.iter().any(|x| x.name == "Bojan Night"));
-        assert!(s.iter().find(|x| x.name == "Bojan Night").unwrap().theme.settings.background.is_some());
+        assert!(s.iter().any(|x| x.name == "Boki Night"));
+        assert!(s.iter().find(|x| x.name == "Boki Night").unwrap().theme.settings.background.is_some());
     }
 
     /// Reads the real Sublime Text install on this PC (run with --ignored --nocapture).

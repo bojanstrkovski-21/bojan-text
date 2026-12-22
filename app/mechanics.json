@@ -79,7 +79,7 @@
     {"name": "default light color scheme", "group": "theme", "value": "Breakers", "source": "Preferences.sublime-settings; function 0x14017b513"},
     {"name": "Mariana background", "group": "theme", "value": "hsl(210, 15%, 22%)", "source": "Color Scheme - Default/Mariana.sublime-color-scheme"},
     {"name": "Default Dark base hue", "group": "theme", "value": "hsl(215, 10%, 50%)", "source": "Theme - Default/Default Dark.sublime-theme"},
-    {"name": "Boki Edit default color scheme", "group": "theme", "value": "Bojan Night", "estimated": true},
+    {"name": "Boki Edit default color scheme", "group": "theme", "value": "Boki Night", "estimated": true},
     {"name": "color functions", "group": "colors", "value": "rgb rgba hsl hsla blend blenda alpha lightness saturation min-contrast", "source": "function 0x140173198"},
     {"name": "built-in language server client", "group": "plugins", "value": false, "source": "no LSP / textDocument strings in sublime_text.exe"},
     {"name": "syntax inheritance (extends)", "group": "plugins", "value": true, "source": "function 0x140317f6c"},
